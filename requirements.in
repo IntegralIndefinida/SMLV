@@ -1,0 +1,14 @@
+# Entorno mínimo del proyecto de impacto SMLV. Compilar con uv para generar
+# requirements.lock y usar Python 3.14.8.
+numpy==2.4.4
+pandas==3.0.3
+scipy==1.16.3
+pyarrow==24.0.0
+duckdb==1.5.6
+pyfixest==0.60.0
+statsmodels==0.14.6
+matplotlib==3.10.9
+openpyxl==3.1.5
+requests==2.34.2
+tabulate==0.10.0
+dane-data @ git+https://github.com/IntegralIndefinida/DANE-data.git@674776ccee6102932b7cccd48e311c8320d7bd7e
