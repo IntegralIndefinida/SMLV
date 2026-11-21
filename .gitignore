@@ -1,6 +1,5 @@
 # Microdatos y bases derivadas: se descargan o regeneran (ver README)
 /data/
-/GEIH/
 # Notas locales, copias en Word y artículos de terceros
 CLAUDE.md
 *.docx

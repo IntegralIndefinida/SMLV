@@ -50,7 +50,7 @@ AREAS_23 = modulo_02().AREAS_23
 def cargar(a: int) -> pd.DataFrame:
     """Un año de la GEIH con los nombres de columna que espera 09.indicadores y la formalidad por protección social."""
     empalme = a in dd.geih.ANIOS_EMPALME
-    x = dd.geih.load(a, columns=CRUDAS, empalme=empalme, root=RAIZ / "GEIH" / ("empalme" if empalme else "data"))
+    x = dd.geih.load(a, columns=CRUDAS, empalme=empalme, root=RAIZ / "data" / "GEIH" / ("empalme" if empalme else "data"))
     x = x[pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23) & (x["edad"] >= 15)]
     col = lambda v: pd.to_numeric(x[v], errors="coerce").astype(float) if v in x else pd.Series(np.nan, index=x.index)
     ocupado, desocupado = b(x["ocupado"].eq(1)), b(x["desocupado"].eq(1))
