@@ -120,7 +120,7 @@ def main():
     for g in ("asalariados", "formal", "informal"):
         assert np.allclose(t[[f"{k}_{g}" for k in m09.BANDAS]].sum(axis=1), 1.0), f"las bandas de {g} no suman 1"
     assert np.allclose(t[m09.ESTADOS].sum(axis=1), 1.0), "los estados no suman 1"
-    k = pd.read_csv(RAIZ.parent / "macro" / "data" / "kaitz_mensual.csv")[["anio", "mes", "inf_pension"]]
+    k = pd.read_csv(RAIZ / "insumos" / "kaitz_mensual.csv")[["anio", "mes", "inf_pension"]]
     c = mens.merge(k, on=["anio", "mes"])
     dif = (1 - c["valor"] - c["inf_pension"]).abs()
     print(f"Informalidad por pensión frente a 01b: {len(c)} meses, diferencia media {dif.mean():.4f}, máxima {dif.max():.4f}")

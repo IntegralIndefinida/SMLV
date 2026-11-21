@@ -46,8 +46,8 @@ m10 = modulo("10_series_2007_2026.py")
 
 
 def ipc() -> pd.Series:
-    """Índice de precios al consumidor del DANE por (año, mes), del anexo descargado en ../macro/data/raw."""
-    x = pd.read_excel(RAIZ.parent / "macro" / "data" / "raw" / "anex-IPC-Indices-sep2026.xlsx", header=None)
+    """Índice de precios al consumidor del DANE por (año, mes), del anexo descargado en insumos/."""
+    x = pd.read_excel(RAIZ / "insumos" / "anex-IPC-Indices-sep2026.xlsx", header=None)
     cab = x.index[x[0].astype(str).str.strip().eq("Mes")][0]
     t = x.iloc[cab + 1:cab + 13].set_index(0)
     t.columns = x.iloc[cab, 1:].astype(float).astype(int)
