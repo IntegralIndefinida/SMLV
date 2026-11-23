@@ -4,7 +4,7 @@ Versión de la especificación principal que repondera 2026 solo por área × se
 2026 a la de febrero–junio de 2025 dentro de cada mes, sin tocar la educación. La composición fija del script 13
 hace lo contrario: conserva área × sexo × edad y fija la educación dentro de cada celda.
 
-Uso: python scripts/16_revision_ronda2.py
+Uso: python tramos/scripts/16_revision_ronda2.py
 Salida: output/m2_rev2_reponderar_ase.csv (versiones principal, sin reponderar y solo área × sexo × edad)
 """
 import importlib.util
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from did_datos import SALIDA
+SALIDA = Path(__file__).resolve().parents[1] / "output"
 
 ruta = Path(__file__).resolve().parent / "13_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m13", ruta)
@@ -23,7 +23,7 @@ m10, m11, WBAR, NOR = m13.m10, m13.m11, 0.5, m13.NORMALES
 
 
 def celda(d: pd.DataFrame) -> pd.Series:
-    ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)  # mismos grupos que did_datos.reponderar
+    ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)  # mismos grupos que comun.reponderar
     return d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
 
 

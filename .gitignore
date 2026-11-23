@@ -1,10 +1,11 @@
 # Microdatos y bases derivadas: se descargan o regeneran (ver README)
 /data/
+/did/data/
 # Notas locales, copias en Word y artículos de terceros
 CLAUDE.md
 *.docx
 .~lock.*
 metodologia/
-scripts/Untitled.ipynb
+did/scripts/Untitled.ipynb
 __pycache__/
 .ipynb_checkpoints/

@@ -1,24 +1,25 @@
-"""Figuras del artículo (etapa 2 del pipeline de ARS), a partir de las salidas de 12 y 13.
+"""Figuras y cifras del artículo (etapa 2 del pipeline de ARS), a partir de la salida de 13.
 
 Figura 1: cambio del empleo asalariado por tramo salarial en 2026 frente al contrafactual (especificación principal,
 total de asalariados), con el rango de los 12 años normales (cada uno frente al promedio de los otros 11).
-Figura 2: δ por exposición con la brecha de 2026 fija, por par de años (falsos 2026) y 2026, para inactividad y
-empleo formal, con ±1,96 errores estándar.
-Figura de alzas: la tabla 1 del artículo en líneas (alza nominal, real y brecha media por celda, 2011–2026).
+Tabla 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
 
-Uso: python scripts/14_figuras_articulo.py
-Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig2_falsos2026.png, articulo_fig_alzas.png,
-         output/m2_redondeo_minimo.csv
+Uso: python tramos/scripts/14_figuras_articulo.py
+Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
 """
+import sys
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 from matplotlib.ticker import FuncFormatter
 
-from did_datos import SALIDA
+SALIDA = Path(__file__).resolve().parents[1] / "output"
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # comun.py, en la raíz de analisis/micro
+from comun import SMLV, inflacion_dic  # noqa: E402
 
 COMA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))   # decimales en español
 
@@ -54,37 +55,17 @@ def figura1():
     plt.close(fig)
 
 
-def figura2():
-    d = pd.read_csv(SALIDA / "m2_delta_largo.csv")
-    d = d[(d["variante"] == "dosis_2026")]
-    fig, axs = plt.subplots(1, 2, figsize=(7.6, 3.4), sharey=True)
-    for ax, (y, titulo) in zip(axs, (("inactividad", "Inactividad"), ("formal", "Empleo formal"))):
-        x = d[d["y"] == y].sort_values("exp")
-        pos = np.arange(len(x))
-        es26 = (x["exp"] == 2026).to_numpy()
-        for i, (c, s, a) in enumerate(zip(x["coef"], x["se"], es26)):
-            col = AZUL if a else GRIS
-            ax.errorbar(pos[i], c, yerr=1.96 * s, fmt="o", color=col, ms=6, elinewidth=1.4, capsize=0)
-        ax.axhline(0, color=GRIS, linewidth=0.8)
-        ax.set_xticks(pos, [str(a)[2:] for a in x["exp"]], fontsize=8.5)
-        ax.set_title(titulo, color=TINTA, fontsize=10, loc="left")
-        ax.set_xlabel("Año del alza (pares t−1 a t)")
-    axs[0].set_ylabel("δ por unidad de brecha de 2026")
-    axs[0].yaxis.set_major_formatter(COMA)
-    axs[1].text(len(pos) - 1, axs[1].get_ylim()[1] * 0.9, "2026", color=AZUL, ha="center", fontsize=8.5)
-    fig.tight_layout()
-    fig.savefig(FIG / "articulo_fig2_falsos2026.png", dpi=200)
-    plt.close(fig)
-
-
 def figura_alzas():
-    """Tabla 1 en líneas: alza nominal, alza real y brecha media por celda, 2011–2026 (2020–2022 no se usan)."""
-    b = pd.read_csv(SALIDA / "m2_delta_largo_brecha.csv").set_index("exp").reindex(range(2011, 2027)) * 100
+    """Tabla 1: alza nominal y real (descontando la inflación dic–dic del año anterior), 2011–2026; 2020–2022 no se usan."""
+    inflacion, anios = inflacion_dic(), [*range(2011, 2020), *range(2023, 2027)]
+    t = pd.DataFrame({"alza": [SMLV[s] / SMLV[s - 1] - 1 for s in anios]}, index=pd.Index(anios, name="anio"))
+    t["alza_real"] = (1 + t["alza"]) / (1 + pd.Series({s: inflacion[s - 1] for s in anios})) - 1
+    t.to_csv(SALIDA / "m2_alzas.csv")
+    b = t.reindex(range(2011, 2027)) * 100
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     ax.axvspan(2019.5, 2022.5, color="#f1f0ec", linewidth=0)
     ax.text(2021, 21, "2020–2022\nno se usan", color=TINTA2, fontsize=8.5, ha="center", va="top")
-    series = (("alza", "Alza nominal", AZUL, "o"), ("alza_real", "Alza real", "#eb6834", "s"),
-              ("brecha_media", "Brecha media por celda", "#1baf7a", "^"))
+    series = (("alza", "Alza nominal", AZUL, "o"), ("alza_real", "Alza real", "#eb6834", "s"))
     for col, nombre, color, m in series:
         ax.plot(b.index, b[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
         ax.annotate(f"{b.at[2026, col]:.1f} %".replace(".", ","), (2026, b.at[2026, col]), xytext=(6, 0),
@@ -119,7 +100,6 @@ def redondeo():
 if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
     figura1()
-    figura2()
     figura_alzas()
     redondeo()
     print("figuras listas")

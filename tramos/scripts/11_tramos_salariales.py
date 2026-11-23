@@ -13,17 +13,20 @@ en múltiplos del mínimo de t, entre t−1 y t. El contrafactual de 2026 es el 
 - Efecto salarial: cambio del salario medio de los empleos por debajo de 1 + W̄ mínimos.
 - Grupos: todos los asalariados con salario, formales e informales (protección social, como 10).
 
-Uso: python scripts/11_tramos_salariales.py
+Uso: python tramos/scripts/11_tramos_salariales.py
 Salidas: output/m2_tramos_perfil.csv (cambio por tramo), m2_tramos_resumen.csv (estadísticos por año y grupo),
 m2_tramos_inferencia.csv (posición de 2026), m2_tramos_cotas.csv (banda de los años normales), m2_tramos_sin_salario.csv
 """
 import importlib.util
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from did_datos import RAIZ, SALIDA, reponderar
+SALIDA = Path(__file__).resolve().parents[1] / "output"
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # comun.py, en la raíz de analisis/micro
+from comun import ipc, reponderar  # noqa: E402  13, 15 y 16 usan m11.ipc
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]
@@ -43,16 +46,6 @@ def modulo(nombre: str):
 
 
 m10 = modulo("10_series_2007_2026.py")
-
-
-def ipc() -> pd.Series:
-    """Índice de precios al consumidor del DANE por (año, mes), del anexo descargado en insumos/."""
-    x = pd.read_excel(RAIZ / "insumos" / "anex-IPC-Indices-sep2026.xlsx", header=None)
-    cab = x.index[x[0].astype(str).str.strip().eq("Mes")][0]
-    t = x.iloc[cab + 1:cab + 13].set_index(0)
-    t.columns = x.iloc[cab, 1:].astype(float).astype(int)
-    t.index = range(1, 13)
-    return t.stack().astype(float).rename_axis(["mes", "anio"]).swaplevel().sort_index()
 
 
 def tramos(d: pd.DataFrame, factor: float, minimo: float) -> pd.DataFrame:
