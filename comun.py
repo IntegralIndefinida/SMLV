@@ -34,12 +34,23 @@ EDUC = {"Ninguno": "primaria_o_menos", "Primaria": "primaria_o_menos", "Secundar
         "Superior": "superior"}
 
 
-def cargar(a: int) -> pd.DataFrame:
-    """Un año de la GEIH (23 áreas, 15 años o más) con los nombres de columna que espera `indicadores` y la
-    formalidad por protección social. Hasta 2021 el jornalero es P6430 = 8 y desde 2022 es 7."""
+ZONAS = ("23_ciudades", "otras_cabeceras", "rural")
+
+
+def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
+    """Un año de la GEIH (15 años o más) con los nombres de columna que espera `indicadores` y la formalidad por
+    protección social. Hasta 2021 el jornalero es P6430 = 8 y desde 2022 es 7.
+
+    zona: las 23 ciudades; las demás cabeceras municipales (incluidas las otras 9 capitales); o la zona rural (centros
+    poblados y rural disperso). Fuera de las 23 ciudades no hay AREA: `area` es 100 + departamento, la unidad con la
+    que `reponderar` fija la composición educativa.
+    """
     empalme = a in dd.geih.ANIOS_EMPALME
     x = dd.geih.load(a, columns=CRUDAS, empalme=empalme, root=GEIH / ("empalme" if empalme else "data"))
-    x = x[pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23) & (x["edad"] >= 15)]
+    en_23 = pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23)
+    dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,
+              "rural": x["zona"].eq("Rural (centros poblados y disperso)")}[zona]
+    x = x[b(dentro) & (x["edad"] >= 15)]
     col = lambda v: pd.to_numeric(x[v], errors="coerce").astype(float) if v in x else pd.Series(np.nan, index=x.index)
     ocupado, desocupado = b(x["ocupado"].eq(1)), b(x["desocupado"].eq(1))
     asal = ocupado & b(col("P6430").isin([1, 2, 3, 8 if a <= 2021 else 7]))
@@ -50,7 +61,7 @@ def cargar(a: int) -> pd.DataFrame:
     sector = r4 if r4.notna().any() else pd.Series(np.select([r3.isin([50, 51, 52]), r3 == 55, r3.notna()], [47, 55, 0], np.nan), index=x.index)
     d = pd.DataFrame({
         "anio": a, "mes": x["mes"].astype(int), "DIRECTORIO": x["DIRECTORIO"], "SECUENCIA_P": x["SECUENCIA_P"],
-        "area": pd.to_numeric(x["AREA"]).astype(int), "fex": x["fex"].astype(float), "edad": x["edad"].astype(int),
+        "area": (pd.to_numeric(x["AREA"]) if zona == "23_ciudades" else 100 + x["dpto"]).astype(int), "fex": x["fex"].astype(float), "edad": x["edad"].astype(int),
         "mujer": (x["sexo"] == "Mujer").astype(int), "jefe": b(col("P6050").eq(1)).astype(int),
         # educación armonizada de dane-data (P6210 hasta 2021, P3042 desde 2022), en los tres niveles de las celdas
         "educ": x["nivel_educativo"].map(EDUC).astype("string"),

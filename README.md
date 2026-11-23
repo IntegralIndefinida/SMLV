@@ -17,7 +17,7 @@ comun.py              lo que comparten los dos diseños: carga de la GEIH 2007�
 insumos/              anexo del IPC del DANE (ver «Datos»)
 data/                 no versionado: GEIH cruda (data/GEIH/)
 tramos/
-  scripts/            10, 11, 13–16
+  scripts/            10, 11, 13–17
   output/             salidas: CSV, logs y figuras (output/figuras/)
   docs/               notas de resultados
   insumos/            serie de informalidad por pensión del componente macro
@@ -65,7 +65,7 @@ dd.geih.download(empalme=True, root="data/GEIH/empalme")  # series de empalme 20
 ## Ejecución
 
 ```bash
-./reproducir.sh tramos            # el artículo: tramos/ 10, 11 y 13–16
+./reproducir.sh tramos            # el artículo: tramos/ 10, 11 y 13–17
 ./reproducir.sh did               # did/ 01, 02, 04, 09, 12 y 14
 ./reproducir.sh did --apendice    # además el diseño inicial: 06 y apendice_a/05, 07 y 08 (sin 03)
 ./reproducir.sh                   # los dos diseños
@@ -100,6 +100,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `13_tramos_final.py` | Corrida final por tramos, según el plan de análisis fijado antes de correrla | `output/m2_tramos_final*.csv` |
 | `14_figuras_articulo.py` | Figura 1, alzas de la tabla 1 y redondeo del mínimo | `output/figuras/articulo_fig*.png`, `output/m2_alzas.csv`, `output/m2_redondeo_minimo.csv` |
 | `15_revision_robustez.py`, `16_revision_ronda2.py` | Robusteces pedidas en la revisión: Bogotá, sin comercio ni alojamiento, Kaitz por área, reponderación por área × sexo × edad | `output/m2_rev_*.csv`, `output/m2_rev2_*.csv` |
+| `17_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades. Notas en `docs/zonas.md` | `output/m2_zonas*.csv` |
 
 **`did/scripts/`**
 
@@ -129,6 +130,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 ## Notas
 
 - `tramos/docs/resultados.md`: series 2007–2026, tramos piloto y final, y robustez de la revisión.
+- `tramos/docs/zonas.md`: el análisis por tramos en las otras cabeceras y en la zona rural.
 - `did/docs/resultados.md`: resultados del diseño inicial, de los otros efectos y del δ 2011–2026.
 - `did/docs/verificacion_de_supuestos.md`: método, datos y resultados de la validación del DiD (tendencias paralelas y contaminación); el resumen está en `did/output/m2_validez.md`.
 - `did/docs/reporte_sutva.md`, `preguntas_sutva.md`: verificación de SUTVA y preguntas frecuentes sobre ella.

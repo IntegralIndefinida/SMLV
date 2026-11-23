@@ -15,7 +15,7 @@ done
 
 if [[ $diseno != did ]]; then       # análisis por tramos: el del artículo
     for s in 10_series_2007_2026 11_tramos_salariales 13_tramos_final 14_figuras_articulo \
-             15_revision_robustez 16_revision_ronda2; do
+             15_revision_robustez 16_revision_ronda2 17_tramos_zonas; do
         echo "== tramos/$s"; python "tramos/scripts/$s.py"
     done
 fi
