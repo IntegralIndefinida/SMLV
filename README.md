@@ -85,6 +85,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 6.3, sin Bogotá | `output/m2_rev_bogota.csv` | 15 |
 | § 6.3, reponderación solo por área × sexo × edad | `output/m2_rev2_reponderar_ase.csv` | 16 |
 | § 7, Kaitz por área | `output/m2_rev_kaitz_area.csv` | 15 |
+| Tabla 5, § 6.4, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv` | 17 |
 | Apéndice | `output/m2_series_cambios.csv` | 10 |
 
 ## Scripts
