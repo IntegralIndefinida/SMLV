@@ -14,8 +14,7 @@ Cada carpeta es autónoma: solo importa de `comun.py`, nunca de la otra. Las sal
 ```
 comun.py              lo que comparten los dos diseños: carga de la GEIH 2007–2026, reponderación educativa,
                       IPC e indicadores del mercado laboral en niveles
-insumos/              anexo del IPC del DANE (ver «Datos»)
-data/                 no versionado: GEIH cruda (data/GEIH/)
+data/                 anexo del IPC del DANE (ver «Datos») y, sin versionar, la GEIH cruda (data/GEIH/)
 tramos/
   scripts/            10, 11, 13–17
   output/             salidas: CSV, logs y figuras (output/figuras/)
@@ -47,7 +46,7 @@ dd.geih.download(empalme=True, root="data/GEIH/empalme")  # series de empalme 20
 
 **Insumos (incluidos).**
 
-- `insumos/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `comun.ipc` (deflactor de los tramos) y `comun.inflacion_dic` (alza real de la tabla 1 y brecha real del DiD).
+- `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `comun.ipc` (deflactor de los tramos) y `comun.inflacion_dic` (alza real de la tabla 1 y brecha real del DiD).
 - `tramos/insumos/kaitz_mensual.csv`: índice de Kaitz e informalidad por pensión mensuales, 2007–2026. Lo calcula `01b_kaitz_geih.py`, del componente macro del proyecto, que no está en este repositorio. `10_series_2007_2026.py` lo usa solo para comprobar que su serie de informalidad lo reproduce.
 
 ## Entorno
