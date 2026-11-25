@@ -46,7 +46,7 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
     que `reponderar` fija la composición educativa.
     """
     empalme = a in dd.geih.ANIOS_EMPALME
-    x = dd.geih.load(a, columns=CRUDAS, empalme=empalme, root=GEIH / ("empalme" if empalme else "data"))
+    x = dd.geih.load(a, columnas=CRUDAS, empalme=empalme, raiz=GEIH / ("empalme" if empalme else "data"))
     en_23 = pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23)
     dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,
               "rural": x["zona"].eq("Rural (centros poblados y disperso)")}[zona]
