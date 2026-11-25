@@ -56,15 +56,16 @@ def figura1():
 
 
 def figura_alzas():
-    """Figura 1: alza nominal y real (descontando la inflación dic–dic del año anterior), 2011–2026; 2020–2022 no se usan."""
-    inflacion, anios = inflacion_dic(), [*range(2011, 2020), *range(2023, 2027)]
+    """Figura 1: alza nominal y real (descontando la inflación dic–dic del año anterior), 2011–2026; 2020–2022 se
+    muestran sombreados porque no entran en el análisis."""
+    inflacion, anios = inflacion_dic(), range(2011, 2027)
     t = pd.DataFrame({"alza": [SMLV[s] / SMLV[s - 1] - 1 for s in anios]}, index=pd.Index(anios, name="anio"))
     t["alza_real"] = (1 + t["alza"]) / (1 + pd.Series({s: inflacion[s - 1] for s in anios})) - 1
     t.to_csv(SALIDA / "m2_alzas.csv")
-    b = t.reindex(range(2011, 2027)) * 100
+    b = t * 100
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     ax.axvspan(2019.5, 2022.5, color="#f1f0ec", linewidth=0)
-    ax.text(2021, 21, "2020–2022\nno se usan", color=TINTA2, fontsize=8.5, ha="center", va="top")
+    ax.text(2021, 21, "2020–2022: no\nentran en el análisis", color=TINTA2, fontsize=8.5, ha="center", va="top")
     series = (("alza", "Alza nominal", AZUL, "o"), ("alza_real", "Alza real", "#eb6834", "s"))
     for col, nombre, color, m in series:
         ax.plot(b.index, b[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
