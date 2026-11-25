@@ -46,7 +46,7 @@ dd.geih.download(empalme=True, root="data/GEIH/empalme")  # series de empalme 20
 
 **Insumos (incluidos).**
 
-- `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `comun.ipc` (deflactor de los tramos) y `comun.inflacion_dic` (alza real de la tabla 1 y brecha real del DiD).
+- `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `comun.ipc` (deflactor de los tramos) y `comun.inflacion_dic` (alza real de la figura 1 y brecha real del DiD).
 - `tramos/insumos/kaitz_mensual.csv`: índice de Kaitz e informalidad por pensión mensuales, 2007–2026. Lo calcula `01b_kaitz_geih.py`, del componente macro del proyecto, que no está en este repositorio. `10_series_2007_2026.py` lo usa solo para comprobar que su serie de informalidad lo reproduce.
 
 ## Entorno
@@ -76,15 +76,15 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 
 | Artículo | Salida (en `tramos/`) | Script |
 |---|---|---|
-| Tabla 1, alzas nominal y real | `output/m2_alzas.csv` | 14 |
+| Figura 1, alzas nominal y real | `output/figuras/articulo_fig_alzas.png`, `output/m2_alzas.csv` | 14 |
 | § 4.3, redondeo de los salarios | `output/m2_redondeo_minimo.csv` | 14 |
-| Figura 1 | `output/figuras/articulo_fig1_tramos.png`, `output/m2_tramos_final_perfil.csv` | 14, 13 |
-| Tablas 2 y 4 | `output/m2_tramos_final.csv`; tabla 4 también `output/m2_rev_sin_comercio.csv` | 13, 15 |
-| Tabla 3 | `output/m2_series_jerarquia.csv` | 10 |
+| Figura 2 | `output/figuras/articulo_fig1_tramos.png`, `output/m2_tramos_final_perfil.csv` | 14, 13 |
+| Tablas 1 y 3 | `output/m2_tramos_final.csv`; tabla 3 también `output/m2_rev_sin_comercio.csv` | 13, 15 |
+| Tabla 2 | `output/m2_series_jerarquia.csv` | 10 |
 | § 6.3, sin Bogotá | `output/m2_rev_bogota.csv` | 15 |
 | § 6.3, reponderación solo por área × sexo × edad | `output/m2_rev2_reponderar_ase.csv` | 16 |
 | § 7, Kaitz por área | `output/m2_rev_kaitz_area.csv` | 15 |
-| Tabla 5, § 6.4, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv` | 17 |
+| Tabla 4, § 6.4, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv` | 17 |
 | Apéndice | `output/m2_series_cambios.csv` | 10 |
 
 ## Scripts
@@ -98,7 +98,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `10_series_2007_2026.py` | Los indicadores de `comun.py` en niveles desde 2007, con formalidad por protección social | `output/m2_series_*.csv` |
 | `11_tramos_salariales.py` | Empleo asalariado por tramo de salario real (piloto del análisis por tramos) | `output/m2_tramos_*.csv` |
 | `13_tramos_final.py` | Corrida final por tramos, según el plan de análisis fijado antes de correrla | `output/m2_tramos_final*.csv` |
-| `14_figuras_articulo.py` | Figura 1, alzas de la tabla 1 y redondeo del mínimo | `output/figuras/articulo_fig*.png`, `output/m2_alzas.csv`, `output/m2_redondeo_minimo.csv` |
+| `14_figuras_articulo.py` | Figuras 1 (alzas) y 2 (tramos) y redondeo del mínimo | `output/figuras/articulo_fig*.png`, `output/m2_alzas.csv`, `output/m2_redondeo_minimo.csv` |
 | `15_revision_robustez.py`, `16_revision_ronda2.py` | Robusteces pedidas en la revisión: Bogotá, sin comercio ni alojamiento, Kaitz por área, reponderación por área × sexo × edad | `output/m2_rev_*.csv`, `output/m2_rev2_*.csv` |
 | `17_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades. Notas en `docs/zonas.md` | `output/m2_zonas*.csv` |
 

@@ -1,8 +1,8 @@
 """Figuras y cifras del artículo (etapa 2 del pipeline de ARS), a partir de la salida de 13.
 
-Figura 1: cambio del empleo asalariado por tramo salarial en 2026 frente al contrafactual (especificación principal,
+Figura 2: cambio del empleo asalariado por tramo salarial en 2026 frente al contrafactual (especificación principal,
 total de asalariados), con el rango de los 12 años normales (cada uno frente al promedio de los otros 11).
-Tabla 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
+Figura 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
 
 Uso: python tramos/scripts/14_figuras_articulo.py
 Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
@@ -56,7 +56,7 @@ def figura1():
 
 
 def figura_alzas():
-    """Tabla 1: alza nominal y real (descontando la inflación dic–dic del año anterior), 2011–2026; 2020–2022 no se usan."""
+    """Figura 1: alza nominal y real (descontando la inflación dic–dic del año anterior), 2011–2026; 2020–2022 no se usan."""
     inflacion, anios = inflacion_dic(), [*range(2011, 2020), *range(2023, 2027)]
     t = pd.DataFrame({"alza": [SMLV[s] / SMLV[s - 1] - 1 for s in anios]}, index=pd.Index(anios, name="anio"))
     t["alza_real"] = (1 + t["alza"]) / (1 + pd.Series({s: inflacion[s - 1] for s in anios})) - 1

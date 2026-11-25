@@ -6,7 +6,7 @@ asalariados, especificación principal) y corre las siete pruebas de robustez de
 
 Uso: python tramos/scripts/13_tramos_final.py
 Salidas: output/m2_tramos_final.csv (P1 y P2 por variante y grupo), m2_tramos_final_regla.csv (elección de W̄),
-m2_tramos_final_perfil.csv (cambio por tramo de la especificación principal, para la figura 1),
+m2_tramos_final_perfil.csv (cambio por tramo de la especificación principal, para la figura 2),
 m2_tramos_final_deflactor.csv (crecimiento de los salarios altos frente al IPC, para leer esa prueba)
 """
 import importlib.util
