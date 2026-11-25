@@ -1,11 +1,12 @@
-"""Figuras y cifras del artículo (etapa 2 del pipeline de ARS), a partir de la salida de 13.
+"""Figuras y cifras del artículo (etapa 2 del pipeline de ARS), a partir de la salida de 13 y de 10.
 
-Figura 2: cambio del empleo asalariado por tramo salarial en 2026 frente al contrafactual (especificación principal,
+Figura 3: cambio del empleo asalariado por tramo salarial en 2026 frente al contrafactual (especificación principal,
 total de asalariados), con el rango de los 12 años normales (cada uno frente al promedio de los otros 11).
 Figura 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
+Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e informales, de la salida de 10.
 
 Uso: python tramos/scripts/14_figuras_articulo.py
-Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
+Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
 """
 import sys
 from pathlib import Path
@@ -78,6 +79,31 @@ def figura_alzas():
     plt.close(fig)
 
 
+def figura_en_minimo():
+    """Figura 2: asalariados de tiempo completo que ganan el mínimo (±5 %), formales e informales, febrero–junio, de
+    la serie en niveles de 10; 2026 con la composición educativa de 2025, como el apéndice."""
+    s = pd.read_csv(SALIDA / "m2_series_niveles.csv")
+    s = s[s["indicador"].isin(["en_min_formal", "en_min_informal"])]
+    s = s[(s["variante"] == "original") & (s["anio"].between(2011, 2025))
+          | (s["variante"] == "composicion_fija") & (s["anio"] == 2026)]
+    t = s.pivot(index="anio", columns="indicador", values="valor") * 100
+    assert list(t.index) == list(range(2011, 2027)), t.index
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    for col, nombre, color, m in (("en_min_formal", "Formales", AZUL, "o"), ("en_min_informal", "Informales", "#eb6834", "s")):
+        ax.plot(t.index, t[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
+        ax.annotate(f"{t.at[2026, col]:.1f} %".replace(".", ","), (2026, t.at[2026, col]), xytext=(6, 0),
+                    textcoords="offset points", va="center", fontsize=8.5, color=TINTA)
+    ax.set_xlim(2010.5, 2027.2)
+    ax.set_ylim(0, 40)
+    ax.set_xticks(range(2011, 2027, 2))
+    ax.set_ylabel("Por ciento de los asalariados\nde tiempo completo")
+    ax.yaxis.set_major_formatter(COMA)
+    ax.legend(frameon=False, loc="lower left", fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig(FIG / "articulo_fig_en_minimo.png", dpi=200)
+    plt.close(fig)
+
+
 def redondeo():
     """Cifra del texto: asalariados que reportan exactamente el mínimo o 1.750.000 (redondeo por debajo), febrero–junio."""
     import importlib.util
@@ -99,5 +125,6 @@ if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
     figura1()
     figura_alzas()
+    figura_en_minimo()
     redondeo()
     print("figuras listas")

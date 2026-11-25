@@ -77,8 +77,9 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Artículo | Salida (en `tramos/`) | Script |
 |---|---|---|
 | Figura 1, alzas nominal y real | `output/figuras/articulo_fig_alzas.png`, `output/m2_alzas.csv` | 14 |
+| Figura 2, § 2.4, asalariados que ganan el mínimo | `output/figuras/articulo_fig_en_minimo.png`, `output/m2_series_niveles.csv` | 14, 10 |
 | § 4.3, redondeo de los salarios | `output/m2_redondeo_minimo.csv` | 14 |
-| Figura 2 | `output/figuras/articulo_fig1_tramos.png`, `output/m2_tramos_final_perfil.csv` | 14, 13 |
+| Figura 3 | `output/figuras/articulo_fig1_tramos.png`, `output/m2_tramos_final_perfil.csv` | 14, 13 |
 | Tablas 1 y 3 | `output/m2_tramos_final.csv`; tabla 3 también `output/m2_rev_sin_comercio.csv` | 13, 15 |
 | Tabla 2 | `output/m2_series_jerarquia.csv` | 10 |
 | § 6.3, sin Bogotá | `output/m2_rev_bogota.csv` | 15 |
@@ -98,7 +99,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `10_series_2007_2026.py` | Los indicadores de `comun.py` en niveles desde 2007, con formalidad por protección social | `output/m2_series_*.csv` |
 | `11_tramos_salariales.py` | Empleo asalariado por tramo de salario real (piloto del análisis por tramos) | `output/m2_tramos_*.csv` |
 | `13_tramos_final.py` | Corrida final por tramos, según el plan de análisis fijado antes de correrla | `output/m2_tramos_final*.csv` |
-| `14_figuras_articulo.py` | Figuras 1 (alzas) y 2 (tramos) y redondeo del mínimo | `output/figuras/articulo_fig*.png`, `output/m2_alzas.csv`, `output/m2_redondeo_minimo.csv` |
+| `14_figuras_articulo.py` | Figuras 1 (alzas), 2 (en el mínimo) y 3 (tramos) y redondeo del mínimo | `output/figuras/articulo_fig*.png`, `output/m2_alzas.csv`, `output/m2_redondeo_minimo.csv` |
 | `15_revision_robustez.py`, `16_revision_ronda2.py` | Robusteces pedidas en la revisión: Bogotá, sin comercio ni alojamiento, Kaitz por área, reponderación por área × sexo × edad | `output/m2_rev_*.csv`, `output/m2_rev2_*.csv` |
 | `17_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades. Notas en `docs/zonas.md` | `output/m2_zonas*.csv` |
 
