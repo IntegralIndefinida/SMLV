@@ -20,7 +20,7 @@ from matplotlib.ticker import FuncFormatter
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
-from comun import SMLV, inflacion_dic  # noqa: E402
+from comun import SMLV, b, cargar, inflacion_dic  # noqa: E402
 
 COMA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))   # decimales en español
 
@@ -106,16 +106,10 @@ def figura_en_minimo():
 
 def redondeo():
     """Cifra del texto: asalariados que reportan exactamente el mínimo o 1.750.000 (redondeo por debajo), febrero–junio."""
-    import importlib.util
-    from pathlib import Path
-    ruta = Path(__file__).resolve().parent / "01_series_2007_2026.py"
-    spec = importlib.util.spec_from_file_location("m01", ruta)
-    m01 = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m01)
     filas = []
     for a, valores in ((2025, (1_423_500, 1_400_000)), (2026, (1_750_905, 1_750_000))):
-        d = m01.cargar(a)
-        d = d[d["mes"].between(2, 6) & d["salario"].notna() & m01.b(d["asalariado"])]
+        d = cargar(a)
+        d = d[d["mes"].between(2, 6) & d["salario"].notna() & b(d["asalariado"])]
         for v in valores:
             filas.append({"anio": a, "salario_reportado": v, "pct_asalariados": d.loc[d["salario"] == v, "fex"].sum() / d["fex"].sum()})
     pd.DataFrame(filas).to_csv(SALIDA / "m2_redondeo_minimo.csv", index=False)
