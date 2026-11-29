@@ -25,10 +25,8 @@ def b(s) -> np.ndarray:
 
 # ---------- GEIH 2007–2026 a nivel persona, formalidad por protección social ----------
 
-CRUDAS = ["P6500", "P6510", "P6585S2", "P6590", "P6600", "P6440", "P6450", "P6460", "P6426", "P6170", "P6008",
-          "P6100", "P6870", "P3069"]
-COPIAS = ["P6800", "P6430", "P6920", "INGLABO", "P6426", "P6510", "P6585S2", "P6590", "P6600", "P6440", "P6450", "P6460",
-          "P6170", "P6008", "P6100", "P3042"]
+CRUDAS = ["P6500", "P6426"]                                    # salario y meses en la empresa
+COPIAS = ["P6800", "P6430", "P6920", "INGLABO", "P6426", "P3042"]
 EDUC = {"Ninguno": "primaria_o_menos", "Primaria": "primaria_o_menos", "Secundaria": "secundaria", "Media": "secundaria",
         "Superior": "superior"}
 
@@ -66,7 +64,6 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
         "educ": x["nivel_educativo"].map(EDUC).astype("string"),
         "estado": np.select([ocupado & protegido, ocupado, desocupado], ["formal", "informal", "desempleo"], "inactividad"),
         "asalariado": asal, "asal_formal": asal & protegido, "salario": salario.where(asal & (salario > 0)),
-        "P3069": col("P3069") if "P3069" in x else col("P6870"),      # mismas categorías hasta 100 personas
         "RAMA2D_R4": sector,
         **{v: col(v) for v in COPIAS}})
     return d.reset_index(drop=True)
@@ -139,7 +136,6 @@ BANDAS = ["bajo_ant", "entre", "en_min", "sobre"]
 
 def indicadores(d: pd.DataFrame, smlmv: dict, tol: float = TOL) -> dict:
     """{nombre: (universo, valor)}, alineados con las filas de d. Valor 0/1, salvo las horas."""
-    si = lambda col, v=1: b(d[col].eq(v))
     w, horas = d["salario"], d["P6800"]
     m, m0 = d["anio"].map(smlmv), (d["anio"] - 1).map(smlmv)
     asal = b(d["asalariado"]) & b(w.notna())
@@ -156,32 +152,15 @@ def indicadores(d: pd.DataFrame, smlmv: dict, tol: float = TOL) -> dict:
         for k in BANDAS:
             ind[f"{k}_{g}"] = (u, bandas[k])
 
-    # Independientes que cotizan a pensión (sin los ya pensionados), por ingreso en mínimos del año
+    # Independientes que cotizan a pensión (sin los ya pensionados)
     indep = ocupado & b(d["P6430"].isin([4, 5])) & b(d["P6920"].isin([1, 2]))
-    r = d["INGLABO"] / m
-    ind["cotiza_indep"] = (indep, si("P6920"))
-    for k, u in (("menos_de_1", b(r > 0) & b(r < 1)), ("de_1_a_2_5", b(r >= 1) & b(r < 2.5)), ("mas_de_2_5", b(r >= 2.5))):
-        ind[f"cotiza_indep_{k}"] = (indep & u, si("P6920"))
+    ind["cotiza_indep"] = (indep, b(d["P6920"].eq(1)))
 
-    # Asalariados formales: horas, contrataciones del año, tamaño de empresa y sector
+    # Asalariados formales: horas y contrataciones del año
     ind["horas_formal"] = (af & b(horas.notna()), horas.fillna(0).to_numpy(dtype=float))
-    ind["parcial_formal"] = (af & b(horas.notna()), b(horas < 40))
     ind["contratado_en_el_anio"] = (af & b(d["P6426"].notna()) & b(d["mes"] >= 2), b(d["P6426"] < d["mes"]))
-    ind["empresa_hasta_10"] = (af & b(d["P3069"].notna()), b(d["P3069"] <= 4))
-    ind["empresa_mas_50"] = (af & b(d["P3069"].notna()), b(d["P3069"] >= 8))
-    ind["comercio_alojamiento"] = (af & b(d["RAMA2D_R4"].notna()), b(d["RAMA2D_R4"].isin([45, 46, 47, 55, 56])))
 
-    # Todos los asalariados: calidad del empleo
-    ind["contrato_escrito"] = (asal, si("P6440") & si("P6450", 2))
-    ind["contrato_indefinido"] = (asal, si("P6440") & si("P6460"))
-    ind["horas_extra"] = (asal, si("P6510"))
-    ind["pago_en_especie"] = (asal, si("P6590") | si("P6600"))
-    ind["auxilio_transporte"] = (asal, si("P6585S2"))
-
-    # Jóvenes de 15 a 24 años y estados laborales de toda la población en edad de trabajar
-    joven = b(d["edad"] <= 24)
-    ind["joven_asiste"] = (joven, si("P6170"))
-    ind["joven_nini"] = (joven, ~si("P6170") & ~ocupado)
+    # Estados laborales de toda la población en edad de trabajar
     todos = np.ones(len(d), dtype=bool)
     for e in ESTADOS:
         ind[e] = (todos, b(d["estado"].eq(e)))

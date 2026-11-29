@@ -34,7 +34,6 @@ def indicadores(d: pd.DataFrame) -> dict:
     ind = funciones.indicadores(d, SMLV)
     ocupado = b(d["estado"].isin(["formal", "informal"]))
     ind["ocupados_cotizan"] = (ocupado & b(d["P6920"].isin([1, 2])), b(d["P6920"].eq(1)))     # § 1: los que no cotizan
-    ind["formales_salud_contributiva"] = (ocupado & b(d["estado"].eq("formal")), b(d["P6100"].isin([1, 2])))
     return ind
 
 
