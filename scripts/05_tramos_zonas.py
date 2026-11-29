@@ -18,15 +18,13 @@ m2_zonas_derrames.csv (perfil de derrames por zona), m2_zonas_muestra.csv (asala
 de 2025)
 """
 import importlib.util
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
-from comun import SMLV, ZONAS, b, cargar  # noqa: E402
+from funciones import SMLV, ZONAS, b, cargar
 
 ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m02", ruta)

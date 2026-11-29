@@ -1,7 +1,7 @@
-"""Código que comparten los scripts: rutas de la GEIH y los insumos, la GEIH 2007–2026 a nivel persona, la
+"""Funciones que comparten los scripts: rutas de la GEIH y los insumos, la GEIH 2007–2026 a nivel persona, la
 reponderación por composición educativa, el IPC y los indicadores del mercado laboral en niveles.
 
-Los scripts lo importan añadiendo esta carpeta a sys.path.
+Los scripts de esta carpeta lo importan con `import funciones`.
 """
 from pathlib import Path
 
@@ -9,7 +9,7 @@ import dane_data as dd
 import numpy as np
 import pandas as pd
 
-RAIZ = Path(__file__).resolve().parent
+RAIZ = Path(__file__).resolve().parents[1]   # raíz del repositorio
 GEIH = RAIZ / "data" / "GEIH"           # data/ (GEIH 2007–2026) y empalme/ (series de empalme 2010–2020)
 INSUMOS = RAIZ / "data"                 # anexo del IPC; versionado por una excepción en .gitignore
 SMLV = dd.SMLV

@@ -21,15 +21,13 @@ m2_tramos_final_perfil.csv (cambio por tramo de la especificación principal, pa
 m2_tramos_final_deflactor.csv (crecimiento de los salarios altos frente al IPC, para leer esa prueba)
 y m2_tramos_sin_salario.csv (asalariados sin salario reportado, por año)
 """
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
-from comun import SMLV, b, cargar, ipc, reponderar  # noqa: E402  04 y 05 los usan como m02.*
+from funciones import SMLV, b, cargar, ipc, reponderar  # 04 y 05 los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]

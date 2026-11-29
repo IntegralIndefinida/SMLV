@@ -8,15 +8,13 @@ que sí.
 Uso: python scripts/06_ocupados_en_minimo.py
 Salida: output/m2_ocupados_en_minimo.csv (año, ocupados en millones, fracción que gana el mínimo, sin ingreso)
 """
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
-from comun import SMLV, TOL, ZONAS, b, cargar  # noqa: E402
+from funciones import SMLV, TOL, ZONAS, b, cargar
 
 
 def fila(a: int) -> dict:

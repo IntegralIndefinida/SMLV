@@ -61,7 +61,7 @@ def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
 
 
 def celda(d: pd.DataFrame) -> pd.Series:
-    ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)  # mismos grupos que comun.reponderar
+    ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)  # mismos grupos que funciones.reponderar
     return d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
 
 

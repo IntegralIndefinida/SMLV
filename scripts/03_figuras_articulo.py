@@ -8,7 +8,6 @@ Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e inform
 Uso: python scripts/03_figuras_articulo.py
 Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
 """
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -19,8 +18,7 @@ import pandas as pd
 from matplotlib.ticker import FuncFormatter
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
-from comun import SMLV, b, cargar, inflacion_dic  # noqa: E402
+from funciones import SMLV, b, cargar, inflacion_dic
 
 COMA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))   # decimales en español
 
