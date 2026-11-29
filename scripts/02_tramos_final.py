@@ -13,7 +13,7 @@ artículo:
   empleos (como el MW + $4 de Cengiz et al. con derrames hasta $3), y se reportan para toda la rejilla de W̄ (tabla 4).
 Corre las pruebas de robustez de la tabla 7 con W̄ = 0,75.
 
-Uso: python scripts/03_tramos_final.py
+Uso: python scripts/02_tramos_final.py
 Salidas: output/m2_tramos_final.csv (resultados por variante y grupo), m2_tramos_final_wbar.csv (los mismos para cada
 W̄ de la rejilla), m2_tramos_final_derrames.csv (cambio por bandas de 0,25 desde el mínimo, con y sin salarios redondos),
 m2_tramos_final_cobertura.csv (fracción de los asalariados de 2025 que cubre cada ventana),
@@ -29,7 +29,7 @@ import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
-from comun import SMLV, b, cargar, ipc, reponderar  # noqa: E402  05, 06 y 07 los usan como m03.*
+from comun import SMLV, b, cargar, ipc, reponderar  # noqa: E402  04 y 05 los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]

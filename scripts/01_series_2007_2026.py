@@ -107,7 +107,7 @@ def main():
                          "desde_en_minimos": lim[(a, v)][k, 0] / SMLV[a], "hasta_en_minimos": lim[(a, v)][k, 1] / SMLV[a],
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
                          "alza": SMLV[a] / SMLV[a - 1] - 1} for (a, v), x in dec.items() for k in range(10)])
-    # Real: deflactado por el IPC de enero a mayo, los meses de los salarios de febrero–junio (como en 03)
+    # Real: deflactado por el IPC de enero a mayo, los meses de los salarios de febrero–junio (como en 02)
     p = comun.ipc()
     inflacion = jer["anio"].map(lambda a: p.loc[(a, slice(1, 5))].mean() / p.loc[(a - 1, slice(1, 5))].mean())
     jer["crecimiento_real"] = (1 + jer["crecimiento"]) / inflacion - 1

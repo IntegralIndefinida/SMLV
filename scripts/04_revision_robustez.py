@@ -1,16 +1,16 @@
-"""Etapa 4 del pipeline de ARS: análisis pedidos por la revisión (RR-04 a RR-06), con las funciones de 03.
+"""Etapa 4 del pipeline de ARS: análisis pedidos por la revisión (RR-04 a RR-06), con las funciones de 02.
 
 RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área (febrero–junio de 2025), y diferencia
        del efecto sobre el empleo asalariado total entre Bogotá y el resto, con su posición entre los 12 falsos 2026.
-       Además (§ 6.5 del artículo): los resultados de 03 en Bogotá y en las otras 22 ciudades por separado, y cómo se
+       Además (§ 6.5 del artículo): los resultados de 02 en Bogotá y en las otras 22 ciudades por separado, y cómo se
        diferencian en 2025 (población, formalidad, salario medio, mordida del mínimo).
 RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) y alojamiento y comida (55–56), las ramas
        con más trabajo nocturno y dominical, que la reforma laboral de 2025 encareció.
 RR-06: la especificación principal reponderando 2026 solo por área × sexo × edad: lleva la estructura de 2026 a la de
-       febrero–junio de 2025 dentro de cada mes, sin tocar la educación. La composición fija de 03 hace lo contrario:
+       febrero–junio de 2025 dentro de cada mes, sin tocar la educación. La composición fija de 02 hace lo contrario:
        conserva área × sexo × edad y fija la educación dentro de cada celda.
 
-Uso: python scripts/05_revision_robustez.py
+Uso: python scripts/04_revision_robustez.py
 Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
 parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
 m2_rev2_reponderar_ase.csv (versiones principal, sin reponderar y solo área × sexo × edad)
@@ -23,11 +23,11 @@ import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 
-ruta = Path(__file__).resolve().parent / "03_tramos_final.py"
-spec = importlib.util.spec_from_file_location("m03", ruta)
-m03 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m03)
-WBAR, NOR = m03.WBAR, m03.NORMALES
+ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
+spec = importlib.util.spec_from_file_location("m02", ruta)
+m02 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m02)
+WBAR, NOR = m02.WBAR, m02.NORMALES
 
 
 def mediana(x):
@@ -38,10 +38,10 @@ def mediana(x):
 
 def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
     """Rasgos de febrero–junio: población, formalidad, salarios y mordida del mínimo (d es un año, 2025)."""
-    d = d[m03.b(d["mes"].isin(m03.MESES))]
+    d = d[m02.b(d["mes"].isin(m02.MESES))]
     w = d["fex"].to_numpy()
-    ocu, formal = m03.b(d["estado"].isin(["formal", "informal"])), m03.b(d["estado"].eq("formal"))
-    asal, asal_f = m03.b(d["asalariado"]), m03.b(d["asal_formal"])
+    ocu, formal = m02.b(d["estado"].isin(["formal", "informal"])), m02.b(d["estado"].eq("formal"))
+    asal, asal_f = m02.b(d["asalariado"]), m02.b(d["asal_formal"])
     con = asal & d["salario"].notna().to_numpy()
     s = d["salario"].to_numpy()
     media = lambda m: np.average(s[m], weights=w[m])
@@ -49,10 +49,10 @@ def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
             "ocupados_millones": w[ocu].sum() / d["mes"].nunique() / 1e6,
             "formalidad_ocupados": w[formal].sum() / w[ocu].sum(), "formalidad_asalariados": w[asal_f].sum() / w[asal].sum(),
             "salario_medio": media(con), "salario_medio_formal": media(con & asal_f), "salario_medio_informal": media(con & ~asal_f),
-            "salario_medio_minimos": media(con) / m03.SMLV[2025],
-            "razon_minimo_mediana_formal": m03.SMLV[2025] / mediana(d[con & asal_f]),
-            "bajo_minimo_2025": w[con & (s < m03.SMLV[2025])].sum() / w[con].sum(),
-            "bajo_minimo_2026": w[con & (s * inflacion < m03.SMLV[2026])].sum() / w[con].sum()}
+            "salario_medio_minimos": media(con) / m02.SMLV[2025],
+            "razon_minimo_mediana_formal": m02.SMLV[2025] / mediana(d[con & asal_f]),
+            "bajo_minimo_2025": w[con & (s < m02.SMLV[2025])].sum() / w[con].sum(),
+            "bajo_minimo_2026": w[con & (s * inflacion < m02.SMLV[2026])].sum() / w[con].sum()}
 
 
 def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
@@ -67,7 +67,7 @@ def celda(d: pd.DataFrame) -> pd.Series:
 
 def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
     """2026 con la participación de cada área × sexo × edad de 2025 y el total mensual de 2026."""
-    ref = d25[d25["mes"].isin(m03.MESES)]
+    ref = d25[d25["mes"].isin(m02.MESES)]
     p25 = ref.groupby(celda(ref))["fex"].sum()
     p25 /= p25.sum()
     d = d26.copy()
@@ -84,14 +84,14 @@ def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    p = m03.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m03.ANIOS}
-    base = {a: m03.cargar(a) for a in m03.ANIOS}
+    p = m02.ipc()
+    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
+    base = {a: m02.cargar(a) for a in m02.ANIOS}
 
     # RR-04a: razón mínimo / mediana del salario formal por área, 2025
     d = base[2025]
-    d = d[m03.b(d["asal_formal"]) & d["salario"].notna().to_numpy() & m03.b(d["mes"].isin(m03.MESES))]
-    k = pd.DataFrame([{"area": a, "razon_minimo_mediana": m03.SMLV[2025] / mediana(g), "asalariados_formales": g["fex"].sum()}
+    d = d[m02.b(d["asal_formal"]) & d["salario"].notna().to_numpy() & m02.b(d["mes"].isin(m02.MESES))]
+    k = pd.DataFrame([{"area": a, "razon_minimo_mediana": m02.SMLV[2025] / mediana(g), "asalariados_formales": g["fex"].sum()}
                       for a, g in d.groupby("area")]).sort_values("razon_minimo_mediana")
     k.to_csv(SALIDA / "m2_rev_kaitz_area.csv", index=False)
 
@@ -101,14 +101,14 @@ def main():
            "resto": {a: v[v["area"] != 11].reset_index(drop=True) for a, v in base.items()}}
     efectos, resumen = {}, []
     for nombre, dd in sub.items():
-        res, _ = m03.estimar(m03.con_composicion_fija(dd), precios)
-        resumen += m03.resumir(res, NOR, WBAR, "2026_cf", nombre)
-        for g in m03.GRUPOS:
+        res, _ = m02.estimar(m02.con_composicion_fija(dd), precios)
+        resumen += m02.resumir(res, NOR, WBAR, "2026_cf", nombre)
+        for g in m02.GRUPOS:
             efectos[(nombre, g)] = efecto_por_evento(res, g)
     pd.DataFrame(resumen).to_csv(SALIDA / "m2_rev_bogota_resumen.csv", index=False)
     desc = pd.DataFrame([describir(dd[2025], nombre, precios[2026] / precios[2025]) for nombre, dd in sub.items()])
     desc.to_csv(SALIDA / "m2_rev_bogota_descriptivos.csv", index=False)
-    for g in m03.GRUPOS:
+    for g in m02.GRUPOS:
         dif = efectos[("bogota", g)] - efectos[("resto", g)]
         nor = dif[[str(n) for n in NOR]]
         v = dif["2026_cf"]
@@ -120,22 +120,22 @@ def main():
     # RR-05: sin comercio ni alojamiento y comida
     def sin_ramas(v):
         v = v.copy()
-        fuera = m03.b(v["RAMA2D_R4"].isin([45, 46, 47, 55, 56]))
-        v["asalariado"], v["asal_formal"] = m03.b(v["asalariado"]) & ~fuera, m03.b(v["asal_formal"]) & ~fuera
+        fuera = m02.b(v["RAMA2D_R4"].isin([45, 46, 47, 55, 56]))
+        v["asalariado"], v["asal_formal"] = m02.b(v["asalariado"]) & ~fuera, m02.b(v["asal_formal"]) & ~fuera
         return v
-    datos = m03.con_composicion_fija({a: sin_ramas(v) for a, v in base.items()})
-    res, _ = m03.estimar(datos, precios)
-    pd.DataFrame(m03.resumir(res, NOR, WBAR, "2026_cf", "sin comercio ni alojamiento")).to_csv(SALIDA / "m2_rev_sin_comercio.csv", index=False)
+    datos = m02.con_composicion_fija({a: sin_ramas(v) for a, v in base.items()})
+    res, _ = m02.estimar(datos, precios)
+    pd.DataFrame(m02.resumir(res, NOR, WBAR, "2026_cf", "sin comercio ni alojamiento")).to_csv(SALIDA / "m2_rev_sin_comercio.csv", index=False)
 
     # RR-06: solo área × sexo × edad. El total de cada mes se conserva: la reponderación solo mueve peso entre celdas.
     ase = solo_area_sexo_edad(base[2025], base[2026])
     assert np.allclose(ase.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())
     # estimar() tiene fijo el evento "2026_cf": la versión nueva entra en ese lugar en una segunda corrida.
-    res, _ = m03.estimar(m03.con_composicion_fija(base), precios)
-    res_ase, _ = m03.estimar({**base, "2026_cf": ase}, precios)
-    rr06 = pd.DataFrame(m03.resumir(res, NOR, WBAR, "2026_cf", "principal (composición educativa fija)")
-                        + m03.resumir(res, NOR, WBAR, "2026", "sin reponderar")
-                        + m03.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
+    res, _ = m02.estimar(m02.con_composicion_fija(base), precios)
+    res_ase, _ = m02.estimar({**base, "2026_cf": ase}, precios)
+    rr06 = pd.DataFrame(m02.resumir(res, NOR, WBAR, "2026_cf", "principal (composición educativa fija)")
+                        + m02.resumir(res, NOR, WBAR, "2026", "sin reponderar")
+                        + m02.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
     rr06.to_csv(SALIDA / "m2_rev2_reponderar_ase.csv", index=False)
 
     pd.set_option("display.width", 220)

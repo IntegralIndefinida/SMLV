@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-for s in 01_series_2007_2026 03_tramos_final 04_figuras_articulo \
-         05_revision_robustez 07_tramos_zonas 09_ocupados_en_minimo; do
+for s in 01_series_2007_2026 02_tramos_final 03_figuras_articulo \
+         04_revision_robustez 05_tramos_zonas 06_ocupados_en_minimo; do
     echo "== scripts/$s"; python "scripts/$s.py"
 done

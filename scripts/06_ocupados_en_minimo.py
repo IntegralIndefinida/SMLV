@@ -5,7 +5,7 @@ Ocupados de 15 años o más de todo el país (las 23 ciudades, las demás cabece
 ingreso laboral (INGLABO) entre 95 % y 105 % del mínimo de su año; los que no reportan ingreso se reparten como los
 que sí.
 
-Uso: python scripts/09_ocupados_en_minimo.py
+Uso: python scripts/06_ocupados_en_minimo.py
 Salida: output/m2_ocupados_en_minimo.csv (año, ocupados en millones, fracción que gana el mínimo, sin ingreso)
 """
 import sys
