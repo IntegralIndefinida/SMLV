@@ -20,8 +20,8 @@ requirements.in/.lock entorno fijado
 
 ```python
 import dane_data as dd
-dd.geih.download(range(2022, 2027), root="data/GEIH/data")                   # marco 2018
-dd.geih.download(range(2010, 2020), empalme=True, root="data/GEIH/empalme")  # empalme 2010–2019
+dd.geih.download(range(2021, 2027), root="data/GEIH/data")                   # 2021 (marco 2005) y marco 2018
+dd.geih.download(range(2010, 2021), empalme=True, root="data/GEIH/empalme")  # empalme 2010–2020
 ```
 
 `delete_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a agosto, descargada entre octubre y noviembre de 2026. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.

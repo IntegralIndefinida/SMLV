@@ -9,8 +9,9 @@ de funciones.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apén
 dane-data), enero–agosto de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
 2025 y 2026, también por grupo de edad (los de funciones.reponderar) y por área.
 
-Datos: empalme de 2010–2019 y marco 2018 desde 2022 (2020 y 2021 no entran: pandemia y marco 2005); 23 áreas, 15 años
-o más. Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022). 2010 y 2022 solo sirven de año base.
+Datos: empalme de 2010–2020, GEIH original de 2021 (marco 2005) y marco 2018 desde 2022; 23 áreas, 15 años o más.
+Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022). 2020 y 2021 solo entran en la figura 2; 2010,
+solo como año base.
 
 Uso: python scripts/01_series.py
 Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv, m2_salto_educativo.csv
@@ -25,7 +26,7 @@ from funciones import SMLV, b, cargar, reponderar
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 
-ANIOS = [*range(2010, 2020), *range(2022, 2027)]
+ANIOS = range(2010, 2027)
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]
 EDADES = ([14, 24, 34, 44, 54, 200], ["15–24", "25–34", "35–44", "45–54", "55 o más"])
 
@@ -88,7 +89,8 @@ def main():
         dec[(a, "original")], lim[(a, "original")] = deciles(d)
         if a >= 2025:
             guardados[a] = d
-        salto.append(fracciones(d, a))
+        if a not in (2020, 2021):                     # § 4.3 compara con los años normales
+            salto.append(fracciones(d, a))
         print(a, len(d), "personas-mes;", round(d["fex"].sum() / d["mes"].nunique() / 1e6, 2), "millones", flush=True)
 
     # 2026 con la composición educativa de 2025 (en 2026 salta la fracción con educación superior)
