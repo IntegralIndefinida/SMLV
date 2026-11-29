@@ -85,7 +85,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área y reponderación solo por área × sexo × edad | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv` |
 | `05_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades | `m2_zonas*.csv` |
 | `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026 | `m2_ocupados_en_minimo.csv` |
-| `funciones.py` | Carga de la GEIH, reponderación educativa, IPC e indicadores en niveles | módulo |
+| `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a mayo), cuantil ponderado e indicadores en niveles | módulo |
 | `ejecutar.py` | Corre 01 a 06 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
