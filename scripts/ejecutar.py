@@ -1,0 +1,37 @@
+"""Corre en orden todos los scripts del artículo y guarda la salida de consola de 01 y 02 en output/.
+
+Requiere la GEIH en data/GEIH/ y el entorno de requirements.lock (ver README). Cada script corre en su propio
+proceso, así que la memoria se libera entre uno y otro.
+
+Uso: python scripts/ejecutar.py
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+SALIDA = AQUI.parent / "output"
+# 03 lee las salidas de 01 y 02; 04 y 05 importan 02
+ORDEN = ["01_series_2007_2026", "02_tramos_final", "03_figuras_articulo", "04_revision_robustez", "05_tramos_zonas",
+         "06_ocupados_en_minimo"]
+LOGS = {"01_series_2007_2026": "m2_series_log.txt", "02_tramos_final": "m2_tramos_final_log.txt"}   # § 4.1 cita el de 01
+
+
+def main():
+    assert sorted(ORDEN) == sorted(p.stem for p in AQUI.glob("0*.py")), "ORDEN no cubre todos los scripts numerados"
+    for s in ORDEN:
+        print(f"== scripts/{s}", flush=True)
+        p = subprocess.Popen([sys.executable, str(AQUI / f"{s}.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             text=True)
+        lineas = []
+        for linea in p.stdout:
+            print(linea, end="", flush=True)
+            lineas.append(linea)
+        if p.wait():
+            sys.exit(f"{s}.py falló con código {p.returncode}")
+        if s in LOGS:
+            (SALIDA / LOGS[s]).write_text("".join(lineas))
+
+
+if __name__ == "__main__":
+    main()
