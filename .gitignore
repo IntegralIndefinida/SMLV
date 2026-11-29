@@ -1,12 +1,9 @@
 # Microdatos y bases derivadas: se descargan o regeneran (ver README)
 /data/*
 !/data/anex-IPC-Indices-sep2026.xlsx
-/did/data/
-# Notas locales, copias en Word y artículos de terceros
+# Notas locales y copias en Word
 CLAUDE.md
 *.docx
 .~lock.*
-metodologia/
-did/scripts/Untitled.ipynb
 __pycache__/
 .ipynb_checkpoints/
