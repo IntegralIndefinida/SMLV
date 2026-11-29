@@ -2,11 +2,14 @@
 
 RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área (febrero–junio de 2025), y diferencia
        del efecto sobre el empleo asalariado total entre Bogotá y el resto, con su posición entre los 12 falsos 2026.
+       Además (§ 6.5 del artículo): los resultados de 13 en Bogotá y en las otras 22 ciudades por separado, y cómo se
+       diferencian en 2025 (población, formalidad, salario medio, mordida del mínimo).
 RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) y alojamiento y comida (55–56), las ramas
        con más trabajo nocturno y dominical, que la reforma laboral de 2025 encareció.
 
 Uso: python tramos/scripts/15_revision_robustez.py
-Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv, m2_rev_sin_comercio.csv
+Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
+parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv
 """
 import importlib.util
 from pathlib import Path
@@ -27,6 +30,25 @@ def mediana(x):
     o = np.argsort(x["salario"].to_numpy())
     s, w = x["salario"].to_numpy()[o], x["fex"].to_numpy()[o]
     return float(s[np.searchsorted(np.cumsum(w), w.sum() / 2)])
+
+
+def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
+    """Rasgos de febrero–junio: población, formalidad, salarios y mordida del mínimo (d es un año, 2025)."""
+    d = d[m10.b(d["mes"].isin(m11.MESES))]
+    w = d["fex"].to_numpy()
+    ocu, formal = m10.b(d["estado"].isin(["formal", "informal"])), m10.b(d["estado"].eq("formal"))
+    asal, asal_f = m10.b(d["asalariado"]), m10.b(d["asal_formal"])
+    con = asal & d["salario"].notna().to_numpy()
+    s = d["salario"].to_numpy()
+    media = lambda m: np.average(s[m], weights=w[m])
+    return {"zona": nombre, "poblacion_15_mas_millones": w.sum() / d["mes"].nunique() / 1e6,
+            "ocupados_millones": w[ocu].sum() / d["mes"].nunique() / 1e6,
+            "formalidad_ocupados": w[formal].sum() / w[ocu].sum(), "formalidad_asalariados": w[asal_f].sum() / w[asal].sum(),
+            "salario_medio": media(con), "salario_medio_formal": media(con & asal_f), "salario_medio_informal": media(con & ~asal_f),
+            "salario_medio_minimos": media(con) / m10.SMLV[2025],
+            "razon_minimo_mediana_formal": m10.SMLV[2025] / mediana(d[con & asal_f]),
+            "bajo_minimo_2025": w[con & (s < m10.SMLV[2025])].sum() / w[con].sum(),
+            "bajo_minimo_2026": w[con & (s * inflacion < m10.SMLV[2026])].sum() / w[con].sum()}
 
 
 def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
@@ -50,11 +72,15 @@ def main():
     filas = []
     sub = {"bogota": {a: v[v["area"] == 11].reset_index(drop=True) for a, v in base.items()},
            "resto": {a: v[v["area"] != 11].reset_index(drop=True) for a, v in base.items()}}
-    efectos = {}
+    efectos, resumen = {}, []
     for nombre, dd in sub.items():
         res, _ = m13.estimar(m13.con_composicion_fija(dd), precios)
+        resumen += m13.resumir(res, NOR, WBAR, "2026_cf", nombre)
         for g in m13.GRUPOS:
             efectos[(nombre, g)] = efecto_por_evento(res, g)
+    pd.DataFrame(resumen).to_csv(SALIDA / "m2_rev_bogota_resumen.csv", index=False)
+    desc = pd.DataFrame([describir(dd[2025], nombre, precios[2026] / precios[2025]) for nombre, dd in sub.items()])
+    desc.to_csv(SALIDA / "m2_rev_bogota_descriptivos.csv", index=False)
     for g in m13.GRUPOS:
         dif = efectos[("bogota", g)] - efectos[("resto", g)]
         nor = dif[[str(n) for n in NOR]]
@@ -77,6 +103,9 @@ def main():
     pd.set_option("display.width", 220)
     print(k.round(3).to_string(index=False))
     print(pd.DataFrame(filas).round(3).to_string(index=False))
+    print(desc.set_index("zona").T.round(3).to_string())
+    print(pd.DataFrame(resumen)[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo",
+                                 "empleo_pct_alto", "p_empleo", "total_asalariados_pp"]].round(3).to_string(index=False))
     print(pd.read_csv(SALIDA / "m2_rev_sin_comercio.csv")[["grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo",
                                                           "empleo_pct_alto", "p_empleo", "ventana_pct", "elasticidad"]].round(3).to_string(index=False))
 
