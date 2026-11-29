@@ -6,6 +6,6 @@ cd "$(dirname "$0")"
 
 # 11_tramos_salariales.py no se corre: es el módulo de funciones que usa 13
 for s in 10_series_2007_2026 13_tramos_final 14_figuras_articulo \
-         15_revision_robustez 16_revision_ronda2 17_tramos_zonas; do
+         15_revision_robustez 16_revision_ronda2 17_tramos_zonas 18_salto_educativo; do
     echo "== scripts/$s"; python "scripts/$s.py"
 done
