@@ -1,8 +1,7 @@
-"""Código que comparten los dos diseños, did/ y tramos/: rutas de la GEIH y los insumos, la GEIH 2007–2026 a nivel
-persona, la reponderación por composición educativa, el IPC y los indicadores del mercado laboral en niveles.
+"""Código que comparten los scripts: rutas de la GEIH y los insumos, la GEIH 2007–2026 a nivel persona, la
+reponderación por composición educativa, el IPC y los indicadores del mercado laboral en niveles.
 
-Los scripts de did/scripts/ y tramos/scripts/ lo importan añadiendo esta carpeta a sys.path. Ninguno de los dos
-diseños importa nada del otro.
+Los scripts lo importan añadiendo esta carpeta a sys.path.
 """
 from pathlib import Path
 
@@ -60,28 +59,26 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
     # CIIU rev. 3 (hasta 2014): comercio 50–52, hoteles y restaurantes 55; se llevan a divisiones de la rev. 4
     sector = r4 if r4.notna().any() else pd.Series(np.select([r3.isin([50, 51, 52]), r3 == 55, r3.notna()], [47, 55, 0], np.nan), index=x.index)
     d = pd.DataFrame({
-        "anio": a, "mes": x["mes"].astype(int), "DIRECTORIO": x["DIRECTORIO"], "SECUENCIA_P": x["SECUENCIA_P"],
+        "anio": a, "mes": x["mes"].astype(int),
         "area": (pd.to_numeric(x["AREA"]) if zona == "23_ciudades" else 100 + x["dpto"]).astype(int), "fex": x["fex"].astype(float), "edad": x["edad"].astype(int),
-        "mujer": (x["sexo"] == "Mujer").astype(int), "jefe": b(col("P6050").eq(1)).astype(int),
-        # educación armonizada de dane-data (P6210 hasta 2021, P3042 desde 2022), en los tres niveles de las celdas
+        "mujer": (x["sexo"] == "Mujer").astype(int),
+        # educación armonizada de dane-data (P6210 hasta 2021, P3042 desde 2022), en tres niveles
         "educ": x["nivel_educativo"].map(EDUC).astype("string"),
         "estado": np.select([ocupado & protegido, ocupado, desocupado], ["formal", "informal", "desempleo"], "inactividad"),
         "asalariado": asal, "asal_formal": asal & protegido, "salario": salario.where(asal & (salario > 0)),
         "P3069": col("P3069") if "P3069" in x else col("P6870"),      # mismas categorías hasta 100 personas
-        "RAMA2D_R4": sector, "celda": "todas", "mitad_medicion": False,   # llaves por las que agrupa `sumas`
+        "RAMA2D_R4": sector,
         **{v: col(v) for v in COPIAS}})
     return d.reset_index(drop=True)
 
 
 # ---------- composición educativa ----------
 
-def reponderar(d: pd.DataFrame, solo_2026: bool = True) -> pd.DataFrame:
-    """Fija la composición educativa (P3042 exacto) dentro de cada área × sexo × edad.
+def reponderar(d: pd.DataFrame) -> pd.DataFrame:
+    """Lleva 2026 a la composición educativa (P3042 exacto) de enero–agosto de 2025 dentro de cada área × sexo × edad.
 
-    En enero de 2026 salta la fracción con educación superior sin causa documentada.
-    solo_2026=True lleva 2026 a la composición de enero–agosto de 2025; False lleva todos los años a la media
-    de 2022–2025, porque 2025 también queda por debajo de 2024. Conserva el total de cada área × sexo × edad × mes,
-    de modo que solo cambia la composición educativa.
+    En enero de 2026 salta la fracción con educación superior sin causa documentada (§ 4.3 del artículo). Conserva el
+    total de cada área × sexo × edad × mes, de modo que solo cambia la composición educativa.
     """
     d = d.copy()
     ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)
@@ -93,10 +90,7 @@ def reponderar(d: pd.DataFrame, solo_2026: bool = True) -> pd.DataFrame:
         return n / n.groupby(level=0).transform("sum")
 
     d["fex"] = d["fex"].astype(float)
-    if solo_2026:
-        pares = [(d["anio"] == 2026, (d["anio"] == 2025) & d["mes"].isin(MESES_2026))]
-    else:
-        pares = [(d["anio"] == a, d["anio"].between(2022, 2025)) for a in sorted(d["anio"].unique())]
+    pares = [(d["anio"] == 2026, (d["anio"] == 2025) & d["mes"].isin(MESES_2026))]
     original = d["fex"].copy()
     for m, ref in pares:
         razon = (proporcion(ref) / proporcion(m)).replace([np.inf, -np.inf], np.nan)
@@ -131,7 +125,6 @@ def inflacion_dic() -> dict:
 # Ventana enero–junio (desde julio cambian la jornada y los recargos); los de salario usan febrero–junio, porque
 # P6500 es el salario del mes anterior. "En el mínimo" es ±5 %; tiempo completo es 40 horas o más a la semana.
 
-CELDA_MES = ["celda", "anio", "mes", "mitad_medicion"]
 MESES = range(1, 7)
 TOL = 0.05
 ESTADOS = ["formal", "informal", "desempleo", "inactividad"]
@@ -190,13 +183,13 @@ def indicadores(d: pd.DataFrame, smlmv: dict, tol: float = TOL) -> dict:
 
 
 def sumas(d: pd.DataFrame, ind: dict) -> pd.DataFrame:
-    """Numerador y denominador ponderados de cada indicador por celda × año × mes × mitad."""
-    x = d[CELDA_MES].copy()
+    """Numerador y denominador ponderados de cada indicador por año × mes."""
+    x = d[["anio", "mes"]].copy()
     f = d["fex"].to_numpy(dtype=float)
     for k, (u, v) in ind.items():
         x[f"d_{k}"] = f * u
         x[f"n_{k}"] = f * u * v
-    return x.groupby(CELDA_MES, as_index=False).sum()
+    return x.groupby(["anio", "mes"], as_index=False).sum()
 
 
 def niveles(sm: pd.DataFrame, ind: dict, variante: str, por: list[str]) -> pd.DataFrame:
