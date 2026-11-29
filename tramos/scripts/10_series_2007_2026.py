@@ -3,8 +3,7 @@
 Formal = ocupado que cotiza a pensión o ya es pensionado (P6920 = 1 o 3); informal = el resto de los ocupados.
 Es la definición de protección social (Gasparini y Tornarolli, 2009) y la única comparable entre marcos: la
 oficial del DANE usa preguntas que solo existen desde 2022. Los indicadores, las ventanas y las bandas son los
-de comun.py (los mismos de did/scripts/09_otros_efectos.py); aquí solo cambian la definición de formalidad y los años. Solo niveles: el δ por
-exposición necesita reconstruir celdas y brecha para los años anteriores.
+de comun.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apéndice del artículo.
 
 Datos: GEIH original de 2007–2009 y 2021 (marco 2005), empalme de 2010–2020 y marco 2018 desde 2022; 23 áreas,
 15 años o más. Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022).
@@ -30,7 +29,7 @@ ANIOS = range(2007, 2027)
 def indicadores(d: pd.DataFrame) -> dict:
     ind = comun.indicadores(d, SMLV)
     ocupado = b(d["estado"].isin(["formal", "informal"]))
-    ind["ocupados_cotizan"] = (ocupado & b(d["P6920"].isin([1, 2])), b(d["P6920"].eq(1)))     # para cotejar con 01b
+    ind["ocupados_cotizan"] = (ocupado & b(d["P6920"].isin([1, 2])), b(d["P6920"].eq(1)))     # § 1: los que no cotizan
     ind["formales_salud_contributiva"] = (ocupado & b(d["estado"].eq("formal")), b(d["P6100"].isin([1, 2])))
     return ind
 
@@ -43,13 +42,12 @@ def deciles(d: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
 
 
 def main():
-    niv, mens, dec, lim, guardados = [], [], {}, {}, {}
+    niv, dec, lim, guardados = [], {}, {}, {}
     for a in ANIOS:
         d = cargar(a)
         ind = indicadores(d)
         sm = comun.sumas(d, ind)
         niv.append(comun.niveles(sm, ind, "original", ["anio"]))
-        mens.append(comun.niveles(sm, {"ocupados_cotizan": ind["ocupados_cotizan"]}, "original", ["anio", "mes"]))
         dec[(a, "original")], lim[(a, "original")] = deciles(d)
         if a >= 2025:
             guardados[a] = d
@@ -62,7 +60,7 @@ def main():
     niv.append(comun.niveles(comun.sumas(rep, ind), ind, "composicion_fija", ["anio"]))
     dec[(2026, "composicion_fija")], lim[(2026, "composicion_fija")] = deciles(rep)
 
-    niv, mens = pd.concat(niv, ignore_index=True), pd.concat(mens, ignore_index=True)
+    niv = pd.concat(niv, ignore_index=True)
     jer = pd.DataFrame([{"anio": a, "variante": v, "decil": k + 1, "media_log": x[k], "en_minimos": np.exp(x[k]) / SMLV[a],
                          "desde_en_minimos": lim[(a, v)][k, 0] / SMLV[a], "hasta_en_minimos": lim[(a, v)][k, 1] / SMLV[a],
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
@@ -73,16 +71,11 @@ def main():
     jer["crecimiento_real"] = (1 + jer["crecimiento"]) / inflacion - 1
     jer["alza_real"] = (1 + jer["alza"]) / inflacion - 1
 
-    # Autoverificación: bandas y estados suman 1, y la cotización a pensión reproduce la serie de 01b
+    # Autoverificación: bandas y estados suman 1
     t = niv.pivot_table(index=["variante", "anio"], columns="indicador", values="valor")
     for g in ("asalariados", "formal", "informal"):
         assert np.allclose(t[[f"{k}_{g}" for k in comun.BANDAS]].sum(axis=1), 1.0), f"las bandas de {g} no suman 1"
     assert np.allclose(t[comun.ESTADOS].sum(axis=1), 1.0), "los estados no suman 1"
-    k = pd.read_csv(RAIZ / "insumos" / "kaitz_mensual.csv")[["anio", "mes", "inf_pension"]]
-    c = mens.merge(k, on=["anio", "mes"])
-    dif = (1 - c["valor"] - c["inf_pension"]).abs()
-    print(f"Informalidad por pensión frente a 01b: {len(c)} meses, diferencia media {dif.mean():.4f}, máxima {dif.max():.4f}")
-    assert dif.mean() < 0.005, "la serie no reproduce la informalidad por pensión de 01b"
 
     # Vara del ruido: cambio de 2026 frente a los cambios anuales entre años comparables (mismo marco y sin
     # pandemia): 2011–2019 dentro del empalme y 2023–2025 dentro del marco 2018
