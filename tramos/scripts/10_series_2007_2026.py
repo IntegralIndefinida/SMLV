@@ -69,6 +69,11 @@ def main():
     jer = pd.DataFrame([{"anio": a, "variante": v, "decil": k + 1, "media_log": x[k], "en_minimos": np.exp(x[k]) / SMLV[a],
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
                          "alza": MINIMO.alza(a)} for (a, v), x in dec.items() for k in range(10)])
+    # Real: deflactado por el IPC de enero a mayo, los meses de los salarios de febrero–junio (como en tramos/13)
+    p = comun.ipc()
+    inflacion = jer["anio"].map(lambda a: p.loc[(a, slice(1, 5))].mean() / p.loc[(a - 1, slice(1, 5))].mean())
+    jer["crecimiento_real"] = (1 + jer["crecimiento"]) / inflacion - 1
+    jer["alza_real"] = (1 + jer["alza"]) / inflacion - 1
 
     # Autoverificación: bandas y estados suman 1, y la cotización a pensión reproduce la serie de 01b
     t = niv.pivot_table(index=["variante", "anio"], columns="indicador", values="valor")
@@ -99,8 +104,9 @@ def main():
     print((t.loc["original"].T * 100).round(1).to_string())
     print((t.loc["composicion_fija"].T * 100).round(1).to_string())
     j = jer.assign(grupo=pd.cut(jer["decil"], [0, 4, 7, 8, 9, 10], labels=["1-4", "5-7", "8", "9", "10"]))
-    print((j.pivot_table(index=["variante", "anio"], columns="grupo", values="crecimiento", observed=True) * 100).round(1)
-          .join(jer.groupby(["variante", "anio"])["alza"].first().mul(100).round(1)).to_string())
+    for c, alza in (("crecimiento", "alza"), ("crecimiento_real", "alza_real")):
+        print((j.pivot_table(index=["variante", "anio"], columns="grupo", values=c, observed=True) * 100).round(1)
+              .join(jer.groupby(["variante", "anio"])[alza].first().mul(100).round(1)).to_string())
     print(cam.round(4).to_string())
     g = inc.assign(grupo=pd.cut(inc["decil"], [0, 2, 5, 8, 10], labels=["1-2", "3-5", "6-8", "9-10"]))
     print((g.pivot_table(index="exp", columns="grupo", values="afectados", aggfunc="sum", observed=True) * 100).round(1).to_string())
