@@ -13,7 +13,7 @@ RR-06: la especificación principal reponderando 2026 solo por área × sexo × 
 Uso: python scripts/04_revision_robustez.py
 Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
 parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
-m2_rev2_reponderar_ase.csv (versiones principal, sin reponderar y solo área × sexo × edad)
+m2_rev2_reponderar_ase.csv (solo área × sexo × edad; la principal y la sin reponderar están en m2_tramos_final.csv)
 """
 import importlib.util
 from pathlib import Path
@@ -127,12 +127,9 @@ def main():
     # RR-06: solo área × sexo × edad. El total de cada mes se conserva: la reponderación solo mueve peso entre celdas.
     ase = solo_area_sexo_edad(base[2025], base[2026])
     assert np.allclose(ase.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())
-    # estimar() tiene fijo el evento "2026_cf": la versión nueva entra en ese lugar en una segunda corrida.
-    res, _ = m02.estimar(m02.con_composicion_fija(base), precios)
+    # estimar() tiene fijo el evento "2026_cf": la versión nueva entra en ese lugar
     res_ase, _ = m02.estimar({**base, "2026_cf": ase}, precios)
-    rr06 = pd.DataFrame(m02.resumir(res, NOR, WBAR, "2026_cf", "principal (composición educativa fija)")
-                        + m02.resumir(res, NOR, WBAR, "2026", "sin reponderar")
-                        + m02.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
+    rr06 = pd.DataFrame(m02.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
     rr06.to_csv(SALIDA / "m2_rev2_reponderar_ase.csv", index=False)
 
     pd.set_option("display.width", 220)
