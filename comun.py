@@ -236,9 +236,20 @@ def incidencia(d: pd.DataFrame, c02, exps) -> pd.DataFrame:
     return pd.concat(filas, ignore_index=True)
 
 
-def medias_decil(x: np.ndarray, w: np.ndarray) -> np.ndarray:
-    """Media ponderada de x por decil de x."""
+def _decil(x: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """x y w ordenados por x, y el decil ponderado (0–9) de cada observación, por el punto medio de su peso acumulado."""
     o = np.argsort(x)
     x, w = x[o], w[o]
-    d_ = np.minimum((np.cumsum(w) - 0.5 * w) / w.sum() * 10, 9.999).astype(int)
+    return x, w, np.minimum((np.cumsum(w) - 0.5 * w) / w.sum() * 10, 9.999).astype(int)
+
+
+def medias_decil(x: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """Media ponderada de x por decil de x."""
+    x, w, d_ = _decil(x, w)
     return np.bincount(d_, weights=w * x, minlength=10) / np.bincount(d_, weights=w, minlength=10)
+
+
+def limites_decil(x: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """Mínimo y máximo de x en cada decil de x (los mismos deciles de medias_decil), como arreglo 10 × 2."""
+    x, _, d_ = _decil(x, w)
+    return np.array([[x[d_ == k].min(), x[d_ == k].max()] for k in range(10)])

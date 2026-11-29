@@ -37,21 +37,22 @@ def indicadores(d: pd.DataFrame) -> dict:
     return ind
 
 
-def deciles(d: pd.DataFrame) -> np.ndarray:
-    """Media del log del salario por decil, asalariados formales, febrero–junio."""
+def deciles(d: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """Media del log del salario y salario mínimo y máximo por decil, asalariados formales, febrero–junio."""
     m = b(d["asal_formal"]) & b(d["salario"].notna()) & b(d["mes"].between(2, 6)) & b(d["fex"] > 0)
-    return comun.medias_decil(np.log(d.loc[m, "salario"].to_numpy()), d.loc[m, "fex"].to_numpy())
+    s, w = d.loc[m, "salario"].to_numpy(), d.loc[m, "fex"].to_numpy()
+    return comun.medias_decil(np.log(s), w), comun.limites_decil(s, w)
 
 
 def main():
-    niv, mens, dec, inc, guardados = [], [], {}, [], {}
+    niv, mens, dec, lim, inc, guardados = [], [], {}, {}, [], {}
     for a in ANIOS:
         d = cargar(a)
         ind = indicadores(d)
         sm = comun.sumas(d, ind)
         niv.append(comun.niveles(sm, ind, "original", ["anio"]))
         mens.append(comun.niveles(sm, {"ocupados_cotizan": ind["ocupados_cotizan"]}, "original", ["anio", "mes"]))
-        dec[(a, "original")] = deciles(d)
+        dec[(a, "original")], lim[(a, "original")] = deciles(d)
         if 2010 <= a <= 2025:                       # antes de 2010 no está el tamaño del hogar
             inc.append(comun.incidencia(d, MINIMO, exps=[a + 1]))
         if a >= 2025:
@@ -63,10 +64,11 @@ def main():
     rep = rep[rep["anio"] == 2026].reset_index(drop=True)
     ind = indicadores(rep)
     niv.append(comun.niveles(comun.sumas(rep, ind), ind, "composicion_fija", ["anio"]))
-    dec[(2026, "composicion_fija")] = deciles(rep)
+    dec[(2026, "composicion_fija")], lim[(2026, "composicion_fija")] = deciles(rep)
 
     niv, mens, inc = pd.concat(niv, ignore_index=True), pd.concat(mens, ignore_index=True), pd.concat(inc, ignore_index=True)
     jer = pd.DataFrame([{"anio": a, "variante": v, "decil": k + 1, "media_log": x[k], "en_minimos": np.exp(x[k]) / SMLV[a],
+                         "desde_en_minimos": lim[(a, v)][k, 0] / SMLV[a], "hasta_en_minimos": lim[(a, v)][k, 1] / SMLV[a],
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
                          "alza": MINIMO.alza(a)} for (a, v), x in dec.items() for k in range(10)])
     # Real: deflactado por el IPC de enero a mayo, los meses de los salarios de febrero–junio (como en tramos/13)
