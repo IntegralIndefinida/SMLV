@@ -81,13 +81,13 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 6.2, redondeo de los salarios | `output/m2_redondeo_minimo.csv` | 14 |
 | Figura 3 | `output/figuras/articulo_fig1_tramos.png`, `output/m2_tramos_final_perfil.csv` | 14, 13 |
 | § 5.1, cobertura de la ventana, perfil de derrames y elección de W̄ | `output/m2_tramos_final_cobertura.csv`, `m2_tramos_final_derrames.csv`, `m2_tramos_final_regla.csv`, `m2_tramos_final_regla_placebos.csv` (ver `docs/eleccion_wbar.md`) | 13 |
-| Tablas 1 y 4 | `output/m2_tramos_final.csv`; tabla 4 también `output/m2_rev_sin_comercio.csv` y `m2_rev2_reponderar_ase.csv` | 13, 15, 16 |
-| Tabla 3, resultados según W̄ | `output/m2_tramos_final_wbar.csv` | 13 |
-| Tabla 2 | `output/m2_series_jerarquia.csv` | 10 |
+| Tablas 1 y 5 | `output/m2_tramos_final.csv`; tabla 5 también `output/m2_rev_sin_comercio.csv` y `m2_rev2_reponderar_ase.csv` | 13, 15, 16 |
+| Tabla 4, resultados según W̄ | `output/m2_tramos_final_wbar.csv` | 13 |
+| Tablas 2 y 3, crecimiento real e intervalos de los deciles | `output/m2_series_jerarquia.csv` | 10 |
 | § 6.4, sin Bogotá | `output/m2_rev_bogota.csv` | 15 |
 | § 6.4, reponderación solo por área × sexo × edad | `output/m2_rev2_reponderar_ase.csv` | 16 |
 | § 7, Kaitz por área | `output/m2_rev_kaitz_area.csv` | 15 |
-| Tabla 5, § 6.5, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv`, `m2_zonas_derrames.csv` | 17 |
+| Tabla 6, § 6.5, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv`, `m2_zonas_derrames.csv` | 17 |
 | Apéndice | `output/m2_series_cambios.csv` | 10 |
 
 ## Scripts
