@@ -63,16 +63,14 @@ def tramos(d: pd.DataFrame, factor: float, minimo: float) -> pd.DataFrame:
     return out
 
 
-def estadisticos(e: pd.DataFrame, pre: pd.DataFrame, post: pd.DataFrame, cf_crec: dict, crec: dict) -> list[dict]:
-    """e: cambio en exceso sobre el contrafactual por tramo; pre/post: niveles por tramo, del mismo grupo."""
+def estadisticos(e: pd.DataFrame, pre: pd.DataFrame, cf_crec: dict, crec: dict) -> list[dict]:
+    """e: cambio en exceso sobre el contrafactual por tramo; pre: niveles por tramo antes del alza, del mismo grupo."""
     filas = []
     for w in GRID:
         abajo, ventana = e["tramo"] < 1, e["tramo"] < 1 + w
-        faltan, sobran = e.loc[abajo, "cambio"].sum(), e.loc[~abajo & ventana, "cambio"].sum()
-        b_pre = pre.loc[pre["tramo"] < 1, "empleos"].sum()
-        filas.append({"wbar": w, "faltantes": faltan, "exceso": sobran, "neto": faltan + sobran, "total": e["cambio"].sum(),
-                      "arriba": e.loc[~ventana, "cambio"].sum(), "bajo_minimo_antes": b_pre,
-                      "cambio_empleo_pct": (faltan + sobran) / b_pre,
+        neto = e.loc[abajo, "cambio"].sum() + e.loc[~abajo & ventana, "cambio"].sum()   # faltantes + exceso
+        filas.append({"wbar": w, "neto": neto, "total": e["cambio"].sum(), "arriba": e.loc[~ventana, "cambio"].sum(),
+                      "bajo_minimo_antes": pre.loc[pre["tramo"] < 1, "empleos"].sum(),
                       "efecto_salarial": crec[w] - cf_crec[w]})
     return filas
 
@@ -115,7 +113,7 @@ def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc"):
             cf_crec = {w: np.mean([crec[n][w] for n in otros]) for w in GRID}
             e = pd.DataFrame({"tramo": bordes[:-1], "cambio": cambios[ev] - cf})
             pre = niveles[(ev, "pre")].query("grupo == @g")
-            for fila in estadisticos(e, pre, None, cf_crec, crec[ev]):
+            for fila in estadisticos(e, pre, cf_crec, crec[ev]):
                 resumen.append({"evento": str(ev), "grupo": g, **fila})
             perfil.append(e.assign(evento=str(ev), grupo=g, contrafactual=cf, cambio_bruto=cambios[ev]))
     return pd.DataFrame(resumen), pd.concat(perfil, ignore_index=True)
