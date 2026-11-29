@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, b, cargar, ipc_ene_may, reponderar  # 04 y 05 los usan como m02.*
+from funciones import SMLV, b, cargar, cuantil, ipc_ene_may, reponderar  # 04 y 05 los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]
@@ -89,9 +89,7 @@ def crecimiento(pre: pd.DataFrame, post: pd.DataFrame) -> dict:
 def p90_formal(d: pd.DataFrame) -> float:
     """Percentil 90 ponderado del salario de los asalariados formales, febrero–junio (deflactor de la tabla 7)."""
     x = d[b(d["asal_formal"]) & d["salario"].notna().to_numpy() & b(d["mes"].isin(MESES))]
-    o = np.argsort(x["salario"].to_numpy())
-    s, w = x["salario"].to_numpy()[o], x["fex"].to_numpy()[o]
-    return float(s[np.searchsorted(np.cumsum(w), 0.9 * w.sum())])
+    return cuantil(x["salario"].to_numpy(), x["fex"].to_numpy(), 0.9)
 
 
 def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc"):

@@ -30,10 +30,8 @@ spec.loader.exec_module(m02)
 WBAR, NOR = m02.WBAR, m02.NORMALES
 
 
-def mediana(x):
-    o = np.argsort(x["salario"].to_numpy())
-    s, w = x["salario"].to_numpy()[o], x["fex"].to_numpy()[o]
-    return float(s[np.searchsorted(np.cumsum(w), w.sum() / 2)])
+def mediana(x: pd.DataFrame) -> float:
+    return m02.cuantil(x["salario"].to_numpy(), x["fex"].to_numpy(), 0.5)
 
 
 def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:

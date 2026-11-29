@@ -205,6 +205,12 @@ def niveles(sm: pd.DataFrame, ind: dict, variante: str, por: list[str]) -> pd.Da
     return t.reset_index().melt(por, var_name="indicador", value_name="valor").assign(variante=variante)
 
 
+def cuantil(s: np.ndarray, w: np.ndarray, q: float) -> float:
+    """Cuantil q ponderado de s: el primer valor cuyo peso acumulado llega a q del total."""
+    o = np.argsort(s)
+    return float(s[o][np.searchsorted(np.cumsum(w[o]), q * w.sum())])
+
+
 def _decil(x: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """x y w ordenados por x, y el decil ponderado (0–9) de cada observación, por el punto medio de su peso acumulado."""
     o = np.argsort(x)

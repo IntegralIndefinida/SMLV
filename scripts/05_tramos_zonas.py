@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, ZONAS, b, cargar, ipc_ene_may
+from funciones import SMLV, ZONAS, b, cargar, cuantil, ipc_ene_may
 
 ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m02", ruta)
@@ -36,11 +36,6 @@ WBAR, NOR = m02.WBAR, m02.NORMALES
 def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:
     x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
     return pd.DataFrame({"empleo": x["total"] / x["bajo_minimo_antes"], "salarial": x["efecto_salarial"]})
-
-
-def mediana(s: np.ndarray, w: np.ndarray) -> float:
-    o = np.argsort(s)
-    return float(s[o][np.searchsorted(np.cumsum(w[o]), w.sum() / 2)])
 
 
 def main():
@@ -56,7 +51,7 @@ def main():
             fila = {"zona": zona, "anio": a, "asalariados_con_salario": int(m.sum()), "unidades_geograficas": v["area"].nunique()}
             if a == 2025:
                 s, w = v.loc[m, "salario"].to_numpy(), v.loc[m, "fex"].to_numpy()
-                fila |= {"razon_minimo_mediana": SMLV[2025] / mediana(s, w), "bajo_minimo": w[s < SMLV[2025]].sum() / w.sum()}
+                fila |= {"razon_minimo_mediana": SMLV[2025] / cuantil(s, w, 0.5), "bajo_minimo": w[s < SMLV[2025]].sum() / w.sum()}
             muestra.append(fila)
         res, perfil = m02.estimar(m02.con_composicion_fija(base), precios)
         filas += m02.resumir(res, NOR, WBAR, "2026_cf", zona)
