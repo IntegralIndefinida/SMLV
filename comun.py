@@ -206,36 +206,6 @@ def niveles(sm: pd.DataFrame, ind: dict, variante: str, por: list[str]) -> pd.Da
     return t.reset_index().melt(por, var_name="indicador", value_name="valor").assign(variante=variante)
 
 
-def incidencia(d: pd.DataFrame, c02, exps) -> pd.DataFrame:
-    """Dónde viven los asalariados formales al alcance del alza, por decil de ingreso laboral per cápita del hogar.
-
-    c02: objeto con `alza(s)` y `SMLMV`. Año base de cada alza, febrero–diciembre. La ganancia es mecánica: el aumento
-    que exige el nuevo mínimo, sin respuesta de empleo ni de otros salarios.
-    """
-    filas = []
-    for s in exps:
-        x = d[(d["anio"] == s - 1) & (d["mes"] >= 2)]
-        a = c02.alza(s)
-        r = x["salario"] / c02.SMLMV[s - 1]
-        afectado = b(x["asal_formal"]) & b(r <= 1 + a)
-        ganancia = np.where(afectado, x["salario"] * ((1 + a) / np.maximum(r, 1.0) - 1), 0.0)
-        h = (x.assign(afectado=afectado, ganancia=ganancia).groupby(["mes", "DIRECTORIO", "SECUENCIA_P"])
-             .agg(fex=("fex", "first"), n=("P6008", "first"), ing=("INGLABO", "sum"), afectados=("afectado", "sum"),
-                  ganancia=("ganancia", "sum")))
-        h = h[h["n"] > 0].copy()                        # unos pocos hogares de 2010–2021 no traen el tamaño del hogar
-        h["pc"] = h["ing"] / h["n"]
-        h["w"] = h["fex"] * h["n"]                      # personas del hogar, incluidos los menores de 15 años
-        h = h.sort_values("pc")
-        h["decil"] = np.minimum((h["w"].cumsum() - 0.5 * h["w"]) / h["w"].sum() * 10, 9.999).astype(int) + 1
-        h = h.assign(wa=h["fex"] * h["afectados"], wg=h["fex"] * h["ganancia"], wpc=h["w"] * h["pc"],
-                     wcon=h["w"] * (h["afectados"] > 0))
-        g = h.groupby("decil")[["w", "wa", "wg", "wpc", "wcon"]].sum()
-        filas.append(pd.DataFrame({"exp": s, "decil": g.index, "ingreso_pc_en_minimos": g["wpc"] / g["w"] / c02.SMLMV[s - 1],
-                                   "afectados": g["wa"] / g["wa"].sum(), "ganancia": g["wg"] / g["wg"].sum(),
-                                   "personas_en_hogar_con_afectado": g["wcon"] / g["w"]}))
-    return pd.concat(filas, ignore_index=True)
-
-
 def _decil(x: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """x y w ordenados por x, y el decil ponderado (0–9) de cada observación, por el punto medio de su peso acumulado."""
     o = np.argsort(x)
