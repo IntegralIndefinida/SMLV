@@ -43,7 +43,7 @@ def figura1():
                     label="Rango de los 12 años normales")
     ax.bar(x, e * 100, width=0.04, color=AZUL, label="2026 frente al contrafactual")
     ax.axhline(0, color=GRIS, linewidth=0.8)
-    for v, t in ((1.0, "nuevo mínimo"), (1.5, "1,5 mínimos (límite de la ventana)")):
+    for v, t in ((1.0, "nuevo mínimo"), (1.75, "1,75 mínimos (ventana del efecto salarial)")):
         ax.axvline(v, color=TINTA2, linewidth=0.8, linestyle=(0, (3, 3)))
         ax.text(v + 0.02, ax.get_ylim()[1] * 0.92, t, color=TINTA2, fontsize=8.5, va="top")
     ax.set_xlabel("Salario real en múltiplos del salario mínimo de cada año")
