@@ -5,7 +5,7 @@ total de asalariados), con el rango de los 12 años normales (cada uno frente al
 Figura 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
 Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e informales, de la salida de 10.
 
-Uso: python tramos/scripts/14_figuras_articulo.py
+Uso: python scripts/14_figuras_articulo.py
 Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
 """
 import sys
@@ -19,7 +19,7 @@ import pandas as pd
 from matplotlib.ticker import FuncFormatter
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # comun.py, en la raíz de analisis/micro
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
 from comun import SMLV, inflacion_dic  # noqa: E402
 
 COMA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))   # decimales en español

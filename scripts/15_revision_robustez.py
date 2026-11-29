@@ -7,7 +7,7 @@ RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área
 RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) y alojamiento y comida (55–56), las ramas
        con más trabajo nocturno y dominical, que la reforma laboral de 2025 encareció.
 
-Uso: python tramos/scripts/15_revision_robustez.py
+Uso: python scripts/15_revision_robustez.py
 Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
 parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv
 """

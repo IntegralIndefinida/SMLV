@@ -6,7 +6,7 @@ Reutiliza las funciones de 11_tramos_salariales.py. Como en § 5.1 del artículo
   empleos (como el MW + $4 de Cengiz et al. con derrames hasta $3), y se reportan para toda la rejilla de W̄ (tabla 4).
 Corre las pruebas de robustez de la tabla 7 con W̄ = 0,75.
 
-Uso: python tramos/scripts/13_tramos_final.py
+Uso: python scripts/13_tramos_final.py
 Salidas: output/m2_tramos_final.csv (resultados por variante y grupo), m2_tramos_final_wbar.csv (los mismos para cada
 W̄ de la rejilla), m2_tramos_final_derrames.csv (cambio por bandas de 0,25 desde el mínimo, con y sin salarios redondos),
 m2_tramos_final_cobertura.csv (fracción de los asalariados de 2025 que cubre cada ventana),
@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # comun.py, en la raíz de analisis/micro
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
 from comun import reponderar  # noqa: E402
 
 

@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # comun.py, en la raíz de analisis/micro
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
 from comun import ipc  # noqa: E402  13 y 15 usan m11.ipc
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]

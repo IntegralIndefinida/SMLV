@@ -4,7 +4,7 @@ Versión de la especificación principal que repondera 2026 solo por área × se
 2026 a la de febrero–junio de 2025 dentro de cada mes, sin tocar la educación. La composición fija del script 13
 hace lo contrario: conserva área × sexo × edad y fija la educación dentro de cada celda.
 
-Uso: python tramos/scripts/16_revision_ronda2.py
+Uso: python scripts/16_revision_ronda2.py
 Salida: output/m2_rev2_reponderar_ase.csv (versiones principal, sin reponderar y solo área × sexo × edad)
 """
 import importlib.util

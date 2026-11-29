@@ -12,7 +12,7 @@ Las otras cabeceras usan solo los departamentos que la encuesta cubre todos los 
 Putumayo y la Amazonía entran en 2014 y moverían el año normal 2014. La zona rural tiene los mismos 24 departamentos
 todos los años.
 
-Uso: python tramos/scripts/17_tramos_zonas.py
+Uso: python scripts/17_tramos_zonas.py
 Salidas: output/m2_zonas.csv (estadísticos por zona y grupo), m2_zonas_diferencias.csv (zona − 23 ciudades),
 m2_zonas_derrames.csv (perfil de derrames por zona), m2_zonas_muestra.csv (asalariados con salario por año y mordida
 de 2025)
@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # comun.py, en la raíz de analisis/micro
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
 from comun import SMLV, ZONAS, b, cargar  # noqa: E402
 
 ruta = Path(__file__).resolve().parent / "13_tramos_final.py"
