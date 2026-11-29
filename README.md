@@ -68,7 +68,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Tabla 4, resultados según W̄ | `m2_tramos_final_wbar.csv` | 02 |
 | Tabla 5, § 6.4, otras cabeceras y zona rural | `m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv`, `m2_zonas_derrames.csv` | 05 |
 | Tabla 6, § 6.5, Bogotá y las otras 22 ciudades | `m2_rev_bogota_descriptivos.csv`, `m2_rev_bogota_resumen.csv`, `m2_rev_bogota.csv` | 04 |
-| Tabla 7, § 6.6, robustez | `m2_tramos_final.csv`, `m2_rev_sin_comercio.csv`, `m2_rev2_reponderar_ase.csv` | 02, 04 |
+| Tabla 7, § 6.6, robustez | `m2_tramos_final.csv`, `m2_rev_bogota_resumen.csv` (variante `resto`: sin Bogotá), `m2_rev_sin_comercio.csv`, `m2_rev2_reponderar_ase.csv` | 02, 04 |
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
 | § 7, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
 | § 6.7, § 7 y apéndice, otros márgenes | `m2_series_cambios.csv`; contratados de 2022–2026 en `m2_series_niveles.csv` | 01 |

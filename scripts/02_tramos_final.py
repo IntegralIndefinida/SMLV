@@ -208,9 +208,7 @@ def main():
     r, _ = estimar({k: tiempo_completo(v) for k, v in datos.items()}, precios)
     filas += resumir(r, NORMALES, wbar, "2026_cf", "solo tiempo completo")
 
-    sin_bog = con_composicion_fija({k: v[v["area"] != 11].reset_index(drop=True) for k, v in base.items()})
-    r, _ = estimar(sin_bog, precios)
-    filas += resumir(r, NORMALES, wbar, "2026_cf", "sin Bogotá")
+    # «Sin Bogotá» de la tabla 7 es la variante «resto» de m2_rev_bogota_resumen.csv (04)
 
     for nombre, nor in (("contrafactual 2011–2019", [*range(2011, 2020)]), ("contrafactual 2023–2025", [2023, 2024, 2025])):
         r, _ = estimar(datos, precios, normales=nor)
