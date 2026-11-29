@@ -7,7 +7,7 @@ El análisis compara la distribución de los empleos asalariados por tramo de sa
 ## Contenido
 
 ```
-scripts/              01–06, funciones.py (carga de la GEIH 2007–2026, reponderación educativa, IPC e indicadores
+scripts/              01–06, funciones.py (carga de la GEIH 2010–2026, reponderación educativa, IPC e indicadores
                       en niveles) y ejecutar.py (corre todo en orden)
 output/               salidas: CSV, logs de consola de 01 y 02, y figuras (output/figuras/)
 data/                 anexo del IPC del DANE (ver «Datos») y, sin versionar, la GEIH cruda (data/GEIH/)
@@ -20,8 +20,8 @@ requirements.in/.lock entorno fijado
 
 ```python
 import dane_data as dd
-dd.geih.download(root="data/GEIH/data")                   # 2007–2026
-dd.geih.download(empalme=True, root="data/GEIH/empalme")  # series de empalme 2010–2020
+dd.geih.download(range(2022, 2027), root="data/GEIH/data")                   # marco 2018
+dd.geih.download(range(2010, 2020), empalme=True, root="data/GEIH/empalme")  # empalme 2010–2019
 ```
 
 `delete_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a agosto, descargada entre octubre y noviembre de 2026. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
@@ -79,7 +79,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 
 | Script | Qué hace | Salidas |
 |---|---|---|
-| `01_series_2007_2026.py` | Los indicadores de `funciones.py` en niveles desde 2007, con formalidad por protección social; los deciles del salario formal; y la fracción con educación superior por año y, en 2025–2026, por edad y área | `m2_series_niveles.csv`, `m2_series_cambios.csv`, `m2_series_jerarquia.csv`, `m2_salto_educativo.csv` |
+| `01_series.py` | Los indicadores de `funciones.py` en niveles desde 2010, con formalidad por protección social; los deciles del salario formal; y la fracción con educación superior por año y, en 2025–2026, por edad y área | `m2_series_niveles.csv`, `m2_series_cambios.csv`, `m2_series_jerarquia.csv`, `m2_salto_educativo.csv` |
 | `02_tramos_final.py` | Empleos por tramo de salario real y especificación principal: empleo asalariado total, efecto salarial con W̄ = 0,75, tabla por W̄, perfil de derrames, robustez de la tabla 7 y asalariados sin salario | `m2_tramos_final*.csv`, `m2_tramos_sin_salario.csv` |
 | `03_figuras_articulo.py` | Figuras 1 (alzas), 2 (en el mínimo) y 3 (tramos) y redondeo del mínimo | `figuras/articulo_fig*.png`, `m2_alzas.csv`, `m2_redondeo_minimo.csv` |
 | `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área y reponderación solo por área × sexo × edad | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv` |

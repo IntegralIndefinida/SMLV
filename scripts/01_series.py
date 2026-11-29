@@ -1,4 +1,4 @@
-"""M2.6: series 2007–2026 de los indicadores de funciones.py, con formalidad por protección social.
+"""M2.6: series 2010–2026 de los indicadores de funciones.py, con formalidad por protección social.
 
 Formal = ocupado que cotiza a pensión o ya es pensionado (P6920 = 1 o 3); informal = el resto de los ocupados.
 Es la definición de protección social (Gasparini y Tornarolli, 2009) y la única comparable entre marcos: la
@@ -9,10 +9,10 @@ de funciones.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apén
 dane-data), enero–agosto de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
 2025 y 2026, también por grupo de edad (los de funciones.reponderar) y por área.
 
-Datos: GEIH original de 2007–2009 y 2021 (marco 2005), empalme de 2010–2020 y marco 2018 desde 2022; 23 áreas,
-15 años o más. Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022).
+Datos: empalme de 2010–2019 y marco 2018 desde 2022 (2020 y 2021 no entran: pandemia y marco 2005); 23 áreas, 15 años
+o más. Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022). 2010 y 2022 solo sirven de año base.
 
-Uso: python scripts/01_series_2007_2026.py
+Uso: python scripts/01_series.py
 Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv, m2_salto_educativo.csv
 """
 from pathlib import Path
@@ -25,7 +25,7 @@ from funciones import SMLV, b, cargar, reponderar
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 
-ANIOS = range(2007, 2027)
+ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]
 EDADES = ([14, 24, 34, 44, 54, 200], ["15–24", "25–34", "35–44", "45–54", "55 o más"])
 
@@ -88,8 +88,7 @@ def main():
         dec[(a, "original")], lim[(a, "original")] = deciles(d)
         if a >= 2025:
             guardados[a] = d
-        if a >= 2010 and a not in (2020, 2021):      # los años del análisis
-            salto.append(fracciones(d, a))
+        salto.append(fracciones(d, a))
         print(a, len(d), "personas-mes;", round(d["fex"].sum() / d["mes"].nunique() / 1e6, 2), "millones", flush=True)
 
     # 2026 con la composición educativa de 2025 (en 2026 salta la fracción con educación superior)
@@ -105,7 +104,7 @@ def main():
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
                          "alza": SMLV[a] / SMLV[a - 1] - 1} for (a, v), x in dec.items() for k in range(10)])
     # Real: deflactado por el IPC de enero a mayo, los meses de los salarios de febrero–junio (como en 02)
-    precios = funciones.ipc_ene_may(range(ANIOS.start - 1, ANIOS.stop))
+    precios = funciones.ipc_ene_may(range(ANIOS[0] - 1, ANIOS[-1] + 1))
     inflacion = jer["anio"].map(lambda a: precios[a] / precios[a - 1])
     jer["crecimiento_real"] = (1 + jer["crecimiento"]) / inflacion - 1
     jer["alza_real"] = (1 + jer["alza"]) / inflacion - 1
