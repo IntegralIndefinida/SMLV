@@ -1,4 +1,4 @@
-"""Etapa 4 del pipeline de ARS: análisis pedidos por la revisión (RR-04 y RR-05), con las funciones de 03.
+"""Etapa 4 del pipeline de ARS: análisis pedidos por la revisión (RR-04 a RR-06), con las funciones de 03.
 
 RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área (febrero–junio de 2025), y diferencia
        del efecto sobre el empleo asalariado total entre Bogotá y el resto, con su posición entre los 12 falsos 2026.
@@ -6,10 +6,14 @@ RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área
        diferencian en 2025 (población, formalidad, salario medio, mordida del mínimo).
 RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) y alojamiento y comida (55–56), las ramas
        con más trabajo nocturno y dominical, que la reforma laboral de 2025 encareció.
+RR-06: la especificación principal reponderando 2026 solo por área × sexo × edad: lleva la estructura de 2026 a la de
+       febrero–junio de 2025 dentro de cada mes, sin tocar la educación. La composición fija de 03 hace lo contrario:
+       conserva área × sexo × edad y fija la educación dentro de cada celda.
 
 Uso: python scripts/05_revision_robustez.py
 Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
-parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv
+parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
+m2_rev2_reponderar_ase.csv (versiones principal, sin reponderar y solo área × sexo × edad)
 """
 import importlib.util
 from pathlib import Path
@@ -56,6 +60,29 @@ def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
     return x["total"] / x["bajo_minimo_antes"]
 
 
+def celda(d: pd.DataFrame) -> pd.Series:
+    ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)  # mismos grupos que comun.reponderar
+    return d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
+
+
+def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
+    """2026 con la participación de cada área × sexo × edad de 2025 y el total mensual de 2026."""
+    ref = d25[d25["mes"].isin(m03.MESES)]
+    p25 = ref.groupby(celda(ref))["fex"].sum()
+    p25 /= p25.sum()
+    d = d26.copy()
+    d["fex"] = d["fex"].astype(float)
+    c = celda(d)
+    for mes in d["mes"].unique():
+        m = (d["mes"] == mes).to_numpy()
+        tot = d.loc[m, "fex"].sum()
+        p26 = d.loc[m].groupby(c[m])["fex"].sum() / tot
+        factor = (p25 / p26).reindex(c[m]).to_numpy()
+        d.loc[m, "fex"] = d.loc[m, "fex"].to_numpy() * np.nan_to_num(factor, nan=1.0)
+        d.loc[m, "fex"] *= tot / d.loc[m, "fex"].sum()
+    return d
+
+
 def main():
     p = m03.ipc()
     precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m03.ANIOS}
@@ -100,6 +127,17 @@ def main():
     res, _ = m03.estimar(datos, precios)
     pd.DataFrame(m03.resumir(res, NOR, WBAR, "2026_cf", "sin comercio ni alojamiento")).to_csv(SALIDA / "m2_rev_sin_comercio.csv", index=False)
 
+    # RR-06: solo área × sexo × edad. El total de cada mes se conserva: la reponderación solo mueve peso entre celdas.
+    ase = solo_area_sexo_edad(base[2025], base[2026])
+    assert np.allclose(ase.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())
+    # estimar() tiene fijo el evento "2026_cf": la versión nueva entra en ese lugar en una segunda corrida.
+    res, _ = m03.estimar(m03.con_composicion_fija(base), precios)
+    res_ase, _ = m03.estimar({**base, "2026_cf": ase}, precios)
+    rr06 = pd.DataFrame(m03.resumir(res, NOR, WBAR, "2026_cf", "principal (composición educativa fija)")
+                        + m03.resumir(res, NOR, WBAR, "2026", "sin reponderar")
+                        + m03.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
+    rr06.to_csv(SALIDA / "m2_rev2_reponderar_ase.csv", index=False)
+
     pd.set_option("display.width", 220)
     print(k.round(3).to_string(index=False))
     print(pd.DataFrame(filas).round(3).to_string(index=False))
@@ -108,6 +146,8 @@ def main():
                                  "empleo_pct_alto", "p_empleo", "total_asalariados_pp"]].round(3).to_string(index=False))
     print(pd.read_csv(SALIDA / "m2_rev_sin_comercio.csv")[["grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo",
                                                           "empleo_pct_alto", "p_empleo", "ventana_pct", "elasticidad"]].round(3).to_string(index=False))
+    print(rr06[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
+                "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
 
 
 if __name__ == "__main__":
