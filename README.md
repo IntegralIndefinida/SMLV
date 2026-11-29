@@ -80,12 +80,14 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Figura 2, § 2.4, asalariados que ganan el mínimo | `output/figuras/articulo_fig_en_minimo.png`, `output/m2_series_niveles.csv` | 14, 10 |
 | § 4.3, redondeo de los salarios | `output/m2_redondeo_minimo.csv` | 14 |
 | Figura 3 | `output/figuras/articulo_fig1_tramos.png`, `output/m2_tramos_final_perfil.csv` | 14, 13 |
-| Tablas 1 y 3 | `output/m2_tramos_final.csv`; tabla 3 también `output/m2_rev_sin_comercio.csv` | 13, 15 |
+| § 5.1, perfil de derrames y elección de W̄ | `output/m2_tramos_final_derrames.csv`, `m2_tramos_final_regla.csv`, `m2_tramos_final_regla_placebos.csv` (ver `docs/eleccion_wbar.md`) | 13 |
+| Tablas 1 y 4 | `output/m2_tramos_final.csv`; tabla 4 también `output/m2_rev_sin_comercio.csv` y `m2_rev2_reponderar_ase.csv` | 13, 15, 16 |
+| Tabla 3, resultados según W̄ | `output/m2_tramos_final_wbar.csv` | 13 |
 | Tabla 2 | `output/m2_series_jerarquia.csv` | 10 |
 | § 6.3, sin Bogotá | `output/m2_rev_bogota.csv` | 15 |
 | § 6.3, reponderación solo por área × sexo × edad | `output/m2_rev2_reponderar_ase.csv` | 16 |
 | § 7, Kaitz por área | `output/m2_rev_kaitz_area.csv` | 15 |
-| Tabla 4, § 6.4, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv` | 17 |
+| Tabla 5, § 6.4, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv`, `m2_zonas_derrames.csv` | 17 |
 | Apéndice | `output/m2_series_cambios.csv` | 10 |
 
 ## Scripts
@@ -98,7 +100,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 |---|---|---|
 | `10_series_2007_2026.py` | Los indicadores de `comun.py` en niveles desde 2007, con formalidad por protección social | `output/m2_series_*.csv` |
 | `11_tramos_salariales.py` | Empleo asalariado por tramo de salario real (piloto del análisis por tramos) | `output/m2_tramos_*.csv` |
-| `13_tramos_final.py` | Corrida final por tramos, según el plan de análisis fijado antes de correrla | `output/m2_tramos_final*.csv` |
+| `13_tramos_final.py` | Corrida final por tramos: empleo asalariado total, efecto salarial con W̄ = 0,75, tabla por W̄, perfil de derrames y la regla del plan como robustez (`docs/eleccion_wbar.md`) | `output/m2_tramos_final*.csv` |
 | `14_figuras_articulo.py` | Figuras 1 (alzas), 2 (en el mínimo) y 3 (tramos) y redondeo del mínimo | `output/figuras/articulo_fig*.png`, `output/m2_alzas.csv`, `output/m2_redondeo_minimo.csv` |
 | `15_revision_robustez.py`, `16_revision_ronda2.py` | Robusteces pedidas en la revisión: Bogotá, sin comercio ni alojamiento, Kaitz por área, reponderación por área × sexo × edad | `output/m2_rev_*.csv`, `output/m2_rev2_*.csv` |
 | `17_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades. Notas en `docs/zonas.md` | `output/m2_zonas*.csv` |
