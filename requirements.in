@@ -6,4 +6,4 @@ pyarrow==24.0.0
 matplotlib==3.10.9
 openpyxl==3.1.5
 requests==2.34.2
-dane-data @ git+https://github.com/IntegralIndefinida/DANE-data.git@674776ccee6102932b7cccd48e311c8320d7bd7e
+dane-data @ git+https://github.com/IntegralIndefinida/DANE-data.git@202cdb107cf8b86cee28a5a529529efe1542e980  # v0.6.1

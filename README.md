@@ -20,17 +20,17 @@ requirements.in/.lock entorno fijado
 
 ```python
 import dane_data as dd
-dd.geih.download(range(2021, 2027), root="data/GEIH/data")                   # 2021 (marco 2005) y marco 2018
-dd.geih.download(range(2010, 2021), empalme=True, root="data/GEIH/empalme")  # empalme 2010–2020
+dd.geih.download(range(2021, 2027), raiz="data/GEIH/data")                   # 2021 (marco 2005) y marco 2018
+dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # empalme 2010–2020
 ```
 
-`delete_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a agosto, descargada entre octubre y noviembre de 2026. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
+`borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a agosto, descargada entre octubre y noviembre de 2026. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
 
 **Insumo incluido.** `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `funciones.ipc` (deflactor de los tramos y de los deciles) y `funciones.inflacion_dic` (alza real de la figura 1).
 
 ## Entorno
 
-- Python 3.14.8. Las dependencias están fijadas con hashes en `requirements.lock`, y dane-data está fijado al commit `674776c`.
+- Python 3.14.8. Las dependencias están fijadas con hashes en `requirements.lock`, y dane-data está fijado en la versión 0.6.1 (commit `202cdb1`), la que cita el artículo.
 
   ```bash
   uv venv --python 3.14.8 && source .venv/bin/activate
