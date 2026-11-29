@@ -5,11 +5,15 @@ Es la definición de protección social (Gasparini y Tornarolli, 2009) y la úni
 oficial del DANE usa preguntas que solo existen desde 2022. Los indicadores, las ventanas y las bandas son los
 de comun.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apéndice del artículo.
 
+§ 4.3: fracción ponderada de la población de 15 años o más con educación superior (educación armonizada de
+dane-data), enero–agosto de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
+2025 y 2026, también por grupo de edad (los de comun.reponderar) y por área.
+
 Datos: GEIH original de 2007–2009 y 2021 (marco 2005), empalme de 2010–2020 y marco 2018 desde 2022; 23 áreas,
 15 años o más. Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022).
 
 Uso: python scripts/01_series_2007_2026.py
-Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv
+Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv, m2_salto_educativo.csv
 """
 import sys
 from pathlib import Path
@@ -21,9 +25,11 @@ RAIZ = Path(__file__).resolve().parents[1]                 # raíz del repositor
 SALIDA = RAIZ / "output"
 sys.path.insert(0, str(RAIZ))                              # comun.py
 import comun  # noqa: E402
-from comun import SMLV, b, cargar, reponderar  # noqa: E402  02, 03, 04, 05 y 06 los usan como m01.*
+from comun import SMLV, b, cargar, reponderar  # noqa: E402
 
 ANIOS = range(2007, 2027)
+NORMALES = [*range(2011, 2020), *range(2023, 2026)]
+EDADES = ([14, 24, 34, 44, 54, 200], ["15–24", "25–34", "35–44", "45–54", "55 o más"])
 
 
 def indicadores(d: pd.DataFrame) -> dict:
@@ -41,8 +47,42 @@ def deciles(d: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     return comun.medias_decil(np.log(s), w), comun.limites_decil(s, w)
 
 
+def fracciones(d: pd.DataFrame, a: int) -> pd.DataFrame:
+    d = d[d["mes"].between(1, 8)]
+    x = pd.DataFrame({"total": "todas", "edad": pd.cut(d["edad"], EDADES[0], labels=EDADES[1]).astype(str),
+                      "area": d["area"].astype(str), "fex": d["fex"], "sup": d["fex"] * b(d["educ"].eq("superior"))})
+    dims = ["total"] + (["edad", "area"] if a >= 2025 else [])
+    t = pd.concat([x.groupby(k)[["fex", "sup"]].sum().rename_axis("categoria").reset_index().assign(dimension=k) for k in dims])
+    return t.assign(anio=a, superior=t["sup"] / t["fex"]).rename(columns={"fex": "poblacion"}).drop(columns="sup")
+
+
+def salto_educativo(filas: list[pd.DataFrame]):
+    """§ 4.3: fracción con educación superior, total por año y, en 2025–2026, por edad y área."""
+    out = pd.concat(filas, ignore_index=True)
+    out = out[["dimension", "categoria", "anio", "poblacion", "superior"]]
+
+    # Autoverificación: la media de las áreas, ponderada por población, reproduce el total
+    for a in (2025, 2026):
+        x = out[out["anio"] == a]
+        areas = x[x["dimension"] == "area"]
+        assert np.isclose(np.average(areas["superior"], weights=areas["poblacion"]),
+                          x.loc[x["dimension"] == "total", "superior"].iloc[0]), f"las áreas no reproducen el total de {a}"
+    out.to_csv(SALIDA / "m2_salto_educativo.csv", index=False)
+
+    tot = out[out["dimension"] == "total"].set_index("anio")["superior"]
+    cambio = tot.diff()                                   # 2023 frente a 2022, porque 2020 y 2021 no están
+    salto, previo = cambio[2026], cambio[NORMALES].abs().max()
+    print((tot * 100).round(1).to_string())
+    print(f"2025 → 2026: {tot[2025]:.3f} → {tot[2026]:.3f} ({salto * 100:+.1f} pp); mayor cambio de los años normales "
+          f"{previo * 100:.1f} pp (en {cambio[NORMALES].abs().idxmax()}); razón {salto / previo:.1f}")
+    por = out[out["anio"].isin([2025, 2026]) & (out["dimension"] != "total")]
+    dif = por.pivot_table(index=["dimension", "categoria"], columns="anio", values="superior").diff(axis=1)[2026]
+    print((dif.loc["edad"] * 100).round(1).to_string())
+    print(f"Áreas que suben: {(dif.loc['area'] > 0).sum()} de {len(dif.loc['area'])}")
+
+
 def main():
-    niv, dec, lim, guardados = [], {}, {}, {}
+    niv, dec, lim, guardados, salto = [], {}, {}, {}, []
     for a in ANIOS:
         d = cargar(a)
         ind = indicadores(d)
@@ -51,6 +91,8 @@ def main():
         dec[(a, "original")], lim[(a, "original")] = deciles(d)
         if a >= 2025:
             guardados[a] = d
+        if a >= 2010 and a not in (2020, 2021):      # los años del análisis
+            salto.append(fracciones(d, a))
         print(a, len(d), "personas-mes;", round(d["fex"].sum() / d["mes"].nunique() / 1e6, 2), "millones", flush=True)
 
     # 2026 con la composición educativa de 2025 (en 2026 salta la fracción con educación superior)
@@ -80,7 +122,7 @@ def main():
     # Vara del ruido: cambio de 2026 frente a los cambios anuales entre años comparables (mismo marco y sin
     # pandemia): 2011–2019 dentro del empalme y 2023–2025 dentro del marco 2018
     o = t.loc["original"]
-    dif = o.diff().loc[[*range(2011, 2020), *range(2023, 2026)]]
+    dif = o.diff().loc[NORMALES]
     c26 = t.loc[("composicion_fija", 2026)] - o.loc[2025]
     cam = pd.DataFrame({"nivel_2025": o.loc[2025], "cambio_2026": c26, "cambio_2026_original": o.loc[2026] - o.loc[2025],
                         "minimo": dif.min(), "maximo": dif.max(), "desviacion": dif.std(), "z": (c26 - dif.mean()) / dif.std()})
@@ -98,6 +140,7 @@ def main():
         print((j.pivot_table(index=["variante", "anio"], columns="grupo", values=c, observed=True) * 100).round(1)
               .join(jer.groupby(["variante", "anio"])[alza].first().mul(100).round(1)).to_string())
     print(cam.round(4).to_string())
+    salto_educativo(salto)
 
 
 if __name__ == "__main__":
