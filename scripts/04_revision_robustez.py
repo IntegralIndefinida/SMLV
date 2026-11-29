@@ -84,8 +84,7 @@ def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    p = m02.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
+    precios = m02.ipc_ene_may(m02.ANIOS)
     base = {a: m02.cargar(a) for a in m02.ANIOS}
 
     # RR-04a: razón mínimo / mediana del salario formal por área, 2025

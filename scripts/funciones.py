@@ -115,6 +115,12 @@ def ipc() -> pd.Series:
     return t.stack().astype(float).rename_axis(["mes", "anio"]).swaplevel().sort_index()
 
 
+def ipc_ene_may(anios) -> dict:
+    """IPC medio de enero a mayo de cada año: los meses a los que se refieren los salarios de febrero–junio."""
+    p = ipc()
+    return {a: p.loc[(a, slice(1, 5))].mean() for a in anios}
+
+
 def inflacion_dic() -> dict:
     """Inflación diciembre–diciembre del IPC del DANE."""
     p = ipc()

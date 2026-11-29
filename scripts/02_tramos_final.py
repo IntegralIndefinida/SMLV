@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, b, cargar, ipc, reponderar  # 04 y 05 los usan como m02.*
+from funciones import SMLV, b, cargar, ipc_ene_may, reponderar  # 04 y 05 los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]
@@ -172,8 +172,7 @@ def con_composicion_fija(datos: dict) -> dict:
 
 
 def main():
-    p = ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in ANIOS}
+    precios = ipc_ene_may(ANIOS)
     base = {a: cargar(a) for a in ANIOS}
     datos = con_composicion_fija(base)
 

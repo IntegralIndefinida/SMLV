@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, ZONAS, b, cargar
+from funciones import SMLV, ZONAS, b, cargar, ipc_ene_may
 
 ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m02", ruta)
@@ -44,8 +44,7 @@ def mediana(s: np.ndarray, w: np.ndarray) -> float:
 
 
 def main():
-    p = m02.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
+    precios = ipc_ene_may(m02.ANIOS)
     filas, der, muestra, ef = [], [], [], {}
     for zona in ZONAS:
         base = {a: cargar(a, zona) for a in m02.ANIOS}
