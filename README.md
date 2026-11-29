@@ -84,10 +84,10 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Tablas 1 y 4 | `output/m2_tramos_final.csv`; tabla 4 también `output/m2_rev_sin_comercio.csv` y `m2_rev2_reponderar_ase.csv` | 13, 15, 16 |
 | Tabla 3, resultados según W̄ | `output/m2_tramos_final_wbar.csv` | 13 |
 | Tabla 2 | `output/m2_series_jerarquia.csv` | 10 |
-| § 6.3, sin Bogotá | `output/m2_rev_bogota.csv` | 15 |
-| § 6.3, reponderación solo por área × sexo × edad | `output/m2_rev2_reponderar_ase.csv` | 16 |
+| § 6.4, sin Bogotá | `output/m2_rev_bogota.csv` | 15 |
+| § 6.4, reponderación solo por área × sexo × edad | `output/m2_rev2_reponderar_ase.csv` | 16 |
 | § 7, Kaitz por área | `output/m2_rev_kaitz_area.csv` | 15 |
-| Tabla 5, § 6.4, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv`, `m2_zonas_derrames.csv` | 17 |
+| Tabla 5, § 6.5, otras cabeceras y zona rural | `output/m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv`, `m2_zonas_derrames.csv` | 17 |
 | Apéndice | `output/m2_series_cambios.csv` | 10 |
 
 ## Scripts
