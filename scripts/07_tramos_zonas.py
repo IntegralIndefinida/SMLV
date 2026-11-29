@@ -32,7 +32,7 @@ ruta = Path(__file__).resolve().parent / "03_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m03", ruta)
 m03 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m03)
-m02, WBAR, NOR = m03.m02, m03.WBAR, m03.NORMALES
+WBAR, NOR = m03.WBAR, m03.NORMALES
 
 
 def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:
@@ -46,16 +46,16 @@ def mediana(s: np.ndarray, w: np.ndarray) -> float:
 
 
 def main():
-    p = m02.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
+    p = m03.ipc()
+    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m03.ANIOS}
     filas, der, muestra, ef = [], [], [], {}
     for zona in ZONAS:
-        base = {a: cargar(a, zona) for a in m02.ANIOS}
+        base = {a: cargar(a, zona) for a in m03.ANIOS}
         if zona == "otras_cabeceras":
             siempre = set.intersection(*(set(v["area"]) for v in base.values()))
             base = {a: v[v["area"].isin(siempre)].reset_index(drop=True) for a, v in base.items()}
         for a, v in base.items():
-            m = b(v["asalariado"]) & v["salario"].notna().to_numpy() & b(v["mes"].isin(m02.MESES))
+            m = b(v["asalariado"]) & v["salario"].notna().to_numpy() & b(v["mes"].isin(m03.MESES))
             fila = {"zona": zona, "anio": a, "asalariados_con_salario": int(m.sum()), "unidades_geograficas": v["area"].nunique()}
             if a == 2025:
                 s, w = v.loc[m, "salario"].to_numpy(), v.loc[m, "fex"].to_numpy()

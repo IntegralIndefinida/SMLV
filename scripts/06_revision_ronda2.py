@@ -19,7 +19,7 @@ ruta = Path(__file__).resolve().parent / "03_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m03", ruta)
 m03 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m03)
-m01, m02, WBAR, NOR = m03.m01, m03.m02, m03.WBAR, m03.NORMALES
+WBAR, NOR = m03.WBAR, m03.NORMALES
 
 
 def celda(d: pd.DataFrame) -> pd.Series:
@@ -29,7 +29,7 @@ def celda(d: pd.DataFrame) -> pd.Series:
 
 def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
     """2026 con la participación de cada área × sexo × edad de 2025 y el total mensual de 2026."""
-    ref = d25[d25["mes"].isin(m02.MESES)]
+    ref = d25[d25["mes"].isin(m03.MESES)]
     p25 = ref.groupby(celda(ref))["fex"].sum()
     p25 /= p25.sum()
     d = d26.copy()
@@ -46,9 +46,9 @@ def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    p = m02.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
-    base = {a: m01.cargar(a) for a in m02.ANIOS}
+    p = m03.ipc()
+    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m03.ANIOS}
+    base = {a: m03.cargar(a) for a in m03.ANIOS}
     ase = solo_area_sexo_edad(base[2025], base[2026])
     # El total de cada mes se conserva: la reponderación solo mueve peso entre celdas.
     assert np.allclose(ase.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())

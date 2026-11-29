@@ -23,7 +23,7 @@ ruta = Path(__file__).resolve().parent / "03_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m03", ruta)
 m03 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m03)
-m01, m02, WBAR, NOR = m03.m01, m03.m02, m03.WBAR, m03.NORMALES
+WBAR, NOR = m03.WBAR, m03.NORMALES
 
 
 def mediana(x):
@@ -34,10 +34,10 @@ def mediana(x):
 
 def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
     """Rasgos de febrero–junio: población, formalidad, salarios y mordida del mínimo (d es un año, 2025)."""
-    d = d[m01.b(d["mes"].isin(m02.MESES))]
+    d = d[m03.b(d["mes"].isin(m03.MESES))]
     w = d["fex"].to_numpy()
-    ocu, formal = m01.b(d["estado"].isin(["formal", "informal"])), m01.b(d["estado"].eq("formal"))
-    asal, asal_f = m01.b(d["asalariado"]), m01.b(d["asal_formal"])
+    ocu, formal = m03.b(d["estado"].isin(["formal", "informal"])), m03.b(d["estado"].eq("formal"))
+    asal, asal_f = m03.b(d["asalariado"]), m03.b(d["asal_formal"])
     con = asal & d["salario"].notna().to_numpy()
     s = d["salario"].to_numpy()
     media = lambda m: np.average(s[m], weights=w[m])
@@ -45,10 +45,10 @@ def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
             "ocupados_millones": w[ocu].sum() / d["mes"].nunique() / 1e6,
             "formalidad_ocupados": w[formal].sum() / w[ocu].sum(), "formalidad_asalariados": w[asal_f].sum() / w[asal].sum(),
             "salario_medio": media(con), "salario_medio_formal": media(con & asal_f), "salario_medio_informal": media(con & ~asal_f),
-            "salario_medio_minimos": media(con) / m01.SMLV[2025],
-            "razon_minimo_mediana_formal": m01.SMLV[2025] / mediana(d[con & asal_f]),
-            "bajo_minimo_2025": w[con & (s < m01.SMLV[2025])].sum() / w[con].sum(),
-            "bajo_minimo_2026": w[con & (s * inflacion < m01.SMLV[2026])].sum() / w[con].sum()}
+            "salario_medio_minimos": media(con) / m03.SMLV[2025],
+            "razon_minimo_mediana_formal": m03.SMLV[2025] / mediana(d[con & asal_f]),
+            "bajo_minimo_2025": w[con & (s < m03.SMLV[2025])].sum() / w[con].sum(),
+            "bajo_minimo_2026": w[con & (s * inflacion < m03.SMLV[2026])].sum() / w[con].sum()}
 
 
 def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
@@ -57,14 +57,14 @@ def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
 
 
 def main():
-    p = m02.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
-    base = {a: m01.cargar(a) for a in m02.ANIOS}
+    p = m03.ipc()
+    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m03.ANIOS}
+    base = {a: m03.cargar(a) for a in m03.ANIOS}
 
     # RR-04a: razón mínimo / mediana del salario formal por área, 2025
     d = base[2025]
-    d = d[m01.b(d["asal_formal"]) & d["salario"].notna().to_numpy() & m01.b(d["mes"].isin(m02.MESES))]
-    k = pd.DataFrame([{"area": a, "razon_minimo_mediana": m01.SMLV[2025] / mediana(g), "asalariados_formales": g["fex"].sum()}
+    d = d[m03.b(d["asal_formal"]) & d["salario"].notna().to_numpy() & m03.b(d["mes"].isin(m03.MESES))]
+    k = pd.DataFrame([{"area": a, "razon_minimo_mediana": m03.SMLV[2025] / mediana(g), "asalariados_formales": g["fex"].sum()}
                       for a, g in d.groupby("area")]).sort_values("razon_minimo_mediana")
     k.to_csv(SALIDA / "m2_rev_kaitz_area.csv", index=False)
 
@@ -93,8 +93,8 @@ def main():
     # RR-05: sin comercio ni alojamiento y comida
     def sin_ramas(v):
         v = v.copy()
-        fuera = m01.b(v["RAMA2D_R4"].isin([45, 46, 47, 55, 56]))
-        v["asalariado"], v["asal_formal"] = m01.b(v["asalariado"]) & ~fuera, m01.b(v["asal_formal"]) & ~fuera
+        fuera = m03.b(v["RAMA2D_R4"].isin([45, 46, 47, 55, 56]))
+        v["asalariado"], v["asal_formal"] = m03.b(v["asalariado"]) & ~fuera, m03.b(v["asal_formal"]) & ~fuera
         return v
     datos = m03.con_composicion_fija({a: sin_ramas(v) for a, v in base.items()})
     res, _ = m03.estimar(datos, precios)
