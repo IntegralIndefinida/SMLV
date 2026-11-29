@@ -15,6 +15,7 @@ m2_tramos_final_regla.csv (regla del plan en 2026) y m2_tramos_final_regla_place
 m2_tramos_final_cobertura.csv (fracción de los asalariados de 2025 que cubre cada ventana),
 m2_tramos_final_perfil.csv (cambio por tramo de la especificación principal, para la figura 3),
 m2_tramos_final_deflactor.csv (crecimiento de los salarios altos frente al IPC, para leer esa prueba)
+y m2_tramos_sin_salario.csv (asalariados sin salario reportado, por año)
 """
 import importlib.util
 import sys
@@ -172,6 +173,10 @@ def main():
     precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m11.ANIOS}
     base = {a: m10.cargar(a) for a in m11.ANIOS}
     datos = con_composicion_fija(base)
+
+    # § 4.2: fracción de los asalariados sin salario reportado (tramos() los reparte entre los tramos)
+    sin = pd.Series({str(a): m11.tramos(d, 1.0, 1.0).attrs["sin_salario"] for a, d in datos.items()}, name="sin_salario")
+    sin.rename_axis("anio").to_csv(SALIDA / "m2_tramos_sin_salario.csv")
 
     res, perfil = estimar(datos, precios)
     # Qué parte de los asalariados con salario de 2025 cubre cada ventana (mínimos de 2026, a precios de 2026)
