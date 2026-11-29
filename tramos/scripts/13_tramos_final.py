@@ -12,6 +12,7 @@ Uso: python tramos/scripts/13_tramos_final.py
 Salidas: output/m2_tramos_final.csv (resultados por variante y grupo), m2_tramos_final_wbar.csv (los mismos para cada
 W̄ de la rejilla), m2_tramos_final_derrames.csv (cambio por bandas de 0,25 desde el mínimo, con y sin salarios redondos),
 m2_tramos_final_regla.csv (regla del plan en 2026) y m2_tramos_final_regla_placebos.csv (la regla en cada año),
+m2_tramos_final_cobertura.csv (fracción de los asalariados de 2025 que cubre cada ventana),
 m2_tramos_final_perfil.csv (cambio por tramo de la especificación principal, para la figura 3),
 m2_tramos_final_deflactor.csv (crecimiento de los salarios altos frente al IPC, para leer esa prueba)
 """
@@ -173,6 +174,11 @@ def main():
     datos = con_composicion_fija(base)
 
     res, perfil = estimar(datos, precios)
+    # Qué parte de los asalariados con salario de 2025 cubre cada ventana (mínimos de 2026, a precios de 2026)
+    n = m11.tramos(datos[2025], precios[2026] / precios[2025], SMLV[2026]).query("grupo == 'todos'")
+    cob = pd.DataFrame({"hasta_minimos": [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4]})
+    cob["fraccion_asalariados_2025"] = [n.loc[n["tramo"] < k - 1e-9, "empleos"].sum() / n["empleos"].sum()
+                                        for k in cob["hasta_minimos"]]
     _, perfil_sr = estimar(con_composicion_fija({a: sin_redondos(v) for a, v in base.items()}), precios)
     der = pd.concat([derrames(perfil, NORMALES).assign(muestra="completa"),
                      derrames(perfil_sr, NORMALES).assign(muestra="sin salarios múltiplos de 500.000")], ignore_index=True)
@@ -225,12 +231,14 @@ def main():
     final.to_csv(SALIDA / "m2_tramos_final.csv", index=False)
     estab.to_csv(SALIDA / "m2_tramos_final_wbar.csv", index=False)
     der.to_csv(SALIDA / "m2_tramos_final_derrames.csv", index=False)
+    cob.to_csv(SALIDA / "m2_tramos_final_cobertura.csv", index=False)
     regla.assign(elegido=lambda x: x["wbar"] == w_regla).to_csv(SALIDA / "m2_tramos_final_regla.csv", index=False)
     placebos.to_csv(SALIDA / "m2_tramos_final_regla_placebos.csv", index=False)
     perfil[perfil["evento"].isin(["2026_cf", *map(str, NORMALES)])].to_csv(SALIDA / "m2_tramos_final_perfil.csv", index=False)
 
     pd.set_option("display.width", 250, "display.max_rows", 200, "display.max_columns", 30)
     print(f"W̄ = {wbar}; la regla del plan escoge {w_regla}")
+    print(cob.round(3).to_string(index=False))
     print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
     print((regla.set_index("wbar") * 100).round(2).to_string())
     print(placebos.round(4).to_string(index=False))

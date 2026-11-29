@@ -1,4 +1,13 @@
 W̄ = 0.75; la regla del plan escoge 0.5
+ hasta_minimos  fraccion_asalariados_2025
+          1.00                      0.555
+          1.25                      0.692
+          1.50                      0.735
+          1.75                      0.790
+          2.00                      0.830
+          2.50                      0.880
+          3.00                      0.902
+          4.00                      0.947
  banda  cambio_2026  min_normales  max_normales  fuera                           muestra
   1.00        -0.99        -10.78          4.00  False                          completa
   1.25         2.43         -1.28          1.30   True                          completa

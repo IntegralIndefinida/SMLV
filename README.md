@@ -80,7 +80,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Figura 2, § 2.4, asalariados que ganan el mínimo | `output/figuras/articulo_fig_en_minimo.png`, `output/m2_series_niveles.csv` | 14, 10 |
 | § 4.3, redondeo de los salarios | `output/m2_redondeo_minimo.csv` | 14 |
 | Figura 3 | `output/figuras/articulo_fig1_tramos.png`, `output/m2_tramos_final_perfil.csv` | 14, 13 |
-| § 5.1, perfil de derrames y elección de W̄ | `output/m2_tramos_final_derrames.csv`, `m2_tramos_final_regla.csv`, `m2_tramos_final_regla_placebos.csv` (ver `docs/eleccion_wbar.md`) | 13 |
+| § 5.1, cobertura de la ventana, perfil de derrames y elección de W̄ | `output/m2_tramos_final_cobertura.csv`, `m2_tramos_final_derrames.csv`, `m2_tramos_final_regla.csv`, `m2_tramos_final_regla_placebos.csv` (ver `docs/eleccion_wbar.md`) | 13 |
 | Tablas 1 y 4 | `output/m2_tramos_final.csv`; tabla 4 también `output/m2_rev_sin_comercio.csv` y `m2_rev2_reponderar_ase.csv` | 13, 15, 16 |
 | Tabla 3, resultados según W̄ | `output/m2_tramos_final_wbar.csv` | 13 |
 | Tabla 2 | `output/m2_series_jerarquia.csv` | 10 |
