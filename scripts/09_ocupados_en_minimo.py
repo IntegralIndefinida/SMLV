@@ -3,9 +3,9 @@
 Ocupados de 15 años o más de todo el país (las 23 ciudades, las demás cabeceras y la zona rural), febrero–diciembre
 (febrero–agosto en 2026), porque la encuesta pregunta el ingreso del mes anterior. Gana el mínimo quien tiene un
 ingreso laboral (INGLABO) entre 95 % y 105 % del mínimo de su año; los que no reportan ingreso se reparten como los
-que sí. Sale de exploratorio.ipynb (en SMLV/fuera_del_articulo/).
+que sí.
 
-Uso: python scripts/19_ocupados_en_minimo.py
+Uso: python scripts/09_ocupados_en_minimo.py
 Salida: output/m2_ocupados_en_minimo.csv (año, ocupados en millones, fracción que gana el mínimo, sin ingreso)
 """
 import sys

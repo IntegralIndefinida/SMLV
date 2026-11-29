@@ -8,7 +8,7 @@ de comun.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apéndice
 Datos: GEIH original de 2007–2009 y 2021 (marco 2005), empalme de 2010–2020 y marco 2018 desde 2022; 23 áreas,
 15 años o más. Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022).
 
-Uso: python scripts/10_series_2007_2026.py
+Uso: python scripts/01_series_2007_2026.py
 Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv
 """
 import sys
@@ -21,7 +21,7 @@ RAIZ = Path(__file__).resolve().parents[1]                 # raíz del repositor
 SALIDA = RAIZ / "output"
 sys.path.insert(0, str(RAIZ))                              # comun.py
 import comun  # noqa: E402
-from comun import SMLV, b, cargar, reponderar  # noqa: E402  11, 13, 14, 15 y 16 los usan como m10.*
+from comun import SMLV, b, cargar, reponderar  # noqa: E402  02, 03, 04, 05 y 06 los usan como m01.*
 
 ANIOS = range(2007, 2027)
 
@@ -65,7 +65,7 @@ def main():
                          "desde_en_minimos": lim[(a, v)][k, 0] / SMLV[a], "hasta_en_minimos": lim[(a, v)][k, 1] / SMLV[a],
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
                          "alza": SMLV[a] / SMLV[a - 1] - 1} for (a, v), x in dec.items() for k in range(10)])
-    # Real: deflactado por el IPC de enero a mayo, los meses de los salarios de febrero–junio (como en 13)
+    # Real: deflactado por el IPC de enero a mayo, los meses de los salarios de febrero–junio (como en 03)
     p = comun.ipc()
     inflacion = jer["anio"].map(lambda a: p.loc[(a, slice(1, 5))].mean() / p.loc[(a - 1, slice(1, 5))].mean())
     jer["crecimiento_real"] = (1 + jer["crecimiento"]) / inflacion - 1

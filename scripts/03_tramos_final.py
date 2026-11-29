@@ -1,12 +1,12 @@
 """M2.9: corrida final del análisis por tramos (plan en `pipeline/plan_de_analisis_final.md`, revisado el 2026-11-29).
 
-Reutiliza las funciones de 11_tramos_salariales.py. Como en § 5.1 del artículo:
+Reutiliza las funciones de 02_tramos_salariales.py. Como en § 5.1 del artículo:
 - la estimación principal de empleo es el empleo asalariado total, que no depende de W̄;
 - el efecto salarial y la elasticidad usan W̄ = 0,75, una banda de 0,25 por encima de donde se concentra el exceso de
   empleos (como el MW + $4 de Cengiz et al. con derrames hasta $3), y se reportan para toda la rejilla de W̄ (tabla 4).
 Corre las pruebas de robustez de la tabla 7 con W̄ = 0,75.
 
-Uso: python scripts/13_tramos_final.py
+Uso: python scripts/03_tramos_final.py
 Salidas: output/m2_tramos_final.csv (resultados por variante y grupo), m2_tramos_final_wbar.csv (los mismos para cada
 W̄ de la rejilla), m2_tramos_final_derrames.csv (cambio por bandas de 0,25 desde el mínimo, con y sin salarios redondos),
 m2_tramos_final_cobertura.csv (fracción de los asalariados de 2025 que cubre cada ventana),
@@ -34,18 +34,18 @@ def modulo(nombre: str):
     return m
 
 
-m11 = modulo("11_tramos_salariales.py")
-m10 = m11.m10
-SMLV = m10.SMLV
+m02 = modulo("02_tramos_salariales.py")
+m01 = m02.m01
+SMLV = m01.SMLV
 GRID = (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)   # rejilla de la tabla de estabilidad
 WBAR = 0.75   # límite del efecto salarial y la elasticidad; main() comprueba que sale del perfil de derrames
-NORMALES = m11.NORMALES
-GRUPOS = m11.GRUPOS
+NORMALES = m02.NORMALES
+GRUPOS = m02.GRUPOS
 
 
 def p90_formal(d: pd.DataFrame) -> float:
     """Percentil 90 ponderado del salario de los asalariados formales, febrero–junio (deflactor de la tabla 7)."""
-    x = d[m10.b(d["asal_formal"]) & d["salario"].notna().to_numpy() & m10.b(d["mes"].isin(m11.MESES))]
+    x = d[m01.b(d["asal_formal"]) & d["salario"].notna().to_numpy() & m01.b(d["mes"].isin(m02.MESES))]
     o = np.argsort(x["salario"].to_numpy())
     s, w = x["salario"].to_numpy()[o], x["fex"].to_numpy()[o]
     return float(s[np.searchsorted(np.cumsum(w), 0.9 * w.sum())])
@@ -53,21 +53,21 @@ def p90_formal(d: pd.DataFrame) -> float:
 
 def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc"):
     """Estadísticos por evento, grupo y W̄ de la rejilla GRID, con el contrafactual y el deflactor dados."""
-    m11.WBAR = GRID
-    bordes = m11.BORDES
+    m02.WBAR = GRID
+    bordes = m02.BORDES
     eventos = {t: (t - 1, t) for t in [*normales, 2026]}
     eventos["2026_cf"] = (2025, "2026_cf")
     niveles = {}
     for ev, (a0, a1) in eventos.items():
         t = 2026 if ev == "2026_cf" else ev
         f = precios[t] / precios[t - 1] if deflactor == "ipc" else p90_formal(datos[a1]) / p90_formal(datos[a0])
-        niveles[(ev, "pre")] = m11.tramos(datos[a0], f, SMLV[t])
-        niveles[(ev, "post")] = m11.tramos(datos[a1], 1.0, SMLV[t])
+        niveles[(ev, "pre")] = m02.tramos(datos[a0], f, SMLV[t])
+        niveles[(ev, "post")] = m02.tramos(datos[a1], 1.0, SMLV[t])
     resumen, perfil = [], []
     for g in GRUPOS:
         cambios = {ev: niveles[(ev, "post")].query("grupo == @g")["empleos"].to_numpy()
                    - niveles[(ev, "pre")].query("grupo == @g")["empleos"].to_numpy() for ev in eventos}
-        crec = {ev: m11.crecimiento(niveles[(ev, "pre")].query("grupo == @g"), niveles[(ev, "post")].query("grupo == @g"))
+        crec = {ev: m02.crecimiento(niveles[(ev, "pre")].query("grupo == @g"), niveles[(ev, "post")].query("grupo == @g"))
                 for ev in eventos}
         for ev in eventos:
             otros = [n for n in normales if n != ev]
@@ -75,7 +75,7 @@ def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc"):
             cf_crec = {w: np.mean([crec[n][w] for n in otros]) for w in GRID}
             e = pd.DataFrame({"tramo": bordes[:-1], "cambio": cambios[ev] - cf})
             pre = niveles[(ev, "pre")].query("grupo == @g")
-            for fila in m11.estadisticos(e, pre, None, cf_crec, crec[ev]):
+            for fila in m02.estadisticos(e, pre, None, cf_crec, crec[ev]):
                 resumen.append({"evento": str(ev), "grupo": g, **fila})
             perfil.append(e.assign(evento=str(ev), grupo=g, contrafactual=cf, cambio_bruto=cambios[ev]))
     return pd.DataFrame(resumen), pd.concat(perfil, ignore_index=True)
@@ -108,7 +108,7 @@ def derrames(perfil: pd.DataFrame, normales, grupo="todos", evento="2026_cf", an
     """Cambio del empleo por bandas de `ancho` mínimos desde el nuevo mínimo hasta el tope (la última banda incluye el
     tramo abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+ años."""
     p = perfil[(perfil["grupo"] == grupo) & (perfil["tramo"] >= 1 - 1e-9)]
-    banda = np.minimum(np.floor((p["tramo"] + 1e-9 - 1) / ancho) * ancho + 1, m11.TOPE).round(3)
+    banda = np.minimum(np.floor((p["tramo"] + 1e-9 - 1) / ancho) * ancho + 1, m02.TOPE).round(3)
     t = p.assign(banda=banda).pivot_table(index="banda", columns="evento", values="cambio", aggfunc="sum")
     nor = t[[str(n) for n in normales]]
     out = pd.DataFrame({"cambio_2026": t[evento], "min_normales": nor.min(axis=1), "max_normales": nor.max(axis=1)})
@@ -120,7 +120,7 @@ def sin_redondos(d: pd.DataFrame) -> pd.DataFrame:
     """Sin los asalariados con salario múltiplo de 500.000 pesos, que se apilan y cambian de tramo con el mínimo."""
     d = d.copy()
     r = (d["salario"] % 500_000 == 0).to_numpy()
-    d["asalariado"], d["asal_formal"] = m10.b(d["asalariado"]) & ~r, m10.b(d["asal_formal"]) & ~r
+    d["asalariado"], d["asal_formal"] = m01.b(d["asalariado"]) & ~r, m01.b(d["asal_formal"]) & ~r
     return d
 
 
@@ -130,18 +130,18 @@ def con_composicion_fija(datos: dict) -> dict:
 
 
 def main():
-    p = m11.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m11.ANIOS}
-    base = {a: m10.cargar(a) for a in m11.ANIOS}
+    p = m02.ipc()
+    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
+    base = {a: m01.cargar(a) for a in m02.ANIOS}
     datos = con_composicion_fija(base)
 
     # § 4.2: fracción de los asalariados sin salario reportado (tramos() los reparte entre los tramos)
-    sin = pd.Series({str(a): m11.tramos(d, 1.0, 1.0).attrs["sin_salario"] for a, d in datos.items()}, name="sin_salario")
+    sin = pd.Series({str(a): m02.tramos(d, 1.0, 1.0).attrs["sin_salario"] for a, d in datos.items()}, name="sin_salario")
     sin.rename_axis("anio").to_csv(SALIDA / "m2_tramos_sin_salario.csv")
 
     res, perfil = estimar(datos, precios)
     # Qué parte de los asalariados con salario de 2025 cubre cada ventana (mínimos de 2026, a precios de 2026)
-    n = m11.tramos(datos[2025], precios[2026] / precios[2025], SMLV[2026]).query("grupo == 'todos'")
+    n = m02.tramos(datos[2025], precios[2026] / precios[2025], SMLV[2026]).query("grupo == 'todos'")
     cob = pd.DataFrame({"hasta_minimos": [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4]})
     cob["fraccion_asalariados_2025"] = [n.loc[n["tramo"] < k - 1e-9, "empleos"].sum() / n["empleos"].sum()
                                         for k in cob["hasta_minimos"]]
@@ -163,8 +163,8 @@ def main():
 
     def tiempo_completo(d):
         d = d.copy()
-        tc = m10.b(d["P6800"] >= 40)
-        d["asalariado"], d["asal_formal"] = m10.b(d["asalariado"]) & tc, m10.b(d["asal_formal"]) & tc
+        tc = m01.b(d["P6800"] >= 40)
+        d["asalariado"], d["asal_formal"] = m01.b(d["asalariado"]) & tc, m01.b(d["asal_formal"]) & tc
         return d
     r, _ = estimar({k: tiempo_completo(v) for k, v in datos.items()}, precios)
     filas += resumir(r, NORMALES, wbar, "2026_cf", "solo tiempo completo")

@@ -1,10 +1,10 @@
 """Etapa 4' del pipeline de ARS: remanente de RR-06 en la verificación (etapa 3').
 
 Versión de la especificación principal que repondera 2026 solo por área × sexo × edad: lleva la estructura de
-2026 a la de febrero–junio de 2025 dentro de cada mes, sin tocar la educación. La composición fija del script 13
+2026 a la de febrero–junio de 2025 dentro de cada mes, sin tocar la educación. La composición fija del script 03
 hace lo contrario: conserva área × sexo × edad y fija la educación dentro de cada celda.
 
-Uso: python scripts/16_revision_ronda2.py
+Uso: python scripts/06_revision_ronda2.py
 Salida: output/m2_rev2_reponderar_ase.csv (versiones principal, sin reponderar y solo área × sexo × edad)
 """
 import importlib.util
@@ -15,11 +15,11 @@ import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 
-ruta = Path(__file__).resolve().parent / "13_tramos_final.py"
-spec = importlib.util.spec_from_file_location("m13", ruta)
-m13 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m13)
-m10, m11, WBAR, NOR = m13.m10, m13.m11, m13.WBAR, m13.NORMALES
+ruta = Path(__file__).resolve().parent / "03_tramos_final.py"
+spec = importlib.util.spec_from_file_location("m03", ruta)
+m03 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m03)
+m01, m02, WBAR, NOR = m03.m01, m03.m02, m03.WBAR, m03.NORMALES
 
 
 def celda(d: pd.DataFrame) -> pd.Series:
@@ -29,7 +29,7 @@ def celda(d: pd.DataFrame) -> pd.Series:
 
 def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
     """2026 con la participación de cada área × sexo × edad de 2025 y el total mensual de 2026."""
-    ref = d25[d25["mes"].isin(m11.MESES)]
+    ref = d25[d25["mes"].isin(m02.MESES)]
     p25 = ref.groupby(celda(ref))["fex"].sum()
     p25 /= p25.sum()
     d = d26.copy()
@@ -46,19 +46,19 @@ def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    p = m11.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m11.ANIOS}
-    base = {a: m10.cargar(a) for a in m11.ANIOS}
+    p = m02.ipc()
+    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
+    base = {a: m01.cargar(a) for a in m02.ANIOS}
     ase = solo_area_sexo_edad(base[2025], base[2026])
     # El total de cada mes se conserva: la reponderación solo mueve peso entre celdas.
     assert np.allclose(ase.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())
 
     # estimar() tiene fijo el evento "2026_cf": la versión nueva entra en ese lugar en una segunda corrida.
-    res, _ = m13.estimar(m13.con_composicion_fija(base), precios)
-    res_ase, _ = m13.estimar({**base, "2026_cf": ase}, precios)
-    filas = (m13.resumir(res, NOR, WBAR, "2026_cf", "principal (composición educativa fija)")
-             + m13.resumir(res, NOR, WBAR, "2026", "sin reponderar")
-             + m13.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
+    res, _ = m03.estimar(m03.con_composicion_fija(base), precios)
+    res_ase, _ = m03.estimar({**base, "2026_cf": ase}, precios)
+    filas = (m03.resumir(res, NOR, WBAR, "2026_cf", "principal (composición educativa fija)")
+             + m03.resumir(res, NOR, WBAR, "2026", "sin reponderar")
+             + m03.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
     out = pd.DataFrame(filas)
     out.to_csv(SALIDA / "m2_rev2_reponderar_ase.csv", index=False)
     pd.set_option("display.width", 220)

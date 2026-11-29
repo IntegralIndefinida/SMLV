@@ -1,4 +1,4 @@
-"""Funciones del análisis por tramos salariales que usan 13 y los scripts que lo importan (15, 16 y 17).
+"""Funciones del análisis por tramos salariales que usan 03 y los scripts que lo importan (05, 06 y 07).
 
 Enfoque de acumulación (Cengiz et al., 2019) con un mínimo nacional, como Harasztosi y Lindner (2019): para cada
 año t se compara la distribución de empleos asalariados por persona en edad de trabajar, por tramo de salario real
@@ -11,9 +11,9 @@ en múltiplos del mínimo de t, entre t−1 y t. El contrafactual de 2026 es el 
 - Empleos faltantes: cambio por debajo del nuevo mínimo; empleos en exceso: cambio entre el mínimo y 1 + W̄
   mínimos. Su suma es el efecto neto sobre los empleos de bajo salario.
 - Efecto salarial: cambio del salario medio de los empleos por debajo de 1 + W̄ mínimos.
-- Grupos: todos los asalariados con salario, formales e informales (protección social, como 10).
+- Grupos: todos los asalariados con salario, formales e informales (protección social, como 01).
 
-No se corre solo: 13 lo carga con importlib y cambia WBAR y BORDES en tiempo de ejecución.
+No se corre solo: 03 lo carga con importlib y cambia WBAR en tiempo de ejecución.
 """
 import importlib.util
 import sys
@@ -24,14 +24,14 @@ import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
-from comun import ipc  # noqa: E402  13 y 15 usan m11.ipc
+from comun import ipc  # noqa: E402  03 y 05 usan m02.ipc
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]
 MESES = range(2, 7)
 ANCHO, TOPE = 0.05, 4.0
 BORDES = np.append(np.arange(0, TOPE + 1e-9, ANCHO), np.inf)
-WBAR = (0.25, 0.5, 1.0)                       # 13 lo reemplaza por su rejilla
+WBAR = (0.25, 0.5, 1.0)                       # 03 lo reemplaza por su rejilla
 GRUPOS = ("todos", "formal", "informal")
 
 
@@ -43,15 +43,15 @@ def modulo(nombre: str):
     return m
 
 
-m10 = modulo("10_series_2007_2026.py")
+m01 = modulo("01_series_2007_2026.py")
 
 
 def tramos(d: pd.DataFrame, factor: float, minimo: float) -> pd.DataFrame:
     """Empleos (y suma de r) por tramo de r = salario × factor / mínimo, por persona en edad de trabajar."""
     d = d[d["mes"].isin(MESES)]
     pet = d["fex"].sum()
-    grupos = {"todos": m10.b(d["asalariado"]), "formal": m10.b(d["asal_formal"]),
-              "informal": m10.b(d["asalariado"]) & m10.b(d["estado"].eq("informal"))}
+    grupos = {"todos": m01.b(d["asalariado"]), "formal": m01.b(d["asal_formal"]),
+              "informal": m01.b(d["asalariado"]) & m01.b(d["estado"].eq("informal"))}
     con_salario = d["salario"].notna().to_numpy()
     filas, sin = [], {}
     for g, todos_g in grupos.items():

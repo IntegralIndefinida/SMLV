@@ -5,7 +5,7 @@ de dane-data), enero–agosto de cada año. El cambio de 2026 se compara con los
 (2011–2019 dentro del empalme y 2023–2025 dentro del marco 2018). Para 2025 y 2026, también por grupo de edad (los
 de comun.reponderar) y por área.
 
-Uso: python scripts/18_salto_educativo.py
+Uso: python scripts/08_salto_educativo.py
 Salida: output/m2_salto_educativo.csv (dimensión, categoría, año, población, fracción con educación superior)
 """
 import sys

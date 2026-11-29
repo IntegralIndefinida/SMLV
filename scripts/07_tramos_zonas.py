@@ -1,18 +1,18 @@
 """El análisis por tramos fuera de las 23 ciudades: las demás cabeceras y la zona rural, frente a las 23 ciudades.
 
-Especificación principal de 13 (empleo asalariado total; W̄ = 0,75 para el salario y la elasticidad; IPC; composición
+Especificación principal de 03 (empleo asalariado total; W̄ = 0,75 para el salario y la elasticidad; IPC; composición
 educativa de 2025 en 2026; los 12 años normales como falsos 2026), con el departamento en lugar del área para fijar la
 composición educativa. Por zona:
-- los estadísticos de 13: efecto salarial, efecto sobre el empleo y su banda, elasticidad de la ventana;
+- los estadísticos de 03: efecto salarial, efecto sobre el empleo y su banda, elasticidad de la ventana;
 - el perfil de derrames de la zona (bandas de 0,25 desde el mínimo), para ver si la ventana del salario basta fuera de
   las ciudades;
-- la diferencia con las 23 ciudades y su posición entre esa misma diferencia en los 12 años normales (como Bogotá en 15);
+- la diferencia con las 23 ciudades y su posición entre esa misma diferencia en los 12 años normales (como Bogotá en 05);
 - la mordida del mínimo en 2025: razón mínimo / mediana y fracción de asalariados bajo el mínimo.
 Las otras cabeceras usan solo los departamentos que la encuesta cubre todos los años: las capitales de Arauca, Casanare,
 Putumayo y la Amazonía entran en 2014 y moverían el año normal 2014. La zona rural tiene los mismos 24 departamentos
 todos los años.
 
-Uso: python scripts/17_tramos_zonas.py
+Uso: python scripts/07_tramos_zonas.py
 Salidas: output/m2_zonas.csv (estadísticos por zona y grupo), m2_zonas_diferencias.csv (zona − 23 ciudades),
 m2_zonas_derrames.csv (perfil de derrames por zona), m2_zonas_muestra.csv (asalariados con salario por año y mordida
 de 2025)
@@ -28,11 +28,11 @@ SALIDA = Path(__file__).resolve().parents[1] / "output"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # comun.py, en la raíz del repositorio
 from comun import SMLV, ZONAS, b, cargar  # noqa: E402
 
-ruta = Path(__file__).resolve().parent / "13_tramos_final.py"
-spec = importlib.util.spec_from_file_location("m13", ruta)
-m13 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m13)
-m11, WBAR, NOR = m13.m11, m13.WBAR, m13.NORMALES
+ruta = Path(__file__).resolve().parent / "03_tramos_final.py"
+spec = importlib.util.spec_from_file_location("m03", ruta)
+m03 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m03)
+m02, WBAR, NOR = m03.m02, m03.WBAR, m03.NORMALES
 
 
 def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:
@@ -46,38 +46,38 @@ def mediana(s: np.ndarray, w: np.ndarray) -> float:
 
 
 def main():
-    p = m11.ipc()
-    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m11.ANIOS}
+    p = m02.ipc()
+    precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m02.ANIOS}
     filas, der, muestra, ef = [], [], [], {}
     for zona in ZONAS:
-        base = {a: cargar(a, zona) for a in m11.ANIOS}
+        base = {a: cargar(a, zona) for a in m02.ANIOS}
         if zona == "otras_cabeceras":
             siempre = set.intersection(*(set(v["area"]) for v in base.values()))
             base = {a: v[v["area"].isin(siempre)].reset_index(drop=True) for a, v in base.items()}
         for a, v in base.items():
-            m = b(v["asalariado"]) & v["salario"].notna().to_numpy() & b(v["mes"].isin(m11.MESES))
+            m = b(v["asalariado"]) & v["salario"].notna().to_numpy() & b(v["mes"].isin(m02.MESES))
             fila = {"zona": zona, "anio": a, "asalariados_con_salario": int(m.sum()), "unidades_geograficas": v["area"].nunique()}
             if a == 2025:
                 s, w = v.loc[m, "salario"].to_numpy(), v.loc[m, "fex"].to_numpy()
                 fila |= {"razon_minimo_mediana": SMLV[2025] / mediana(s, w), "bajo_minimo": w[s < SMLV[2025]].sum() / w.sum()}
             muestra.append(fila)
-        res, perfil = m13.estimar(m13.con_composicion_fija(base), precios)
-        filas += m13.resumir(res, NOR, WBAR, "2026_cf", zona)
-        der.append(m13.derrames(perfil, NOR).assign(zona=zona))
-        for g in m13.GRUPOS:
+        res, perfil = m03.estimar(m03.con_composicion_fija(base), precios)
+        filas += m03.resumir(res, NOR, WBAR, "2026_cf", zona)
+        der.append(m03.derrames(perfil, NOR).assign(zona=zona))
+        for g in m03.GRUPOS:
             ef[(zona, g)] = efectos(res, g)
         print(zona, "listo", flush=True)
 
     final = pd.DataFrame(filas)
-    # Autoverificación: las 23 ciudades reproducen la especificación principal de 13
+    # Autoverificación: las 23 ciudades reproducen la especificación principal de 03
     ref = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante == 'principal'").set_index("grupo")
     c = final[final["variante"] == "23_ciudades"].set_index("grupo")
     assert np.allclose(c[["efecto_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto"]],
-                       ref.loc[c.index, ["efecto_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto"]]), "no reproduce 13"
+                       ref.loc[c.index, ["efecto_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto"]]), "no reproduce 03"
 
     dif = []
     for zona in ZONAS[1:]:
-        for g in m13.GRUPOS:
+        for g in m03.GRUPOS:
             for medida in ("empleo", "salarial"):
                 d = ef[(zona, g)][medida] - ef[("23_ciudades", g)][medida]
                 nor, v = d[[str(n) for n in NOR]], d["2026_cf"]

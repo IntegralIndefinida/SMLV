@@ -1,11 +1,11 @@
-"""Figuras y cifras del artículo (etapa 2 del pipeline de ARS), a partir de la salida de 13 y de 10.
+"""Figuras y cifras del artículo (etapa 2 del pipeline de ARS), a partir de la salida de 03 y de 01.
 
 Figura 3: cambio del empleo asalariado por tramo salarial en 2026 frente al contrafactual (especificación principal,
 total de asalariados), con el rango de los 12 años normales (cada uno frente al promedio de los otros 11).
 Figura 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
 Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e informales, de la salida de 10.
 
-Uso: python scripts/14_figuras_articulo.py
+Uso: python scripts/04_figuras_articulo.py
 Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
 """
 import sys
@@ -81,7 +81,7 @@ def figura_alzas():
 
 def figura_en_minimo():
     """Figura 2: asalariados de tiempo completo que ganan el mínimo (±5 %), formales e informales, febrero–junio, de
-    la serie en niveles de 10; 2026 con la composición educativa de 2025, como el apéndice."""
+    la serie en niveles de 01; 2026 con la composición educativa de 2025, como el apéndice."""
     s = pd.read_csv(SALIDA / "m2_series_niveles.csv")
     s = s[s["indicador"].isin(["en_min_formal", "en_min_informal"])]
     s = s[(s["variante"] == "original") & (s["anio"].between(2011, 2025))
@@ -108,14 +108,14 @@ def redondeo():
     """Cifra del texto: asalariados que reportan exactamente el mínimo o 1.750.000 (redondeo por debajo), febrero–junio."""
     import importlib.util
     from pathlib import Path
-    ruta = Path(__file__).resolve().parent / "10_series_2007_2026.py"
-    spec = importlib.util.spec_from_file_location("m10", ruta)
-    m10 = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m10)
+    ruta = Path(__file__).resolve().parent / "01_series_2007_2026.py"
+    spec = importlib.util.spec_from_file_location("m01", ruta)
+    m01 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m01)
     filas = []
     for a, valores in ((2025, (1_423_500, 1_400_000)), (2026, (1_750_905, 1_750_000))):
-        d = m10.cargar(a)
-        d = d[d["mes"].between(2, 6) & d["salario"].notna() & m10.b(d["asalariado"])]
+        d = m01.cargar(a)
+        d = d[d["mes"].between(2, 6) & d["salario"].notna() & m01.b(d["asalariado"])]
         for v in valores:
             filas.append({"anio": a, "salario_reportado": v, "pct_asalariados": d.loc[d["salario"] == v, "fex"].sum() / d["fex"].sum()})
     pd.DataFrame(filas).to_csv(SALIDA / "m2_redondeo_minimo.csv", index=False)
