@@ -1,9 +1,11 @@
 """El análisis por tramos fuera de las 23 ciudades: las demás cabeceras y la zona rural, frente a las 23 ciudades.
 
-Especificación principal de 13 (W̄ = 0,5, IPC, composición educativa de 2025 en 2026, los 12 años normales como
-falsos 2026), con el departamento en lugar del área para fijar la composición educativa. Por zona:
-- los estadísticos de 13: efecto salarial, efecto sobre el empleo y su banda, elasticidad;
-- la regla de W̄ del plan aplicada a la zona, para ver si la ventana de 1,5 mínimos basta fuera de las ciudades;
+Especificación principal de 13 (empleo asalariado total; W̄ = 0,75 para el salario y la elasticidad; IPC; composición
+educativa de 2025 en 2026; los 12 años normales como falsos 2026), con el departamento en lugar del área para fijar la
+composición educativa. Por zona:
+- los estadísticos de 13: efecto salarial, efecto sobre el empleo y su banda, elasticidad de la ventana;
+- el perfil de derrames de la zona (bandas de 0,25 desde el mínimo), para ver si la ventana del salario basta fuera de
+  las ciudades;
 - la diferencia con las 23 ciudades y su posición entre esa misma diferencia en los 12 años normales (como Bogotá en 15);
 - la mordida del mínimo en 2025: razón mínimo / mediana y fracción de asalariados bajo el mínimo.
 Las otras cabeceras usan solo los departamentos que la encuesta cubre todos los años: las capitales de Arauca, Casanare,
@@ -12,7 +14,8 @@ todos los años.
 
 Uso: python tramos/scripts/17_tramos_zonas.py
 Salidas: output/m2_zonas.csv (estadísticos por zona y grupo), m2_zonas_diferencias.csv (zona − 23 ciudades),
-m2_zonas_regla.csv (regla de W̄ por zona), m2_zonas_muestra.csv (asalariados con salario por año y mordida de 2025)
+m2_zonas_derrames.csv (perfil de derrames por zona), m2_zonas_muestra.csv (asalariados con salario por año y mordida
+de 2025)
 """
 import importlib.util
 import sys
@@ -29,12 +32,12 @@ ruta = Path(__file__).resolve().parent / "13_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m13", ruta)
 m13 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m13)
-m11, WBAR, NOR = m13.m11, 0.5, m13.NORMALES
+m11, WBAR, NOR = m13.m11, m13.WBAR, m13.NORMALES
 
 
 def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:
     x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
-    return pd.DataFrame({"empleo": x["neto"] / x["bajo_minimo_antes"], "salarial": x["efecto_salarial"]})
+    return pd.DataFrame({"empleo": x["total"] / x["bajo_minimo_antes"], "salarial": x["efecto_salarial"]})
 
 
 def mediana(s: np.ndarray, w: np.ndarray) -> float:
@@ -45,7 +48,7 @@ def mediana(s: np.ndarray, w: np.ndarray) -> float:
 def main():
     p = m11.ipc()
     precios = {a: p.loc[(a, slice(1, 5))].mean() for a in m11.ANIOS}
-    filas, reglas, muestra, ef = [], [], [], {}
+    filas, der, muestra, ef = [], [], [], {}
     for zona in ZONAS:
         base = {a: cargar(a, zona) for a in m11.ANIOS}
         if zona == "otras_cabeceras":
@@ -58,12 +61,9 @@ def main():
                 s, w = v.loc[m, "salario"].to_numpy(), v.loc[m, "fex"].to_numpy()
                 fila |= {"razon_minimo_mediana": SMLV[2025] / mediana(s, w), "bajo_minimo": w[s < SMLV[2025]].sum() / w.sum()}
             muestra.append(fila)
-        res, _ = m13.estimar(m13.con_composicion_fija(base), precios)
+        res, perfil = m13.estimar(m13.con_composicion_fija(base), precios)
         filas += m13.resumir(res, NOR, WBAR, "2026_cf", zona)
-        wbar, tab = m13.regla_wbar(res, NOR)
-        reglas.append(tab.assign(zona=zona, elegido=tab["wbar"] == wbar))
-        if wbar != WBAR:
-            filas += m13.resumir(res, NOR, wbar, "2026_cf", f"{zona} (W̄ de su regla)")
+        der.append(m13.derrames(perfil, NOR).assign(zona=zona))
         for g in m13.GRUPOS:
             ef[(zona, g)] = efectos(res, g)
         print(zona, "listo", flush=True)
@@ -85,19 +85,19 @@ def main():
                             "ciudades_2026": ef[("23_ciudades", g)][medida]["2026_cf"], "diferencia": v,
                             "min_normales": nor.min(), "max_normales": nor.max(),
                             "p_rango": (1 + (nor.abs() >= abs(v)).sum()) / (1 + len(nor))})
-    dif, reglas, muestra = pd.DataFrame(dif), pd.concat(reglas, ignore_index=True), pd.DataFrame(muestra)
+    dif, der, muestra = pd.DataFrame(dif), pd.concat(der, ignore_index=True), pd.DataFrame(muestra)
 
     final.to_csv(SALIDA / "m2_zonas.csv", index=False)
     dif.to_csv(SALIDA / "m2_zonas_diferencias.csv", index=False)
-    reglas.to_csv(SALIDA / "m2_zonas_regla.csv", index=False)
+    der.to_csv(SALIDA / "m2_zonas_derrames.csv", index=False)
     muestra.to_csv(SALIDA / "m2_zonas_muestra.csv", index=False)
 
     pd.set_option("display.width", 250, "display.max_columns", 30)
     print(muestra.pivot(index="anio", columns="zona", values="asalariados_con_salario").to_string())
     print(muestra.dropna(subset=["razon_minimo_mediana"])[["zona", "razon_minimo_mediana", "bajo_minimo"]].round(3).to_string(index=False))
-    print((reglas.set_index(["zona", "wbar"])[["min", "max", "arriba_2026"]] * 100).round(2).join(reglas.set_index(["zona", "wbar"])["elegido"]).to_string())
+    print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
     cols = ["efecto_salarial", "p_salarial", "salarial_min_normales", "salarial_max_normales", "empleo_pct", "empleo_pct_bajo",
-            "empleo_pct_alto", "p_empleo", "elasticidad", "elasticidad_bajo", "elasticidad_alto"]
+            "empleo_pct_alto", "p_empleo", "ventana_pct", "ventana_pct_bajo", "ventana_pct_alto", "elasticidad"]
     print(final.set_index(["variante", "grupo"])[cols].round(3).to_string())
     print(dif.round(3).to_string(index=False))
 

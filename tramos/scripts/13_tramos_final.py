@@ -1,11 +1,17 @@
-"""M2.9: corrida final del análisis por tramos, según `pipeline/plan_de_analisis_final.md` (fijado antes de correrla).
+"""M2.9: corrida final del análisis por tramos (plan en `pipeline/plan_de_analisis_final.md`, revisado el 2026-11-29).
 
-Reutiliza las funciones del piloto (11_tramos_salariales.py) con la rejilla de W̄ del plan, escoge W̄ con la regla
-fijada (el menor W̄ cuyo cambio por encima de 1 + W̄ cae dentro del rango de los años normales, total de
-asalariados, especificación principal) y corre las siete pruebas de robustez del plan con ese mismo W̄.
+Reutiliza las funciones del piloto (11_tramos_salariales.py). Desde la revisión de W̄ (`docs/eleccion_wbar.md`):
+- la estimación principal de empleo es el empleo asalariado total, que no depende de W̄;
+- el efecto salarial y la elasticidad usan W̄ = 0,75, una banda de 0,25 por encima de donde se concentra el exceso de
+  empleos (como el MW + $4 de Cengiz et al. con derrames hasta $3), y se reportan para toda la rejilla de W̄;
+- la regla del plan (el menor W̄ con la cola de 2026 dentro del rango normal) queda como robustez, aplicada también a
+  cada año normal.
+Corre las pruebas de robustez del plan con W̄ = 0,75.
 
 Uso: python tramos/scripts/13_tramos_final.py
-Salidas: output/m2_tramos_final.csv (P1 y P2 por variante y grupo), m2_tramos_final_regla.csv (elección de W̄),
+Salidas: output/m2_tramos_final.csv (resultados por variante y grupo), m2_tramos_final_wbar.csv (los mismos para cada
+W̄ de la rejilla), m2_tramos_final_derrames.csv (cambio por bandas de 0,25 desde el mínimo, con y sin salarios redondos),
+m2_tramos_final_regla.csv (regla del plan en 2026) y m2_tramos_final_regla_placebos.csv (la regla en cada año),
 m2_tramos_final_perfil.csv (cambio por tramo de la especificación principal, para la figura 3),
 m2_tramos_final_deflactor.csv (crecimiento de los salarios altos frente al IPC, para leer esa prueba)
 """
@@ -32,7 +38,9 @@ def modulo(nombre: str):
 m11 = modulo("11_tramos_salariales.py")
 m10 = m11.m10
 SMLV = m10.SMLV
-GRID = (0.25, 0.5, 0.75, 1.0, 1.5)
+GRID = (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)   # rejilla de la tabla de estabilidad
+REGLA = (0.25, 0.5, 0.75, 1.0, 1.5)                  # rejilla de la regla del plan, ahora solo robustez
+WBAR = 0.75   # límite del efecto salarial y la elasticidad; main() comprueba que sale del perfil de derrames
 NORMALES = m11.NORMALES
 GRUPOS = m11.GRUPOS
 
@@ -90,7 +98,7 @@ def estimar(datos: dict, precios: dict, normales=NORMALES, ancho=0.05, deflactor
 
 def regla_wbar(res: pd.DataFrame, normales, evento="2026_cf") -> tuple[float, pd.DataFrame]:
     """El menor W̄ con el cambio por encima de 1 + W̄ (total de asalariados) dentro del rango de los años normales."""
-    t = res[res["grupo"] == "todos"]
+    t = res[(res["grupo"] == "todos") & res["wbar"].isin(REGLA)]
     nor = t[t["evento"].isin([str(n) for n in normales])].groupby("wbar")["arriba"].agg(["min", "max"])
     tab = nor.join(t[t["evento"] == evento].set_index("wbar")["arriba"].rename("arriba_2026"))
     tab["dentro"] = tab["arriba_2026"].between(tab["min"], tab["max"])
@@ -99,22 +107,58 @@ def regla_wbar(res: pd.DataFrame, normales, evento="2026_cf") -> tuple[float, pd
 
 
 def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str) -> list[dict]:
+    """Por grupo: empleo asalariado total (estimación principal), empleo y salario de la ventana 1 + W̄ y elasticidad de
+    la ventana. Empleo en fracción de b₋₁; banda = efecto de 2026 menos el máximo y el mínimo de los placebos; p de rango."""
     filas = []
     for g in GRUPOS:
         x = res[(res["grupo"] == g) & (res["wbar"] == wbar)]
         nor = x[x["evento"].isin([str(n) for n in normales])]
         v = x[x["evento"] == evento].iloc[0]
         rango = lambda c: (1 + (nor[c].abs() >= abs(v[c])).sum()) / (1 + len(nor))
-        bajo, alto = v["neto"] - nor["neto"].max(), v["neto"] - nor["neto"].min()
         pct = lambda n: n / v["bajo_minimo_antes"]
         filas.append({"variante": variante, "grupo": g, "wbar": wbar, "normales": len(nor),
+                      "empleo_pct": pct(v["total"]), "empleo_pct_bajo": pct(v["total"] - nor["total"].max()),
+                      "empleo_pct_alto": pct(v["total"] - nor["total"].min()), "p_empleo": rango("total"),
+                      "ventana_pct": pct(v["neto"]), "ventana_pct_bajo": pct(v["neto"] - nor["neto"].max()),
+                      "ventana_pct_alto": pct(v["neto"] - nor["neto"].min()), "p_ventana": rango("neto"),
                       "efecto_salarial": v["efecto_salarial"], "p_salarial": rango("efecto_salarial"),
                       "salarial_min_normales": nor["efecto_salarial"].min(), "salarial_max_normales": nor["efecto_salarial"].max(),
-                      "empleo_pct": pct(v["neto"]), "empleo_pct_bajo": pct(bajo), "empleo_pct_alto": pct(alto),
-                      "p_empleo": rango("neto"), "elasticidad": pct(v["neto"]) / v["efecto_salarial"],
-                      "elasticidad_bajo": pct(bajo) / v["efecto_salarial"], "elasticidad_alto": pct(alto) / v["efecto_salarial"],
+                      "elasticidad": pct(v["neto"]) / v["efecto_salarial"],
                       "total_asalariados_pp": v["total"], "arriba_pp": v["arriba"]})
     return filas
+
+
+def derrames(perfil: pd.DataFrame, normales, grupo="todos", evento="2026_cf", ancho=0.25) -> pd.DataFrame:
+    """Cambio del empleo por bandas de `ancho` mínimos desde el nuevo mínimo hasta el tope (la última banda incluye el
+    tramo abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+ años."""
+    p = perfil[(perfil["grupo"] == grupo) & (perfil["tramo"] >= 1 - 1e-9)]
+    banda = np.minimum(np.floor((p["tramo"] + 1e-9 - 1) / ancho) * ancho + 1, m11.TOPE).round(3)
+    t = p.assign(banda=banda).pivot_table(index="banda", columns="evento", values="cambio", aggfunc="sum")
+    nor = t[[str(n) for n in normales]]
+    out = pd.DataFrame({"cambio_2026": t[evento], "min_normales": nor.min(axis=1), "max_normales": nor.max(axis=1)})
+    out["fuera"] = ~out["cambio_2026"].between(out["min_normales"], out["max_normales"])
+    return out.reset_index()
+
+
+def regla_en_placebos(res: pd.DataFrame, normales) -> pd.DataFrame:
+    """La regla del plan aplicada a 2026 y a cada año normal (frente a los otros once): W̄ que escoge, empleo de su
+    ventana y la posición de 2026 entre los trece."""
+    filas = []
+    for ev in [*map(str, normales), "2026_cf"]:
+        w, _ = regla_wbar(res, [n for n in normales if str(n) != ev], ev)
+        x = res[(res["grupo"] == "todos") & (res["evento"] == ev) & (res["wbar"] == w)].iloc[0]
+        filas.append({"evento": ev, "wbar_regla": w, "neto_pp": x["neto"], "ventana_pct": x["neto"] / x["bajo_minimo_antes"]})
+    t = pd.DataFrame(filas)
+    nor, v = t.loc[t["evento"] != "2026_cf", "neto_pp"], t.loc[t["evento"] == "2026_cf", "neto_pp"].iloc[0]
+    return t.assign(p_2026=(1 + (nor.abs() >= abs(v)).sum()) / (1 + len(nor)))
+
+
+def sin_redondos(d: pd.DataFrame) -> pd.DataFrame:
+    """Sin los asalariados con salario múltiplo de 500.000 pesos, que se apilan y cambian de tramo con el mínimo."""
+    d = d.copy()
+    r = (d["salario"] % 500_000 == 0).to_numpy()
+    d["asalariado"], d["asal_formal"] = m10.b(d["asalariado"]) & ~r, m10.b(d["asal_formal"]) & ~r
+    return d
 
 
 def con_composicion_fija(datos: dict) -> dict:
@@ -129,7 +173,18 @@ def main():
     datos = con_composicion_fija(base)
 
     res, perfil = estimar(datos, precios)
-    wbar, regla = regla_wbar(res, NORMALES)
+    _, perfil_sr = estimar(con_composicion_fija({a: sin_redondos(v) for a, v in base.items()}), precios)
+    der = pd.concat([derrames(perfil, NORMALES).assign(muestra="completa"),
+                     derrames(perfil_sr, NORMALES).assign(muestra="sin salarios múltiplos de 500.000")], ignore_index=True)
+    # W̄ = fin del exceso + una banda de margen. El fin es el borde superior de la última banda de 0,25 fuera del rango
+    # normal antes de 2,5 mínimos; por encima, las bandas fuera alternan de signo y son los salarios de 5 y 6 millones,
+    # que cambian de tramo. Sin salarios redondos ninguna banda sale del rango: el fin del exceso es aproximado.
+    fuera = der.query("muestra == 'completa' and fuera and banda < 2.5")["banda"]
+    assert np.isclose(fuera.max() + 0.25 - 1 + 0.25, WBAR), f"el perfil de derrames ya no da W̄ = {WBAR}: {fuera.tolist()}"
+    wbar = WBAR
+    w_regla, regla = regla_wbar(res, NORMALES)
+    placebos = regla_en_placebos(res, NORMALES)
+    estab = pd.DataFrame([f for w in GRID for f in resumir(res, NORMALES, w, "2026_cf", "estabilidad")])
     filas = resumir(res, NORMALES, wbar, "2026_cf", "principal")
     filas += resumir(res, NORMALES, wbar, "2026", "sin composición fija")
 
@@ -168,14 +223,20 @@ def main():
     final = pd.DataFrame(filas)
     assert (final.loc[final["variante"] == "principal", "normales"] == 12).all()
     final.to_csv(SALIDA / "m2_tramos_final.csv", index=False)
-    regla.assign(elegido=lambda x: x["wbar"] == wbar).to_csv(SALIDA / "m2_tramos_final_regla.csv", index=False)
+    estab.to_csv(SALIDA / "m2_tramos_final_wbar.csv", index=False)
+    der.to_csv(SALIDA / "m2_tramos_final_derrames.csv", index=False)
+    regla.assign(elegido=lambda x: x["wbar"] == w_regla).to_csv(SALIDA / "m2_tramos_final_regla.csv", index=False)
+    placebos.to_csv(SALIDA / "m2_tramos_final_regla_placebos.csv", index=False)
     perfil[perfil["evento"].isin(["2026_cf", *map(str, NORMALES)])].to_csv(SALIDA / "m2_tramos_final_perfil.csv", index=False)
 
     pd.set_option("display.width", 250, "display.max_rows", 200, "display.max_columns", 30)
-    print(f"W̄ elegido: {wbar}")
+    print(f"W̄ = {wbar}; la regla del plan escoge {w_regla}")
+    print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
     print((regla.set_index("wbar") * 100).round(2).to_string())
+    print(placebos.round(4).to_string(index=False))
     cols = ["efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto", "p_empleo",
-            "elasticidad", "elasticidad_bajo", "elasticidad_alto", "total_asalariados_pp"]
+            "ventana_pct", "ventana_pct_bajo", "ventana_pct_alto", "p_ventana", "elasticidad", "total_asalariados_pp"]
+    print(estab.set_index(["grupo", "wbar"])[cols].round(3).to_string())
     print(final.set_index(["variante", "grupo"])[cols].round(3).to_string())
     print((defl.set_index("anio") * 100).round(1).to_string())
 

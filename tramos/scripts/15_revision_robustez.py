@@ -1,7 +1,7 @@
 """Etapa 4 del pipeline de ARS: análisis pedidos por la revisión (RR-04 y RR-05), con las funciones de 13.
 
 RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área (febrero–junio de 2025), y diferencia
-       del efecto sobre el empleo entre Bogotá y el resto, con su posición entre los 12 falsos 2026.
+       del efecto sobre el empleo asalariado total entre Bogotá y el resto, con su posición entre los 12 falsos 2026.
 RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) y alojamiento y comida (55–56), las ramas
        con más trabajo nocturno y dominical, que la reforma laboral de 2025 encareció.
 
@@ -20,7 +20,7 @@ ruta = Path(__file__).resolve().parent / "13_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m13", ruta)
 m13 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m13)
-m10, m11, WBAR, NOR = m13.m10, m13.m11, 0.5, m13.NORMALES
+m10, m11, WBAR, NOR = m13.m10, m13.m11, m13.WBAR, m13.NORMALES
 
 
 def mediana(x):
@@ -31,7 +31,7 @@ def mediana(x):
 
 def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
     x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
-    return x["neto"] / x["bajo_minimo_antes"]
+    return x["total"] / x["bajo_minimo_antes"]
 
 
 def main():
@@ -78,7 +78,7 @@ def main():
     print(k.round(3).to_string(index=False))
     print(pd.DataFrame(filas).round(3).to_string(index=False))
     print(pd.read_csv(SALIDA / "m2_rev_sin_comercio.csv")[["grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo",
-                                                          "empleo_pct_alto", "elasticidad"]].round(3).to_string(index=False))
+                                                          "empleo_pct_alto", "p_empleo", "ventana_pct", "elasticidad"]].round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

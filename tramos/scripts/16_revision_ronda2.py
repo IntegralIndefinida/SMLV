@@ -19,7 +19,7 @@ ruta = Path(__file__).resolve().parent / "13_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m13", ruta)
 m13 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m13)
-m10, m11, WBAR, NOR = m13.m10, m13.m11, 0.5, m13.NORMALES
+m10, m11, WBAR, NOR = m13.m10, m13.m11, m13.WBAR, m13.NORMALES
 
 
 def celda(d: pd.DataFrame) -> pd.Series:
@@ -63,7 +63,7 @@ def main():
     out.to_csv(SALIDA / "m2_rev2_reponderar_ase.csv", index=False)
     pd.set_option("display.width", 220)
     print(out[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
-               "p_empleo", "elasticidad"]].round(4).to_string(index=False))
+               "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
 
 
 if __name__ == "__main__":
