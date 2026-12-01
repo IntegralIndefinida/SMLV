@@ -3,7 +3,7 @@
 Figura 3: cambio del empleo asalariado por tramo salarial en 2026 frente al contrafactual (especificación principal,
 total de asalariados), con el rango de los 12 años normales (cada uno frente al promedio de los otros 11).
 Figura 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
-Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e informales, de la salida de 10.
+Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e informales, de la salida de 01.
 
 Uso: python scripts/03_figuras_articulo.py
 Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
@@ -30,7 +30,8 @@ plt.rcParams.update({"figure.facecolor": FONDO, "axes.facecolor": FONDO, "savefi
 FIG = SALIDA / "figuras"
 
 
-def figura1():
+def figura_tramos():
+    """Figura 3 (el archivo conserva el nombre articulo_fig1_tramos.png, que cita el artículo)."""
     p = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv")
     p = p[(p["grupo"] == "todos") & p["tramo"].between(0.4, 2.5 - 1e-9)]
     nor = p[p["evento"] != "2026_cf"].groupby("tramo")["cambio"].agg(["min", "max"])
@@ -115,7 +116,7 @@ def redondeo():
 
 if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
-    figura1()
+    figura_tramos()
     figura_alzas()
     figura_en_minimo()
     redondeo()
