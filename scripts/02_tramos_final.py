@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, b, cargar, cuantil, ipc_ene_may, reponderar  # 04 y 05 los usan como m02.*
+from funciones import MESES_2026, SMLV, b, cargar, cuantil, ipc_ene_may, reponderar  # 04 y 05 los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]
@@ -171,6 +171,11 @@ def main():
     precios = ipc_ene_may(ANIOS)
     base = {a: cargar(a) for a in ANIOS}
     datos = con_composicion_fija(base)
+    # Autoverificación: con la composición fija, 2026 tiene la fracción con educación superior de 2025 (41,4 % sin
+    # reponderar). Si P3042 llegara vacío, reponderar dejaría los pesos igual sin fallar.
+    sup = lambda d: np.average(b(d["educ"].eq("superior")), weights=d["fex"])
+    s25, s26 = sup(datos[2025][datos[2025]["mes"].isin(MESES_2026)]), sup(datos["2026_cf"])
+    assert abs(s26 - s25) < 0.005, f"la composición fija no lleva 2026 a la educación de 2025: {s26:.4f} frente a {s25:.4f}"
 
     # § 4.2: fracción de los asalariados sin salario reportado (tramos() los reparte entre los tramos)
     sin = pd.Series({str(a): tramos(d, 1.0, 1.0).attrs["sin_salario"] for a, d in datos.items()}, name="sin_salario")
