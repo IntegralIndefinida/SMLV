@@ -79,7 +79,7 @@ def figura_alzas():
 
 
 def figura_en_minimo():
-    """Figura 2: asalariados de tiempo completo que ganan el mínimo (±5 %), formales e informales, febrero–junio, de
+    """Figura 2: asalariados de tiempo completo que ganan el mínimo (±5 %), formales e informales, febrero–septiembre, de
     la serie en niveles de 01; 2026 con la composición educativa de 2025, como el apéndice."""
     s = pd.read_csv(SALIDA / "m2_series_niveles.csv")
     s = s[s["indicador"].isin(["en_min_formal", "en_min_informal"])]
@@ -104,11 +104,11 @@ def figura_en_minimo():
 
 
 def redondeo():
-    """Cifra del texto: asalariados que reportan exactamente el mínimo o 1.750.000 (redondeo por debajo), febrero–junio."""
+    """Cifra del texto: asalariados que reportan exactamente el mínimo o 1.750.000 (redondeo por debajo), febrero–septiembre."""
     filas = []
     for a, valores in ((2025, (1_423_500, 1_400_000)), (2026, (1_750_905, 1_750_000))):
         d = cargar(a)
-        d = d[d["mes"].between(2, 6) & d["salario"].notna() & b(d["asalariado"])]
+        d = d[d["mes"].between(2, 9) & d["salario"].notna() & b(d["asalariado"])]
         for v in valores:
             filas.append({"anio": a, "salario_reportado": v, "pct_asalariados": d.loc[d["salario"] == v, "fex"].sum() / d["fex"].sum()})
     pd.DataFrame(filas).to_csv(SALIDA / "m2_redondeo_minimo.csv", index=False)

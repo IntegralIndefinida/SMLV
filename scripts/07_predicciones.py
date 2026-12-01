@@ -3,7 +3,7 @@ del alza de 2026 frente a la de otras alzas estudiadas.
 
 Cada fuente da una elasticidad del empleo al mínimo real, ε (positiva = pérdida). Se aplica al exceso del alza real de
 2026 sobre la de un año normal, d = ln(1 + alza real de 2026) − media de ln(1 + alza real) en los 12 años normales, con
-el IPC de enero–mayo de 02. Si ε se refiere a todo el empleo formal E, la predicción en fracción de b₋₁ (los empleos
+el IPC de enero–agosto de 02. Si ε se refiere a todo el empleo formal E, la predicción en fracción de b₋₁ (los empleos
 formales bajo el nuevo mínimo antes del alza) es −ε·d·E/b₋₁; si se refiere a los empleos del mínimo, −ε·d. E es el
 empleo asalariado formal sin los empleados del gobierno, porque las fuentes miden empleo en firmas privadas. La
 elasticidad máxima compatible es la que deja la predicción en la cota inferior de la banda de 02 (empleo asalariado
@@ -35,9 +35,10 @@ FUENTES = [  # fuente, qué mide, horizonte, unidad («empleo» = todo el empleo
     ("Bell (1997)", "empleo no calificado, manufactura", "anual, con rezagos", "empleo", 0.15, 0.33),          # p. S126
     ("Bell (1997)", "trabajadores del mínimo, manufactura", "anual, con rezagos", "b1", 0.55, 1.22),           # p. S126
     ("Arango y Rivera (2020)", "empleo formal, manufactura", "1 a 2 años", "empleo", 0.615, 0.715),     # resumen
-    # crecimiento neto del empleo: primer trimestre (β1) y acumulado al segundo (β1 + β1 + β2)
-    ("Flórez et al. (2022)", "empleo formal (PILA)", "primer semestre", "empleo",
-     CC_A_MINIMO * 1.0239, CC_A_MINIMO * (1.0239 + 0.1211)),
+    # crecimiento neto del empleo en la ventana febrero–septiembre: del efecto del primer trimestre (β1) al acumulado
+    # al tercero (β1 + (β1 + β2) + (β1 + β3))
+    ("Flórez et al. (2022)", "empleo formal (PILA)", "febrero–septiembre", "empleo",
+     CC_A_MINIMO * 1.0239, CC_A_MINIMO * (1.0239 + 0.1211 + 0.4908)),
     ("Flórez et al. (2022)", "empleo formal (PILA)", "un año", "empleo", CC_A_MINIMO * 2.0088, CC_A_MINIMO * 2.0088),
     # recuadro 1, p. 43: horas formales de baja calificación (en el modelo ganan el mínimo), choque de 17,2 pp
     ("Ávila-Montealegre et al. (2026)", "horas formales de baja calificación", "impacto", "b1", 10 / 17.2, 10 / 17.2),
@@ -46,10 +47,11 @@ FUENTES = [  # fuente, qué mide, horizonte, unidad («empleo» = todo el empleo
 
 
 def main():
-    precios = m02.ipc_ene_may(m02.ANIOS)
+    precios = m02.ipc_ene_ago(m02.ANIOS)
     real = {t: m02.SMLV[t] / m02.SMLV[t - 1] * precios[t - 1] / precios[t] - 1 for t in [*m02.NORMALES, 2026]}
-    # la tabla 2 del artículo da 16,5 % de alza real en 2026 con el mismo IPC
-    assert abs(real[2026] - 0.165) < 0.0005, f"alza real de 2026: {real[2026]:.4f}"
+    # la misma alza real de 2026 que la tabla 2 (01, con el mismo IPC)
+    jer = pd.read_csv(SALIDA / "m2_series_jerarquia.csv").query("anio == 2026")
+    assert np.isclose(real[2026], jer["alza_real"].iloc[0]), f"alza real de 2026: {real[2026]:.4f}"
     d = np.log1p(real[2026]) - np.mean([np.log1p(real[t]) for t in m02.NORMALES])
 
     d25 = m02.cargar(2025)

@@ -1,7 +1,7 @@
 """§ 6.3 y § 6.5 del artículo: adónde fueron los empleos (seis estados de la población) y efecto faro en los cuenta
 propia (§ 6.1).
 
-Estados: la población de 15 años o más de las 23 ciudades, febrero–junio, se reparte en seis estados que suman uno:
+Estados: la población de 15 años o más de las 23 ciudades, febrero–septiembre, se reparte en seis estados que suman uno:
 asalariado formal y asalariado informal (como en 02), cuenta propia (P6430 = 4), otros ocupados (patrones,
 trabajadores sin remuneración y demás), desempleo e inactividad. El efecto de 2026 en cada estado es su cambio frente
 a 2025 (2026 con la composición educativa de 2025) menos el cambio medio de los 12 años normales, en fracción de la
@@ -34,7 +34,7 @@ BOGOTA = 11
 
 
 def estados(d: pd.DataFrame) -> pd.Series:
-    """Fracción de la población de 15 años o más en cada estado, febrero–junio."""
+    """Fracción de la población de 15 años o más en cada estado, febrero–septiembre."""
     d = d[b(d["mes"].isin(m02.MESES))]
     asal, ocup = b(d["asalariado"]), b(d["estado"].isin(["formal", "informal"]))
     cp = ocup & b(d["P6430"].eq(4))
@@ -72,7 +72,7 @@ def como_cuenta_propia(d: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    precios = m02.ipc_ene_may(m02.ANIOS)
+    precios = m02.ipc_ene_ago(m02.ANIOS)
     datos = m02.con_composicion_fija({a: m02.cargar(a) for a in m02.ANIOS})
 
     zonas = {"23 ciudades": efectos(datos),

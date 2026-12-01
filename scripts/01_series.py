@@ -6,7 +6,7 @@ oficial del DANE usa preguntas que solo existen desde 2022. Los indicadores, las
 de funciones.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apéndice del artículo.
 
 § 4.3: fracción ponderada de la población de 15 años o más con educación superior (educación armonizada de
-dane-data), enero–agosto de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
+dane-data), enero–septiembre de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
 2025 y 2026, también por grupo de edad (los de funciones.reponderar) y por área.
 
 Datos: empalme de 2010–2020, GEIH original de 2021 (marco 2005) y marco 2018 desde 2022; 23 áreas, 15 años o más.
@@ -39,14 +39,14 @@ def indicadores(d: pd.DataFrame) -> dict:
 
 
 def deciles(d: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
-    """Media del log del salario y salario mínimo y máximo por decil, asalariados formales, febrero–junio."""
-    m = b(d["asal_formal"]) & b(d["salario"].notna()) & b(d["mes"].between(2, 6)) & b(d["fex"] > 0)
+    """Media del log del salario y salario mínimo y máximo por decil, asalariados formales, febrero–septiembre."""
+    m = b(d["asal_formal"]) & b(d["salario"].notna()) & b(d["mes"].between(2, 9)) & b(d["fex"] > 0)
     s, w = d.loc[m, "salario"].to_numpy(), d.loc[m, "fex"].to_numpy()
     return funciones.medias_decil(np.log(s), w), funciones.limites_decil(s, w)
 
 
 def fracciones(d: pd.DataFrame, a: int) -> pd.DataFrame:
-    d = d[d["mes"].between(1, 8)]
+    d = d[d["mes"].between(1, 9)]
     x = pd.DataFrame({"total": "todas", "edad": pd.cut(d["edad"], EDADES[0], labels=EDADES[1]).astype(str),
                       "area": d["area"].astype(str), "fex": d["fex"], "sup": d["fex"] * b(d["educ"].eq("superior"))})
     dims = ["total"] + (["edad", "area"] if a >= 2025 else [])
@@ -108,8 +108,8 @@ def main():
                          "desde_en_minimos": lim[(a, v)][k, 0] / SMLV[a], "hasta_en_minimos": lim[(a, v)][k, 1] / SMLV[a],
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
                          "alza": SMLV[a] / SMLV[a - 1] - 1} for (a, v), x in dec.items() for k in range(10)])
-    # Real: deflactado por el IPC de enero a mayo, los meses de los salarios de febrero–junio (como en 02)
-    precios = funciones.ipc_ene_may(range(ANIOS[0] - 1, ANIOS[-1] + 1))
+    # Real: deflactado por el IPC de enero a agosto, los meses de los salarios de febrero–septiembre (como en 02)
+    precios = funciones.ipc_ene_ago(range(ANIOS[0] - 1, ANIOS[-1] + 1))
     inflacion = jer["anio"].map(lambda a: precios[a] / precios[a - 1])
     jer["crecimiento_real"] = (1 + jer["crecimiento"]) / inflacion - 1
     jer["alza_real"] = (1 + jer["alza"]) / inflacion - 1

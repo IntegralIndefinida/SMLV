@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, ZONAS, b, cargar, cuantil, ipc_ene_may
+from funciones import SMLV, ZONAS, b, cargar, cuantil, ipc_ene_ago
 
 ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m02", ruta)
@@ -34,7 +34,7 @@ WBAR, NOR = m02.WBAR, m02.NORMALES
 
 
 def main():
-    precios = ipc_ene_may(m02.ANIOS)
+    precios = ipc_ene_ago(m02.ANIOS)
     filas, der, muestra, ef = [], [], [], {}
     for zona in ZONAS:
         base = {a: cargar(a, zona) for a in m02.ANIOS}

@@ -15,7 +15,7 @@ INSUMOS = RAIZ / "data"                 # anexo del IPC; versionado por una exce
 SMLV = dd.SMLV
 # 13 áreas principales + 10 ciudades (las 23 de la GEIH); se excluyen las otras 9 capitales
 AREAS_23 = [5, 8, 11, 13, 15, 17, 18, 19, 20, 23, 27, 41, 44, 47, 50, 52, 54, 63, 66, 68, 70, 73, 76]
-MESES_2026 = range(1, 9)                # enero–agosto 2026 disponibles
+MESES_2026 = range(1, 10)               # enero–septiembre 2026 disponibles
 
 
 def b(s) -> np.ndarray:
@@ -43,7 +43,7 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
     que `reponderar` fija la composición educativa.
     """
     empalme = a in dd.geih.ANIOS_EMPALME
-    # 2026 queda en enero–agosto aunque haya más meses descargados: las salidas del artículo usan esos meses
+    # 2026 queda en enero–septiembre aunque haya más meses descargados: las salidas del artículo usan esos meses
     x = dd.geih.load(a, meses=MESES_2026 if a == 2026 else None, columnas=CRUDAS, empalme=empalme,
                      raiz=GEIH / ("empalme" if empalme else "data"))
     en_23 = pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23)
@@ -87,7 +87,7 @@ def celda(d: pd.DataFrame) -> pd.Series:
 
 
 def reponderar(d: pd.DataFrame) -> pd.DataFrame:
-    """Lleva 2026 a la composición educativa (P3042 exacto) de enero–agosto de 2025 dentro de cada área × sexo × edad.
+    """Lleva 2026 a la composición educativa (P3042 exacto) de enero–septiembre de 2025 dentro de cada área × sexo × edad.
 
     En enero de 2026 salta la fracción con educación superior sin causa documentada (§ 4.3 del artículo). Conserva el
     total de cada área × sexo × edad × mes, de modo que solo cambia la composición educativa.
@@ -125,10 +125,10 @@ def ipc() -> pd.Series:
     return t.stack().astype(float).rename_axis(["mes", "anio"]).swaplevel().sort_index()
 
 
-def ipc_ene_may(anios) -> dict:
-    """IPC medio de enero a mayo de cada año: los meses a los que se refieren los salarios de febrero–junio."""
+def ipc_ene_ago(anios) -> dict:
+    """IPC medio de enero a agosto de cada año: los meses a los que se refieren los salarios de febrero–septiembre."""
     p = ipc()
-    return {a: p.loc[(a, slice(1, 5))].mean() for a in anios}
+    return {a: p.loc[(a, slice(1, 8))].mean() for a in anios}
 
 
 def inflacion_dic() -> dict:
@@ -138,10 +138,10 @@ def inflacion_dic() -> dict:
 
 
 # ---------- indicadores del mercado laboral en niveles ----------
-# Ventana enero–junio (desde julio cambian la jornada y los recargos); los de salario usan febrero–junio, porque
+# Ventana enero–septiembre (los meses de 2026 disponibles); los de salario usan febrero–septiembre, porque
 # P6500 es el salario del mes anterior. "En el mínimo" es ±5 %; tiempo completo es 40 horas o más a la semana.
 
-MESES = range(1, 7)
+MESES = range(1, 10)
 TOL = 0.05
 ESTADOS = ["formal", "informal", "desempleo", "inactividad"]
 BANDAS = ["bajo_ant", "entre", "en_min", "sobre"]
@@ -156,7 +156,7 @@ def indicadores(d: pd.DataFrame, smlmv: dict) -> dict:
     ocupado = b(d["estado"].isin(["formal", "informal"]))
     ind = {}
 
-    # Incumplimiento y concentración en el mínimo: asalariados de tiempo completo, febrero–junio
+    # Incumplimiento y concentración en el mínimo: asalariados de tiempo completo, febrero–septiembre
     tc = b(horas.ge(40)) & b(d["mes"] >= 2)
     bandas = {"bajo_ant": b(w < (1 - TOL) * m0), "entre": b(w >= (1 - TOL) * m0) & b(w < (1 - TOL) * m),
               "en_min": b(w >= (1 - TOL) * m) & b(w < (1 + TOL) * m), "sobre": b(w >= (1 + TOL) * m)}
@@ -191,7 +191,7 @@ def sumas(d: pd.DataFrame, ind: dict) -> pd.DataFrame:
 
 
 def niveles(sm: pd.DataFrame, ind: dict, variante: str) -> pd.DataFrame:
-    """Nivel de cada indicador por año, en la ventana enero–junio (MESES)."""
+    """Nivel de cada indicador por año, en la ventana enero–septiembre (MESES)."""
     x = sm[sm["mes"].isin(MESES)].groupby("anio").sum(numeric_only=True)
     t = pd.DataFrame({k: x[f"n_{k}"] / x[f"d_{k}"].where(x[f"d_{k}"] > 0) for k in ind})
     return t.reset_index().melt("anio", var_name="indicador", value_name="valor").assign(variante=variante)

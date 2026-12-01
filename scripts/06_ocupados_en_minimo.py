@@ -1,7 +1,7 @@
 """§ 1 del artículo: qué parte de los ocupados del país gana el salario mínimo.
 
 Ocupados de 15 años o más de todo el país (las 23 ciudades, las demás cabeceras y la zona rural), febrero–diciembre
-(febrero–agosto en 2026), porque la encuesta pregunta el ingreso del mes anterior. Gana el mínimo quien tiene un
+(febrero–septiembre en 2026), porque la encuesta pregunta el ingreso del mes anterior. Gana el mínimo quien tiene un
 ingreso laboral (INGLABO) entre 95 % y 105 % del mínimo de su año; los que no reportan ingreso se reparten como los
 que sí.
 

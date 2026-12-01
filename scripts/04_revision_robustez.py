@@ -1,13 +1,13 @@
 """Etapa 4 del pipeline de ARS: análisis pedidos por la revisión (RR-04 a RR-06), con las funciones de 02.
 
-RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área (febrero–junio de 2025), y diferencia
+RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área (febrero–septiembre de 2025), y diferencia
        del efecto sobre el empleo asalariado total entre Bogotá y el resto, con su posición entre los 12 falsos 2026.
        Además (§ 6.5 del artículo): los resultados de 02 en Bogotá y en las otras 22 ciudades por separado, y cómo se
        diferencian en 2025 (población, formalidad, salario medio, mordida del mínimo).
 RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) y alojamiento y comida (55–56), las ramas
        con más trabajo nocturno y dominical, que la reforma laboral de 2025 encareció.
 RR-06: la especificación principal reponderando 2026 solo por área × sexo × edad: lleva la estructura de 2026 a la de
-       febrero–junio de 2025 dentro de cada mes, sin tocar la educación. La composición fija de 02 hace lo contrario:
+       febrero–septiembre de 2025 dentro de cada mes, sin tocar la educación. La composición fija de 02 hace lo contrario:
        conserva área × sexo × edad y fija la educación dentro de cada celda.
 
 Uso: python scripts/04_revision_robustez.py
@@ -36,7 +36,7 @@ def mediana(x: pd.DataFrame) -> float:
 
 
 def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
-    """Rasgos de febrero–junio: población, formalidad, salarios y mordida del mínimo (d es un año, 2025)."""
+    """Rasgos de febrero–septiembre: población, formalidad, salarios y mordida del mínimo (d es un año, 2025)."""
     d = d[m02.b(d["mes"].isin(m02.MESES))]
     w = d["fex"].to_numpy()
     ocu, formal = m02.b(d["estado"].isin(["formal", "informal"])), m02.b(d["estado"].eq("formal"))
@@ -73,7 +73,7 @@ def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    precios = m02.ipc_ene_may(m02.ANIOS)
+    precios = m02.ipc_ene_ago(m02.ANIOS)
     base = {a: m02.cargar(a) for a in m02.ANIOS}
 
     # RR-04a: razón mínimo / mediana del salario formal por área, 2025

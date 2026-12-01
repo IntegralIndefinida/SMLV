@@ -5,7 +5,7 @@ año t se compara la distribución de empleos asalariados por persona en edad de
 en múltiplos del mínimo de t, entre t−1 y t. El contrafactual de 2026 es el cambio medio de los años normales
 (2011–2019 y 2023–2025, siempre con t−1 en el mismo marco muestral). Cada año normal se usa también como falso
 2026 contra el promedio de los demás: la posición de 2026 entre ellos es la inferencia. El salario del año t−1 se
-lleva a precios de t con el IPC de enero–mayo (la encuesta de febrero–junio pregunta el salario del mes anterior).
+lleva a precios de t con el IPC de enero–agosto (la encuesta de febrero–septiembre pregunta el salario del mes anterior).
 Grupos: todos los asalariados con salario, formales e informales (protección social, como 01). Como en § 5.1 del
 artículo:
 - la estimación principal de empleo es el empleo asalariado total, que no depende de W̄;
@@ -27,11 +27,11 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import MESES_2026, SMLV, b, cargar, cuantil, ipc_ene_may, reponderar  # 04 y 05 los usan como m02.*
+from funciones import MESES_2026, SMLV, b, cargar, cuantil, ipc_ene_ago, reponderar  # 04 y 05 los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 NORMALES = [*range(2011, 2020), *range(2023, 2026)]
-MESES = range(2, 7)                                   # salarios de febrero–junio
+MESES = range(2, 10)                                  # salarios de febrero–septiembre
 ANCHO, TOPE = 0.05, 4.0
 BORDES = np.append(np.arange(0, TOPE + 1e-9, ANCHO), np.inf)
 GRUPOS = ("todos", "formal", "informal")
@@ -85,7 +85,7 @@ def crecimiento(pre: pd.DataFrame, post: pd.DataFrame) -> dict:
 
 
 def p90_formal(d: pd.DataFrame) -> float:
-    """Percentil 90 ponderado del salario de los asalariados formales, febrero–junio (deflactor de la tabla 7)."""
+    """Percentil 90 ponderado del salario de los asalariados formales, febrero–septiembre (deflactor de la tabla 7)."""
     x = d[b(d["asal_formal"]) & d["salario"].notna().to_numpy() & b(d["mes"].isin(MESES))]
     return cuantil(x["salario"].to_numpy(), x["fex"].to_numpy(), 0.9)
 
@@ -186,7 +186,7 @@ def con_composicion_fija(datos: dict) -> dict:
 
 
 def main():
-    precios = ipc_ene_may(ANIOS)
+    precios = ipc_ene_ago(ANIOS)
     base = {a: cargar(a) for a in ANIOS}
     datos = con_composicion_fija(base)
     # Autoverificación: con la composición fija, 2026 tiene la fracción con educación superior de 2025 (41,4 % sin

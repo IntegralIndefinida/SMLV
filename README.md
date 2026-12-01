@@ -24,7 +24,7 @@ dd.geih.download(range(2021, 2027), raiz="data/GEIH/data")                   # 2
 dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # empalme 2010–2020
 ```
 
-`borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a agosto, descargada entre octubre y noviembre de 2026. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
+`borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a septiembre, descargada entre octubre y noviembre de 2026 (septiembre, el 30 de noviembre). Todas las comparaciones usan los mismos meses en cada año: febrero–septiembre para los salarios (la encuesta pregunta el del mes anterior) y enero–septiembre para los indicadores en niveles. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
 
 **Insumo incluido.** `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `funciones.ipc` (deflactor de los tramos y de los deciles) y `funciones.inflacion_dic` (alza real de la figura 1).
 
@@ -90,7 +90,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026 | `m2_ocupados_en_minimo.csv` |
 | `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` |
 | `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_faro_cuenta_propia*.csv` |
-| `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a mayo), cuantil ponderado e indicadores en niveles | módulo |
+| `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
 | `ejecutar.py` | Corre 01 a 08 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
