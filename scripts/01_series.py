@@ -88,7 +88,7 @@ def main():
         d = cargar(a)
         ind = indicadores(d)
         sm = funciones.sumas(d, ind)
-        niv.append(funciones.niveles(sm, ind, "original", ["anio"]))
+        niv.append(funciones.niveles(sm, ind, "original"))
         dec[(a, "original")], lim[(a, "original")] = deciles(d)
         if a >= 2025:
             guardados[a] = d
@@ -100,7 +100,7 @@ def main():
     rep = reponderar(pd.concat([guardados[2025], guardados[2026]], ignore_index=True))
     rep = rep[rep["anio"] == 2026].reset_index(drop=True)
     ind = indicadores(rep)
-    niv.append(funciones.niveles(funciones.sumas(rep, ind), ind, "composicion_fija", ["anio"]))
+    niv.append(funciones.niveles(funciones.sumas(rep, ind), ind, "composicion_fija"))
     dec[(2026, "composicion_fija")], lim[(2026, "composicion_fija")] = deciles(rep)
 
     niv = pd.concat(niv, ignore_index=True)

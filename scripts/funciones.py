@@ -94,16 +94,15 @@ def reponderar(d: pd.DataFrame) -> pd.DataFrame:
         return n / n.groupby(level=0).transform("sum")
 
     d["fex"] = d["fex"].astype(float)
-    pares = [(d["anio"] == 2026, (d["anio"] == 2025) & d["mes"].isin(MESES_2026))]
-    original = d["fex"].copy()
-    for m, ref in pares:
-        razon = (proporcion(ref) / proporcion(m)).replace([np.inf, -np.inf], np.nan)
-        claves = pd.MultiIndex.from_arrays([est[m], niv[m]])
-        factor = pd.Series(razon.reindex(claves).to_numpy(), index=d.index[m]).fillna(1.0)
-        nuevo = original[m] * factor
-        grupo = [est[m], d.loc[m, "mes"]]
-        nuevo *= original[m].groupby(grupo).transform("sum") / nuevo.groupby(grupo).transform("sum")
-        d.loc[m, "fex"] = nuevo
+    m, ref = d["anio"] == 2026, (d["anio"] == 2025) & d["mes"].isin(MESES_2026)
+    razon = (proporcion(ref) / proporcion(m)).replace([np.inf, -np.inf], np.nan)
+    claves = pd.MultiIndex.from_arrays([est[m], niv[m]])
+    factor = pd.Series(razon.reindex(claves).to_numpy(), index=d.index[m]).fillna(1.0)
+    original = d.loc[m, "fex"]
+    nuevo = original * factor
+    grupo = [est[m], d.loc[m, "mes"]]
+    nuevo *= original.groupby(grupo).transform("sum") / nuevo.groupby(grupo).transform("sum")
+    d.loc[m, "fex"] = nuevo
     return d
 
 
@@ -141,7 +140,7 @@ ESTADOS = ["formal", "informal", "desempleo", "inactividad"]
 BANDAS = ["bajo_ant", "entre", "en_min", "sobre"]
 
 
-def indicadores(d: pd.DataFrame, smlmv: dict, tol: float = TOL) -> dict:
+def indicadores(d: pd.DataFrame, smlmv: dict) -> dict:
     """{nombre: (universo, valor)}, alineados con las filas de d. Valor 0/1, salvo las horas."""
     w, horas = d["salario"], d["P6800"]
     m, m0 = d["anio"].map(smlmv), (d["anio"] - 1).map(smlmv)
@@ -152,8 +151,8 @@ def indicadores(d: pd.DataFrame, smlmv: dict, tol: float = TOL) -> dict:
 
     # Incumplimiento y concentración en el mínimo: asalariados de tiempo completo, febrero–junio
     tc = b(horas.ge(40)) & b(d["mes"] >= 2)
-    bandas = {"bajo_ant": b(w < (1 - tol) * m0), "entre": b(w >= (1 - tol) * m0) & b(w < (1 - tol) * m),
-              "en_min": b(w >= (1 - tol) * m) & b(w < (1 + tol) * m), "sobre": b(w >= (1 + tol) * m)}
+    bandas = {"bajo_ant": b(w < (1 - TOL) * m0), "entre": b(w >= (1 - TOL) * m0) & b(w < (1 - TOL) * m),
+              "en_min": b(w >= (1 - TOL) * m) & b(w < (1 + TOL) * m), "sobre": b(w >= (1 + TOL) * m)}
     for g, u in (("asalariados", asal & tc), ("formal", af & tc), ("informal", asal & b(d["estado"].eq("informal")) & tc)):
         ind[f"bajo_min_{g}"] = (u, bandas["bajo_ant"] | bandas["entre"])
         for k in BANDAS:
@@ -184,11 +183,11 @@ def sumas(d: pd.DataFrame, ind: dict) -> pd.DataFrame:
     return x.groupby(["anio", "mes"], as_index=False).sum()
 
 
-def niveles(sm: pd.DataFrame, ind: dict, variante: str, por: list[str]) -> pd.DataFrame:
-    x = sm[sm["mes"].isin(MESES)] if por == ["anio"] else sm
-    x = x.groupby(por).sum(numeric_only=True)
+def niveles(sm: pd.DataFrame, ind: dict, variante: str) -> pd.DataFrame:
+    """Nivel de cada indicador por año, en la ventana enero–junio (MESES)."""
+    x = sm[sm["mes"].isin(MESES)].groupby("anio").sum(numeric_only=True)
     t = pd.DataFrame({k: x[f"n_{k}"] / x[f"d_{k}"].where(x[f"d_{k}"] > 0) for k in ind})
-    return t.reset_index().melt(por, var_name="indicador", value_name="valor").assign(variante=variante)
+    return t.reset_index().melt("anio", var_name="indicador", value_name="valor").assign(variante=variante)
 
 
 cuantil = dd.weighted_quantile   # cuantil(valores, pesos, q): el menor valor cuya masa acumulada alcanza q
