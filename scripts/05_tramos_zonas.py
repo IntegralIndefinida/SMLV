@@ -33,11 +33,6 @@ spec.loader.exec_module(m02)
 WBAR, NOR = m02.WBAR, m02.NORMALES
 
 
-def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:
-    x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
-    return pd.DataFrame({"empleo": x["total"] / x["bajo_minimo_antes"], "salarial": x["efecto_salarial"]})
-
-
 def main():
     precios = ipc_ene_may(m02.ANIOS)
     filas, der, muestra, ef = [], [], [], {}
@@ -57,7 +52,7 @@ def main():
         filas += m02.resumir(res, NOR, WBAR, "2026_cf", zona)
         der.append(m02.derrames(perfil, NOR).assign(zona=zona))
         for g in m02.GRUPOS:
-            ef[(zona, g)] = efectos(res, g)
+            ef[(zona, g)] = m02.efectos(res, g)
         print(zona, "listo", flush=True)
 
     final = pd.DataFrame(filas)
@@ -71,12 +66,9 @@ def main():
     for zona in ZONAS[1:]:
         for g in m02.GRUPOS:
             for medida in ("empleo", "salarial"):
-                d = ef[(zona, g)][medida] - ef[("23_ciudades", g)][medida]
-                nor, v = d[[str(n) for n in NOR]], d["2026_cf"]
                 dif.append({"zona": zona, "grupo": g, "medida": medida, "zona_2026": ef[(zona, g)][medida]["2026_cf"],
-                            "ciudades_2026": ef[("23_ciudades", g)][medida]["2026_cf"], "diferencia": v,
-                            "min_normales": nor.min(), "max_normales": nor.max(),
-                            "p_rango": (1 + (nor.abs() >= abs(v)).sum()) / (1 + len(nor))})
+                            "ciudades_2026": ef[("23_ciudades", g)][medida]["2026_cf"],
+                            **m02.frente_a_placebos(ef[(zona, g)][medida] - ef[("23_ciudades", g)][medida])})
     dif, der, muestra = pd.DataFrame(dif), pd.concat(der, ignore_index=True), pd.DataFrame(muestra)
 
     final.to_csv(SALIDA / "m2_zonas.csv", index=False)

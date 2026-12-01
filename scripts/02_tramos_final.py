@@ -119,6 +119,24 @@ def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc"):
     return pd.DataFrame(resumen), pd.concat(perfil, ignore_index=True)
 
 
+def p_rango(nor: pd.Series, v: float) -> float:
+    """p de rango a dos colas: qué tan arriba queda |v| entre los |placebos| (cada año normal como falso 2026)."""
+    return (1 + (nor.abs() >= abs(v)).sum()) / (1 + len(nor))
+
+
+def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:
+    """Por evento, con W̄ = WBAR: efecto sobre el empleo asalariado total (en fracción de b₋₁) y efecto salarial."""
+    x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
+    return pd.DataFrame({"empleo": x["total"] / x["bajo_minimo_antes"], "salarial": x["efecto_salarial"]})
+
+
+def frente_a_placebos(s: pd.Series) -> dict:
+    """Una serie por evento (p. ej. la diferencia entre dos zonas): 2026 con composición fija, rango de los años
+    normales y p de rango."""
+    nor, v = s[[str(n) for n in NORMALES]], s["2026_cf"]
+    return {"diferencia": v, "min_normales": nor.min(), "max_normales": nor.max(), "p_rango": p_rango(nor, v)}
+
+
 def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str) -> list[dict]:
     """Por grupo: empleo asalariado total (estimación principal), empleo y salario de la ventana 1 + W̄ y elasticidad de
     la ventana. Empleo en fracción de b₋₁; banda = efecto de 2026 menos el máximo y el mínimo de los placebos; p de rango."""
@@ -127,7 +145,7 @@ def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str
         x = res[(res["grupo"] == g) & (res["wbar"] == wbar)]
         nor = x[x["evento"].isin([str(n) for n in normales])]
         v = x[x["evento"] == evento].iloc[0]
-        rango = lambda c: (1 + (nor[c].abs() >= abs(v[c])).sum()) / (1 + len(nor))
+        rango = lambda c: p_rango(nor[c], v[c])
         pct = lambda n: n / v["bajo_minimo_antes"]
         filas.append({"variante": variante, "grupo": g, "wbar": wbar, "normales": len(nor),
                       "empleo_pct": pct(v["total"]), "empleo_pct_bajo": pct(v["total"] - nor["total"].max()),

@@ -54,11 +54,6 @@ def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
             "bajo_minimo_2026": w[con & (s * inflacion < m02.SMLV[2026])].sum() / w[con].sum()}
 
 
-def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
-    x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
-    return x["total"] / x["bajo_minimo_antes"]
-
-
 def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
     """2026 con la participación de cada área × sexo × edad de 2025 y el total mensual de 2026."""
     ref = d25[d25["mes"].isin(m02.MESES)]
@@ -97,17 +92,13 @@ def main():
         res, _ = m02.estimar(m02.con_composicion_fija(dd), precios)
         resumen += m02.resumir(res, NOR, WBAR, "2026_cf", nombre)
         for g in m02.GRUPOS:
-            efectos[(nombre, g)] = efecto_por_evento(res, g)
+            efectos[(nombre, g)] = m02.efectos(res, g)["empleo"]
     pd.DataFrame(resumen).to_csv(SALIDA / "m2_rev_bogota_resumen.csv", index=False)
     desc = pd.DataFrame([describir(dd[2025], nombre, precios[2026] / precios[2025]) for nombre, dd in sub.items()])
     desc.to_csv(SALIDA / "m2_rev_bogota_descriptivos.csv", index=False)
     for g in m02.GRUPOS:
-        dif = efectos[("bogota", g)] - efectos[("resto", g)]
-        nor = dif[[str(n) for n in NOR]]
-        v = dif["2026_cf"]
         filas.append({"grupo": g, "bogota": efectos[("bogota", g)]["2026_cf"], "resto": efectos[("resto", g)]["2026_cf"],
-                      "diferencia": v, "min_normales": nor.min(), "max_normales": nor.max(),
-                      "p_rango": (1 + (nor.abs() >= abs(v)).sum()) / (1 + len(nor))})
+                      **m02.frente_a_placebos(efectos[("bogota", g)] - efectos[("resto", g)])})
     pd.DataFrame(filas).to_csv(SALIDA / "m2_rev_bogota.csv", index=False)
 
     # RR-05: sin comercio ni alojamiento y comida
