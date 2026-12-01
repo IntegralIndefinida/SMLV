@@ -69,10 +69,13 @@ def salto_educativo(filas: list[pd.DataFrame]):
 
     tot = out[out["dimension"] == "total"].set_index("anio")["superior"]
     cambio = tot.diff()                                   # 2023 frente a 2022, porque 2020 y 2021 no están
-    salto, previo = cambio[2026], cambio[NORMALES].abs().max()
+    # Como § 4.3: frente a los cambios del marco 2018 (2023–2025) y, aparte, los del empalme (2011–2019)
+    salto = cambio[2026]
+    marco18, empalme = cambio[[2023, 2024, 2025]].abs(), cambio[[*range(2011, 2020)]].abs()
     print((tot * 100).round(1).to_string())
-    print(f"2025 → 2026: {tot[2025]:.3f} → {tot[2026]:.3f} ({salto * 100:+.1f} pp); mayor cambio de los años normales "
-          f"{previo * 100:.1f} pp (en {cambio[NORMALES].abs().idxmax()}); razón {salto / previo:.1f}")
+    print(f"2025 → 2026: {tot[2025]:.3f} → {tot[2026]:.3f} ({salto * 100:+.1f} pp); {salto / marco18.max():.1f} veces el "
+          f"mayor cambio de 2022–2025 ({marco18.max() * 100:.1f} pp, en {marco18.idxmax()}); en el empalme, el mayor de "
+          f"2011–2019 fue {empalme.max() * 100:.1f} pp (en {empalme.idxmax()})")
     por = out[out["anio"].isin([2025, 2026]) & (out["dimension"] != "total")]
     dif = por.pivot_table(index=["dimension", "categoria"], columns="anio", values="superior").diff(axis=1)[2026]
     print((dif.loc["edad"] * 100).round(1).to_string())
