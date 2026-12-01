@@ -1,0 +1,97 @@
+"""§ 6.8 del artículo: qué elasticidades previas del empleo al mínimo caben en la banda del empleo formal, y la mordida
+del alza de 2026 frente a la de otras alzas estudiadas.
+
+Cada fuente da una elasticidad del empleo al mínimo real, ε (positiva = pérdida). Se aplica al exceso del alza real de
+2026 sobre la de un año normal, d = ln(1 + alza real de 2026) − media de ln(1 + alza real) en los 12 años normales, con
+el IPC de enero–mayo de 02. Si ε se refiere a todo el empleo formal E, la predicción en fracción de b₋₁ (los empleos
+formales bajo el nuevo mínimo antes del alza) es −ε·d·E/b₋₁; si se refiere a los empleos del mínimo, −ε·d. E es el
+empleo asalariado formal sin los empleados del gobierno, porque las fuentes miden empleo en firmas privadas. La
+elasticidad máxima compatible es la que deja la predicción en la cota inferior de la banda de 02 (empleo asalariado
+formal, especificación principal). Aproximación de primer orden, como las elasticidades de las fuentes.
+
+Mordida: mínimo de 2026 sobre la mediana del salario de 2025 llevado a precios de 2026 (la r de 02), como el «nuevo
+mínimo sobre la mediana al momento del alza» de Cengiz et al. (2019).
+
+Uso: python scripts/07_predicciones.py   (después de 02)
+Salidas: output/m2_predicciones.csv (una fila por fuente y horizonte) y output/m2_predicciones_insumos.csv (d, E/b₋₁,
+banda y mordida)
+"""
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+SALIDA = Path(__file__).resolve().parents[1] / "output"
+ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
+spec = importlib.util.spec_from_file_location("m02", ruta)
+m02 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m02)
+
+# Flórez et al. (2022, tabla 1) dan el efecto por 1 % de costo de cumplimiento; Arango et al. (2022, p. 21) lo llevan a
+# 1 % del mínimo real multiplicando por 0,49, la fracción media de empleados en el mínimo por establecimiento.
+CC_A_MINIMO = 0.49
+FUENTES = [  # fuente, qué mide, horizonte, unidad («empleo» = todo el empleo formal; «b1» = los empleos del mínimo), ε
+    ("Bell (1997)", "empleo no calificado, manufactura", "anual, con rezagos", "empleo", 0.15, 0.33),          # p. S126
+    ("Bell (1997)", "trabajadores del mínimo, manufactura", "anual, con rezagos", "b1", 0.55, 1.22),           # p. S126
+    ("Arango y Rivera (2020)", "empleo formal, manufactura", "1 a 2 años", "empleo", 0.615, 0.715),     # resumen
+    # crecimiento neto del empleo: primer trimestre (β1) y acumulado al segundo (β1 + β1 + β2)
+    ("Flórez et al. (2022)", "empleo formal (PILA)", "primer semestre", "empleo",
+     CC_A_MINIMO * 1.0239, CC_A_MINIMO * (1.0239 + 0.1211)),
+    ("Flórez et al. (2022)", "empleo formal (PILA)", "un año", "empleo", CC_A_MINIMO * 2.0088, CC_A_MINIMO * 2.0088),
+    # recuadro 1, p. 43: horas formales de baja calificación (en el modelo ganan el mínimo), choque de 17,2 pp
+    ("Ávila-Montealegre et al. (2026)", "horas formales de baja calificación", "impacto", "b1", 10 / 17.2, 10 / 17.2),
+    ("Ávila-Montealegre et al. (2026)", "horas formales de baja calificación", "largo plazo", "b1", 20 / 17.2, 20 / 17.2),
+]
+
+
+def main():
+    precios = m02.ipc_ene_may(m02.ANIOS)
+    real = {t: m02.SMLV[t] / m02.SMLV[t - 1] * precios[t - 1] / precios[t] - 1 for t in [*m02.NORMALES, 2026]}
+    # la tabla 2 del artículo da 16,5 % de alza real en 2026 con el mismo IPC
+    assert abs(real[2026] - 0.165) < 0.0005, f"alza real de 2026: {real[2026]:.4f}"
+    d = np.log1p(real[2026]) - np.mean([np.log1p(real[t]) for t in m02.NORMALES])
+
+    d25 = m02.cargar(2025)
+    formales = lambda d_: m02.tramos(d_, precios[2026] / precios[2025], m02.SMLV[2026]).query("grupo == 'formal'")
+    n = formales(d25)
+    privado = formales(d25.assign(asal_formal=m02.b(d25["asal_formal"]) & m02.b(d25["P6430"].ne(2))))   # 2 = gobierno
+    e_sobre_b1 = privado["empleos"].sum() / n.loc[n["tramo"] < 1, "empleos"].sum()
+
+    x = d25[m02.b(d25["mes"].isin(m02.MESES)) & d25["salario"].notna().to_numpy()]
+
+    def mordida(m):
+        mediana = m02.cuantil(x.loc[m, "salario"].to_numpy(), x.loc[m, "fex"].to_numpy(), 0.5)
+        return m02.SMLV[2026] / (mediana * precios[2026] / precios[2025])
+    kaitz = {"todos": mordida(m02.b(x["asalariado"])), "formal": mordida(m02.b(x["asal_formal"]))}
+
+    f = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante == 'principal' and grupo == 'formal'").iloc[0]
+    cota = f["empleo_pct_bajo"]
+    escala = {"empleo": e_sobre_b1, "b1": 1.0}        # de un cambio en fracción de E (o de b₋₁) a fracción de b₋₁
+    filas = []
+    for fuente, mide, horizonte, unidad, e_baja, e_alta in FUENTES:
+        e_max = -cota / (d * escala[unidad])
+        filas.append({"fuente": fuente, "mide": mide, "horizonte": horizonte, "unidad": unidad,
+                      "eps_baja": e_baja, "eps_alta": e_alta, "eps_max_compatible": e_max,
+                      "prediccion_baja": -e_baja * d * escala[unidad], "prediccion_alta": -e_alta * d * escala[unidad],
+                      "compatible": "sí" if e_alta <= e_max else ("en parte" if e_baja <= e_max else "no")})
+    pred = pd.DataFrame(filas)
+    # una predicción con ε = ε máximo cae justo en la cota de la banda
+    assert np.allclose(-pred["eps_max_compatible"] * d * pred["unidad"].map(escala), cota)
+    insumos = pd.DataFrame([{"alza_real_2026": real[2026],
+                             "alza_real_media_normales": np.mean([real[t] for t in m02.NORMALES]),
+                             "d": d, "empleo_formal_sobre_b1": e_sobre_b1, "efecto_formal": f["empleo_pct"],
+                             # elasticidad que implica la estimación puntual, en cada unidad
+                             "eps_puntual_empleo": -f["empleo_pct"] / (d * e_sobre_b1), "eps_puntual_b1": -f["empleo_pct"] / d,
+                             "banda_formal_baja": cota, "banda_formal_alta": f["empleo_pct_alto"],
+                             "mordida_todos": kaitz["todos"], "mordida_formal": kaitz["formal"]}])
+    pred.to_csv(SALIDA / "m2_predicciones.csv", index=False)
+    insumos.to_csv(SALIDA / "m2_predicciones_insumos.csv", index=False)
+
+    pd.set_option("display.width", 250, "display.max_columns", 20)
+    print(insumos.T.round(4).to_string(header=False))
+    print(pred.round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

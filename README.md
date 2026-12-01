@@ -43,10 +43,10 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
 ## Ejecución
 
 ```bash
-python scripts/ejecutar.py       # 01 a 06, en ese orden
+python scripts/ejecutar.py       # 01 a 07, en ese orden
 ```
 
-Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. 03 lee las salidas de 01 y 02, así que va después de ellos. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` su salida de consola de 01 (`m2_series_log.txt`) y 02 (`m2_tramos_final_log.txt`).
+Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. 03 lee las salidas de 01 y 02, y 07 la de 02, así que van después de ellos. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` su salida de consola de 01 (`m2_series_log.txt`) y 02 (`m2_tramos_final_log.txt`).
 
 ## Correspondencia con el artículo
 
@@ -71,11 +71,12 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Tabla 7, § 6.6, robustez | `m2_tramos_final.csv`, `m2_rev_bogota_resumen.csv` (variante `resto`: sin Bogotá), `m2_rev_sin_comercio.csv`, `m2_rev2_reponderar_ase.csv` | 02, 04 |
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
 | § 7, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
+| Tabla 8, § 6.8, predicciones previas frente a la banda y mordida del alza | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` | 07 |
 | § 6.7, § 7 y apéndice, otros márgenes | `m2_series_cambios.csv`; contratados de 2022–2026 en `m2_series_niveles.csv` | 01 |
 
 ## Scripts
 
-Los nombres de los scripts empiezan por dígito, así que no se pueden importar con `import`: 04 y 05 cargan 02 con `importlib` para usar sus funciones. Lo común está en `funciones.py`, que los scripts importan con `import funciones` porque está en la misma carpeta.
+Los nombres de los scripts empiezan por dígito, así que no se pueden importar con `import`: 04, 05 y 07 cargan 02 con `importlib` para usar sus funciones. Lo común está en `funciones.py`, que los scripts importan con `import funciones` porque está en la misma carpeta.
 
 | Script | Qué hace | Salidas |
 |---|---|---|
@@ -85,8 +86,9 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área y reponderación solo por área × sexo × edad | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv` |
 | `05_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades | `m2_zonas*.csv` |
 | `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026 | `m2_ocupados_en_minimo.csv` |
+| `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a mayo), cuantil ponderado e indicadores en niveles | módulo |
-| `ejecutar.py` | Corre 01 a 06 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
+| `ejecutar.py` | Corre 01 a 07 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
 
