@@ -17,6 +17,7 @@ Uso: python scripts/08_estados.py   (después de 02)
 Salidas: output/m2_estados.csv (efecto por zona y estado, con banda y p), m2_estados_diferencia.csv (Bogotá menos las
 otras 22 ciudades), m2_faro_cuenta_propia.csv (resumen de 02 para los cuenta propia, en cada W̄ de la rejilla) y
 m2_faro_cuenta_propia_perfil.csv (cambio de los cuenta propia por bandas de 0,25 mínimos, en fracción de la población)
+y m2_faro_acumulacion.csv (acumulación de asalariados informales y cuenta propia en el tramo del nuevo mínimo)
 """
 import importlib.util
 from pathlib import Path
@@ -57,7 +58,7 @@ def efectos(datos: dict) -> pd.DataFrame:
 
 
 def resumen(e: pd.DataFrame, zona: str) -> pd.DataFrame:
-    """Efecto de 2026, banda (efecto menos el máximo y el mínimo de los placebos) y p de rango, por estado."""
+    """Efecto de 2026, banda simétrica (efecto ± el mayor |placebo|, como `m02.banda`) y p de rango, por estado."""
     nor, v = e[NOR], e["2026_cf"]
     return pd.DataFrame({"zona": zona, "estado": e.index, "nivel_2025": e["nivel_2025"], "efecto": v,
                          "banda_baja": v - nor.abs().max(axis=1), "banda_alta": v + nor.abs().max(axis=1),
@@ -103,6 +104,21 @@ def main():
     der = pd.DataFrame({"cambio_2026": t["2026_cf"], "min_normales": t[NOR].min(axis=1), "max_normales": t[NOR].max(axis=1)})
     der["fuera"] = ~der["cambio_2026"].between(der["min_normales"], der["max_normales"])
     der = der.reset_index()
+    # Firma del efecto faro (§ 6.1): acumulación en el tramo del nuevo mínimo, [0,95; 1,05) mínimos, frente a los falsos
+    # 2026. Los asalariados informales salen del perfil de 02; abajo, las dos bandas de los cuenta propia que cita § 6.1
+    asal = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv")
+
+    def acumulacion(pf, grupo, desde, hasta, quien):
+        x = pf[(pf["grupo"] == grupo) & (pf["tramo"] >= desde - 1e-9) & (pf["tramo"] < hasta - 1e-9)]
+        s = x.groupby(x["evento"].astype(str))["cambio"].sum()
+        nor, v = s[NOR], s["2026_cf"]
+        return {"quien": quien, "desde": desde, "hasta": hasta, "efecto_pp": v, "min_placebos": nor.min(),
+                "max_placebos": nor.max(), "p": m02.p_rango(nor, v)}
+    acum = pd.DataFrame([acumulacion(asal, "informal", 0.95, 1.05, "asalariados informales"),
+                         acumulacion(perfil, "todos", 0.95, 1.05, "cuenta propia"),
+                         acumulacion(perfil, "informal", 0.95, 1.05, "cuenta propia que no cotizan"),
+                         acumulacion(perfil, "todos", 0.0, 0.5, "cuenta propia"),
+                         acumulacion(perfil, "todos", 1.25, 1.75, "cuenta propia")])
     # Prueba del deflactor de § 6.6: crecimiento del percentil 90 del salario de los asalariados formales en lugar del
     # IPC. estimar solo usa precios[t] / precios[t − 1], así que basta un índice encadenado con ese crecimiento.
     f = {t: m02.p90_formal(datos["2026_cf" if t == 2026 else t]) / m02.p90_formal(datos[t - 1]) for t in [*m02.NORMALES, 2026]}
@@ -125,6 +141,7 @@ def main():
     dif.to_csv(SALIDA / "m2_estados_diferencia.csv", index=False)
     faro.to_csv(SALIDA / "m2_faro_cuenta_propia.csv", index=False)
     der.to_csv(SALIDA / "m2_faro_cuenta_propia_perfil.csv", index=False)
+    acum.to_csv(SALIDA / "m2_faro_acumulacion.csv", index=False)
 
     pd.set_option("display.width", 250, "display.max_columns", 30, "display.max_rows", 100)
     pp = ["nivel_2025", "efecto", "banda_baja", "banda_alta"]
@@ -134,6 +151,7 @@ def main():
             "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto", "p_empleo", "elasticidad", "bajo_nuevo_minimo_2025"]
     print(faro[cols].round(3).to_string(index=False))
     print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
+    print(acum.assign(**{c: acum[c] * 100 for c in ("efecto_pp", "min_placebos", "max_placebos")}).round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -73,6 +73,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
 | § 7, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
 | § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
+| § 6.1, acumulación en el tramo del nuevo mínimo (asalariados informales y cuenta propia) | `m2_faro_acumulacion.csv` | 08 |
 | Tabla 8, § 6.7, § 6.3 y § 6.5, estados de la población (adónde fueron los empleos) | `m2_estados.csv`, `m2_estados_diferencia.csv` | 08 |
 | Tabla 9, § 6.8, predicciones previas frente a la banda y mordida del alza | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` | 07 |
 | § 6.7, § 7 y apéndice, otros márgenes | `m2_series_cambios.csv`; contratados de 2022–2026 en `m2_series_niveles.csv` | 01 |
