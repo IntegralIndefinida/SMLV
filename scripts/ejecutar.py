@@ -11,9 +11,9 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI.parent / "output"
-# 03 lee las salidas de 01 y 02; 04, 05, 07 y 08 importan 02
+# 03 lee las salidas de 01 y 02; 04, 05, 07, 08 y 09 importan 02
 ORDEN = ["01_series", "02_tramos_final", "03_figuras_articulo", "04_revision_robustez", "05_tramos_zonas",
-         "06_ocupados_en_minimo", "07_predicciones", "08_estados"]
+         "06_ocupados_en_minimo", "07_predicciones", "08_estados", "09_balance"]
 LOGS = {"01_series": "m2_series_log.txt", "02_tramos_final": "m2_tramos_final_log.txt"}   # § 4.1 cita el de 01
 
 

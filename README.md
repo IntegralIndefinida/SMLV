@@ -43,7 +43,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
 ## Ejecución
 
 ```bash
-python scripts/ejecutar.py       # 01 a 08, en ese orden
+python scripts/ejecutar.py       # 01 a 09, en ese orden
 ```
 
 Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. 03 lee las salidas de 01 y 02, y 07 y 08 la de 02, así que van después de ellos. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` su salida de consola de 01 (`m2_series_log.txt`) y 02 (`m2_tramos_final_log.txt`).
@@ -59,6 +59,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 4.1, registros por año y población de 15 años o más | `m2_series_log.txt` | 01 |
 | § 4.2, asalariados sin salario reportado | `m2_tramos_sin_salario.csv` | 02 |
 | § 4.3, salto de la educación superior en 2026 | `m2_salto_educativo.csv` | 01 |
+| § 4.3, prueba de balance de la muestra de 2026 (estrato, tenencia y cuartos de la vivienda) | `m2_balance.csv` | 09 |
 | § 5.1, asalariados que cubre cada ventana y elección de W̄ | `m2_tramos_final_cobertura.csv`, `m2_tramos_final_derrames.csv` | 02 |
 | § 5.3, cambio por encima de 1,75 mínimos | `m2_tramos_final.csv` (fila `principal`, `todos`: `arriba_pp`, `arriba_min_normales`, `arriba_max_normales`), `m2_tramos_final_cobertura.csv` | 02 |
 | Tabla 1 | `m2_tramos_final.csv` (variante `principal`) | 02 |
@@ -90,8 +91,9 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026 | `m2_ocupados_en_minimo.csv` |
 | `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` |
 | `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_faro_cuenta_propia*.csv` |
+| `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
-| `ejecutar.py` | Corre 01 a 08 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
+| `ejecutar.py` | Corre 01 a 09 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
 

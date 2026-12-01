@@ -34,17 +34,19 @@ EDUC = {"Ninguno": "primaria_o_menos", "Primaria": "primaria_o_menos", "Secundar
 ZONAS = ("23_ciudades", "otras_cabeceras", "rural")
 
 
-def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
+def cargar(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
     """Un año de la GEIH (15 años o más) con los nombres de columna que espera `indicadores` y la formalidad por
     protección social. Hasta 2021 el jornalero es P6430 = 8 y desde 2022 es 7.
 
     zona: las 23 ciudades; las demás cabeceras municipales (incluidas las otras 9 capitales); o la zona rural (centros
     poblados y rural disperso). Fuera de las 23 ciudades no hay AREA: `area` es 100 + departamento, la unidad con la
     que `reponderar` fija la composición educativa.
+
+    extra: columnas crudas adicionales que se copian tal cual (09 las usa para la prueba de balance).
     """
     empalme = a in dd.geih.ANIOS_EMPALME
     # 2026 queda en enero–septiembre aunque haya más meses descargados: las salidas del artículo usan esos meses
-    x = dd.geih.load(a, meses=MESES_2026 if a == 2026 else None, columnas=CRUDAS, empalme=empalme,
+    x = dd.geih.load(a, meses=MESES_2026 if a == 2026 else None, columnas=[*CRUDAS, *extra], empalme=empalme,
                      raiz=GEIH / ("empalme" if empalme else "data"))
     en_23 = pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23)
     dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,
@@ -74,7 +76,7 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
         "estado": np.select([ocupado & protegido, ocupado, desocupado], ["formal", "informal", "desempleo"], "inactividad"),
         "asalariado": asal, "asal_formal": asal & protegido, "salario": salario.where(asal & (salario > 0)),
         "RAMA2D_R4": sector,
-        **{v: col(v) for v in COPIAS}})
+        **{v: col(v) for v in (*COPIAS, *extra)}})
     return d.reset_index(drop=True)
 
 
