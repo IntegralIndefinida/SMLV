@@ -43,7 +43,9 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
     que `reponderar` fija la composición educativa.
     """
     empalme = a in dd.geih.ANIOS_EMPALME
-    x = dd.geih.load(a, columnas=CRUDAS, empalme=empalme, raiz=GEIH / ("empalme" if empalme else "data"))
+    # 2026 queda en enero–agosto aunque haya más meses descargados: las salidas del artículo usan esos meses
+    x = dd.geih.load(a, meses=MESES_2026 if a == 2026 else None, columnas=CRUDAS, empalme=empalme,
+                     raiz=GEIH / ("empalme" if empalme else "data"))
     en_23 = pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23)
     dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,
               "rural": x["zona"].eq("Rural (centros poblados y disperso)")}[zona]
