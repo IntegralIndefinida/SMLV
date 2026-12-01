@@ -103,6 +103,19 @@ def main():
     der = pd.DataFrame({"cambio_2026": t["2026_cf"], "min_normales": t[NOR].min(axis=1), "max_normales": t[NOR].max(axis=1)})
     der["fuera"] = ~der["cambio_2026"].between(der["min_normales"], der["max_normales"])
     der = der.reset_index()
+    # Prueba del deflactor de § 6.6: crecimiento del percentil 90 del salario de los asalariados formales en lugar del
+    # IPC. estimar solo usa precios[t] / precios[t − 1], así que basta un índice encadenado con ese crecimiento.
+    f = {t: m02.p90_formal(datos["2026_cf" if t == 2026 else t]) / m02.p90_formal(datos[t - 1]) for t in [*m02.NORMALES, 2026]}
+    p90 = {2010: 1.0, 2022: 1.0}
+    for t in sorted(f):
+        p90[t] = p90[t - 1] * f[t]
+    r, _ = m02.estimar(datos, p90)   # con los asalariados reproduce la variante del percentil 90 de la tabla 7
+    t7 = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante.str.startswith('deflactor') and grupo == 'todos'")
+    assert np.isclose(m02.efectos(r, "todos").loc["2026_cf", "salarial"], t7["efecto_salarial"].iloc[0])
+    r, _ = m02.estimar(cp, p90)
+    faro = pd.concat([faro, pd.DataFrame(m02.resumir(r, m02.NORMALES, m02.WBAR, "2026_cf",
+                                                     "cuenta propia, deflactor: percentil 90 del salario formal"))],
+                     ignore_index=True)
     n = m02.tramos(cp[2025], precios[2026] / precios[2025], m02.SMLV[2026]).query("grupo == 'todos'")
     faro["bajo_nuevo_minimo_2025"] = n.loc[n["tramo"] < 1, "empleos"].sum() / n["empleos"].sum()
     # el empleo total de los cuenta propia es la fila de los estados
@@ -117,7 +130,7 @@ def main():
     pp = ["nivel_2025", "efecto", "banda_baja", "banda_alta"]
     print(tabla.assign(**{c: tabla[c] * 100 for c in pp}).round(3).to_string(index=False))
     print(dif.assign(**{c: dif[c] * 100 for c in ("diferencia", "min_normales", "max_normales")}).round(3).to_string(index=False))
-    cols = ["grupo", "wbar", "efecto_salarial", "p_salarial", "salarial_min_normales", "salarial_max_normales",
+    cols = ["variante", "grupo", "wbar", "efecto_salarial", "p_salarial", "salarial_min_normales", "salarial_max_normales",
             "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto", "p_empleo", "elasticidad", "bajo_nuevo_minimo_2025"]
     print(faro[cols].round(3).to_string(index=False))
     print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
