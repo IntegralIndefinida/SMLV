@@ -52,8 +52,13 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
     x = x[b(dentro) & (x["edad"] >= 15)]
     if a == 2020:   # marzo y abril (encuesta telefónica) no traen P6920 para el 88 % de los ocupados: no se sabe quién es formal
         x = x[~x["mes"].isin([3, 4])]
+    # col() deja vacía una columna que falta (P3042 antes de 2022, la CIIU según el año); sin estas, el año sale mal en
+    # silencio: sin asalariados, sin salarios o con todos los ocupados como informales
+    assert {"P6430", "P6920", "P6500", "P6800"} <= set(x.columns), f"a {a} le faltan columnas de la GEIH"
     col = lambda v: pd.to_numeric(x[v], errors="coerce").astype(float) if v in x else pd.Series(np.nan, index=x.index)
     ocupado, desocupado = b(x["ocupado"].eq(1)), b(x["desocupado"].eq(1))
+    # Un ocupado sin P6920 cuenta como informal: se tolera poco (el máximo, 0,56 %, es Putumayo en abril–mayo de 2017)
+    assert col("P6920")[ocupado].isna().mean() < 0.01, f"en {a} ({zona}) falta P6920 a más del 1 % de los ocupados"
     asal = ocupado & b(col("P6430").isin([1, 2, 3, 8 if a <= 2021 else 7]))
     protegido = b(col("P6920").isin([1, 3]))
     salario = col("P6500")
