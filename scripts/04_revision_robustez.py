@@ -13,7 +13,8 @@ RR-06: la especificación principal reponderando 2026 solo por área × sexo × 
 Uso: python scripts/04_revision_robustez.py
 Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
 parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
-m2_rev2_reponderar_ase.csv (solo área × sexo × edad; la principal y la sin reponderar están en m2_tramos_final.csv)
+m2_rev2_reponderar_ase.csv (solo área × sexo × edad; la principal y la sin reponderar están en m2_tramos_final.csv),
+m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrato)
 """
 import importlib.util
 from pathlib import Path
@@ -22,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import celda   # las celdas de funciones.reponderar
+from funciones import celda, reponderar   # las celdas de funciones.reponderar
 
 ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m02", ruta)
@@ -119,6 +120,23 @@ def main():
     rr06 = pd.DataFrame(m02.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
     rr06.to_csv(SALIDA / "m2_rev2_reponderar_ase.csv", index=False)
 
+    # RF-04 (revisión de diciembre): la prueba de balance (09) muestra más estratos 4–6 en 2026 aun con la composición
+    # fija. Se repondera 2026 por educación en 3 niveles × estrato (1–2, 3, 4–6, sin estrato) dentro de área × sexo ×
+    # edad; la versión solo con la educación en 3 niveles separa el efecto del estrato del de agrupar la educación.
+    ext = pd.concat([m02.cargar(a, extra=("P4030S1A1",)) for a in (2025, 2026)], ignore_index=True)
+    e = ext["P4030S1A1"]
+    estrato = pd.Series(np.select([e.isin([1, 2]), e.eq(3), e.isin([4, 5, 6])], ["1-2", "3", "4-6"], "sin"), index=ext.index)
+    filas_e = []
+    for nombre, nivel in (("educación en 3 niveles", ext["educ"].astype(str)),
+                         ("educación en 3 niveles × estrato", ext["educ"].astype(str) + "|" + estrato)):
+        rep = reponderar(ext, nivel=nivel)
+        v26 = rep[rep["anio"] == 2026].reset_index(drop=True)
+        assert np.allclose(v26.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())
+        res_e, _ = m02.estimar({**base, "2026_cf": v26}, precios)
+        filas_e += m02.resumir(res_e, NOR, WBAR, "2026_cf", nombre)
+    rr_e = pd.DataFrame(filas_e)
+    rr_e.to_csv(SALIDA / "m2_rev3_reponderar_estrato.csv", index=False)
+
     pd.set_option("display.width", 220)
     print(k.round(3).to_string(index=False))
     print(pd.DataFrame(filas).round(3).to_string(index=False))
@@ -128,6 +146,8 @@ def main():
     print(pd.read_csv(SALIDA / "m2_rev_sin_comercio.csv")[["grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo",
                                                           "empleo_pct_alto", "p_empleo", "ventana_pct", "elasticidad"]].round(3).to_string(index=False))
     print(rr06[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
+                "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
+    print(rr_e[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
                 "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
 
 

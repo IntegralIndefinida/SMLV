@@ -69,7 +69,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Tabla 4, resultados según W̄ | `m2_tramos_final_wbar.csv` | 02 |
 | Tabla 5, § 6.4, otras cabeceras y zona rural | `m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv`, `m2_zonas_derrames.csv` | 05 |
 | Tabla 6, § 6.5, Bogotá y las otras 22 ciudades | `m2_rev_bogota_descriptivos.csv`, `m2_rev_bogota_resumen.csv`, `m2_rev_bogota.csv` | 04 |
-| Tabla 7, § 6.6, robustez | `m2_tramos_final.csv`, `m2_rev_bogota_resumen.csv` (variante `resto`: sin Bogotá), `m2_rev_sin_comercio.csv`, `m2_rev2_reponderar_ase.csv` | 02, 04 |
+| Tabla 7, § 6.6, robustez | `m2_tramos_final.csv`, `m2_rev_bogota_resumen.csv` (variante `resto`: sin Bogotá), `m2_rev_sin_comercio.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv` | 02, 04 |
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
 | § 7, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
 | § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
@@ -86,7 +86,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `01_series.py` | Los indicadores de `funciones.py` en niveles desde 2010, con formalidad por protección social; los deciles del salario formal; y la fracción con educación superior por año y, en 2025–2026, por edad y área | `m2_series_niveles.csv`, `m2_series_cambios.csv`, `m2_series_jerarquia.csv`, `m2_salto_educativo.csv` |
 | `02_tramos_final.py` | Empleos por tramo de salario real y especificación principal: empleo asalariado total, efecto salarial con W̄ = 0,75, tabla por W̄, perfil de derrames, robustez de la tabla 7 y asalariados sin salario | `m2_tramos_final*.csv`, `m2_tramos_sin_salario.csv` |
 | `03_figuras_articulo.py` | Figuras 1 (alzas), 2 (en el mínimo) y 3 (tramos) y redondeo del mínimo | `figuras/articulo_fig*.png`, `m2_alzas.csv`, `m2_redondeo_minimo.csv` |
-| `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área y reponderación solo por área × sexo × edad | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv` |
+| `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área, reponderación solo por área × sexo × edad y por educación × estrato | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv` |
 | `05_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades | `m2_zonas*.csv` |
 | `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026 | `m2_ocupados_en_minimo.csv` |
 | `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` |

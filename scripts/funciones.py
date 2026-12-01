@@ -88,15 +88,17 @@ def celda(d: pd.DataFrame) -> pd.Series:
     return d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
 
 
-def reponderar(d: pd.DataFrame) -> pd.DataFrame:
+def reponderar(d: pd.DataFrame, nivel: pd.Series | None = None) -> pd.DataFrame:
     """Lleva 2026 a la composición educativa (P3042 exacto) de enero–septiembre de 2025 dentro de cada área × sexo × edad.
 
     En enero de 2026 salta la fracción con educación superior sin causa documentada (§ 4.3 del artículo). Conserva el
     total de cada área × sexo × edad × mes, de modo que solo cambia la composición educativa.
+
+    nivel: otra clasificación en lugar de P3042, alineada con d (04 la usa para reponderar también por estrato).
     """
     d = d.copy()
     est = celda(d)
-    niv = d["P3042"].fillna(-1).astype(int).astype(str)
+    niv = d["P3042"].fillna(-1).astype(int).astype(str) if nivel is None else nivel.astype(str)
 
     def proporcion(m):
         n = d.loc[m].groupby([est[m], niv[m]])["fex"].sum()
