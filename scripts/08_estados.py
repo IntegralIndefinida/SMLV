@@ -60,7 +60,7 @@ def resumen(e: pd.DataFrame, zona: str) -> pd.DataFrame:
     """Efecto de 2026, banda (efecto menos el máximo y el mínimo de los placebos) y p de rango, por estado."""
     nor, v = e[NOR], e["2026_cf"]
     return pd.DataFrame({"zona": zona, "estado": e.index, "nivel_2025": e["nivel_2025"], "efecto": v,
-                         "banda_baja": v - nor.max(axis=1), "banda_alta": v - nor.min(axis=1),
+                         "banda_baja": v - nor.abs().max(axis=1), "banda_alta": v + nor.abs().max(axis=1),
                          "p": [m02.p_rango(nor.loc[k], v[k]) for k in e.index]}).reset_index(drop=True)
 
 

@@ -124,6 +124,13 @@ def p_rango(nor: pd.Series, v: float) -> float:
     return (1 + (nor.abs() >= abs(v)).sum()) / (1 + len(nor))
 
 
+def banda(nor: pd.Series, v: float) -> tuple[float, float]:
+    """Banda de efectos compatibles, la contraparte de p_rango: los θ con los que |v − θ| no supera al mayor |placebo|.
+    Un θ queda fuera de la banda si y solo si p_rango da el mínimo (1/13) bajo θ. Con 12 años normales cubre 12/13."""
+    m = nor.abs().max()
+    return v - m, v + m
+
+
 def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:
     """Por evento, con W̄ = WBAR: efecto sobre el empleo asalariado total (en fracción de b₋₁) y efecto salarial."""
     x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
@@ -139,7 +146,7 @@ def frente_a_placebos(s: pd.Series) -> dict:
 
 def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str) -> list[dict]:
     """Por grupo: empleo asalariado total (estimación principal), empleo y salario de la ventana 1 + W̄ y elasticidad de
-    la ventana. Empleo en fracción de b₋₁; banda = efecto de 2026 menos el máximo y el mínimo de los placebos; p de rango."""
+    la ventana. Empleo en fracción de b₋₁; banda simétrica de `banda`; p de rango."""
     filas = []
     for g in GRUPOS:
         x = res[(res["grupo"] == g) & (res["wbar"] == wbar)]
@@ -147,11 +154,12 @@ def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str
         v = x[x["evento"] == evento].iloc[0]
         rango = lambda c: p_rango(nor[c], v[c])
         pct = lambda n: n / v["bajo_minimo_antes"]
+        bt, bn = banda(nor["total"], v["total"]), banda(nor["neto"], v["neto"])
         filas.append({"variante": variante, "grupo": g, "wbar": wbar, "normales": len(nor),
-                      "empleo_pct": pct(v["total"]), "empleo_pct_bajo": pct(v["total"] - nor["total"].max()),
-                      "empleo_pct_alto": pct(v["total"] - nor["total"].min()), "p_empleo": rango("total"),
-                      "ventana_pct": pct(v["neto"]), "ventana_pct_bajo": pct(v["neto"] - nor["neto"].max()),
-                      "ventana_pct_alto": pct(v["neto"] - nor["neto"].min()), "p_ventana": rango("neto"),
+                      "empleo_pct": pct(v["total"]), "empleo_pct_bajo": pct(bt[0]),
+                      "empleo_pct_alto": pct(bt[1]), "p_empleo": rango("total"),
+                      "ventana_pct": pct(v["neto"]), "ventana_pct_bajo": pct(bn[0]),
+                      "ventana_pct_alto": pct(bn[1]), "p_ventana": rango("neto"),
                       "efecto_salarial": v["efecto_salarial"], "p_salarial": rango("efecto_salarial"),
                       "salarial_min_normales": nor["efecto_salarial"].min(), "salarial_max_normales": nor["efecto_salarial"].max(),
                       "arriba_min_normales": nor["arriba"].min(), "arriba_max_normales": nor["arriba"].max(),

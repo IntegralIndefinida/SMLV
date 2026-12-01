@@ -45,7 +45,7 @@ def main():
     media = pd.concat(cambio.values(), axis=1).mean(axis=1)
     sin, cf = niv[2026] - niv[2025] - media, niv["2026_cf"] - niv[2025] - media
     out = pd.DataFrame({"nivel_2025": niv[2025], "efecto_sin_reponderar": sin, "efecto_composicion_fija": cf,
-                        "banda_baja": cf - placebo.max(axis=1), "banda_alta": cf - placebo.min(axis=1),
+                        "banda_baja": cf - placebo.abs().max(axis=1), "banda_alta": cf + placebo.abs().max(axis=1),
                         "min_placebos": placebo.min(axis=1), "max_placebos": placebo.max(axis=1),
                         "p_sin_reponderar": [m02.p_rango(placebo.loc[k], sin[k]) for k in sin.index],
                         "p_composicion_fija": [m02.p_rango(placebo.loc[k], cf[k]) for k in cf.index]})
