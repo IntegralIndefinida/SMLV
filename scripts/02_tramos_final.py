@@ -235,9 +235,10 @@ def main():
         r, _ = estimar(datos, precios, normales=nor)
         filas += resumir(r, nor, wbar, "2026_cf", nombre)
 
-    # Para leer la prueba del deflactor: crecimiento de los salarios altos frente al IPC y al alza, por año
+    # Para leer la prueba del deflactor: crecimiento de los salarios altos frente al IPC y al alza, por año. 2026 con la
+    # composición educativa de 2025, la misma base del deflactor de la tabla 7 y del resto del artículo
     defl = pd.DataFrame([{"anio": t, "ipc": precios[t] / precios[t - 1] - 1, "alza": SMLV[t] / SMLV[t - 1] - 1,
-                          "p90_formal": p90_formal(datos[t]) / p90_formal(datos[t - 1]) - 1}
+                          "p90_formal": p90_formal(datos["2026_cf" if t == 2026 else t]) / p90_formal(datos[t - 1]) - 1}
                          for t in [*NORMALES, 2026]])
     defl.to_csv(SALIDA / "m2_tramos_final_deflactor.csv", index=False)
 
