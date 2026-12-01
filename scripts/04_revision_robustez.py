@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
+from funciones import celda   # las celdas de funciones.reponderar
 
 ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m02", ruta)
@@ -56,11 +57,6 @@ def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
 def efecto_por_evento(res: pd.DataFrame, grupo="todos") -> pd.Series:
     x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
     return x["total"] / x["bajo_minimo_antes"]
-
-
-def celda(d: pd.DataFrame) -> pd.Series:
-    ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)  # mismos grupos que funciones.reponderar
-    return d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
 
 
 def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:

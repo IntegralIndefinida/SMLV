@@ -73,6 +73,12 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
 
 # ---------- composición educativa ----------
 
+def celda(d: pd.DataFrame) -> pd.Series:
+    """Área × sexo × grupo de edad (15–24, 25–34, 35–44, 45–54, 55 o más): las celdas de `reponderar` y de RR-06 en 04."""
+    ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)
+    return d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
+
+
 def reponderar(d: pd.DataFrame) -> pd.DataFrame:
     """Lleva 2026 a la composición educativa (P3042 exacto) de enero–agosto de 2025 dentro de cada área × sexo × edad.
 
@@ -80,8 +86,7 @@ def reponderar(d: pd.DataFrame) -> pd.DataFrame:
     total de cada área × sexo × edad × mes, de modo que solo cambia la composición educativa.
     """
     d = d.copy()
-    ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)
-    est = d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
+    est = celda(d)
     niv = d["P3042"].fillna(-1).astype(int).astype(str)
 
     def proporcion(m):
