@@ -10,8 +10,8 @@ dane-data), enero–agosto de cada año. El cambio de 2026 se compara con los ca
 2025 y 2026, también por grupo de edad (los de funciones.reponderar) y por área.
 
 Datos: empalme de 2010–2020, GEIH original de 2021 (marco 2005) y marco 2018 desde 2022; 23 áreas, 15 años o más.
-Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022). 2020 y 2021 solo entran en la figura 2; 2010,
-solo como año base.
+Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022). 2020 (sin marzo ni abril, que no traen P6920) y 2021
+solo entran en la figura 2; 2010, solo como año base.
 
 Uso: python scripts/01_series.py
 Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv, m2_salto_educativo.csv

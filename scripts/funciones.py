@@ -50,6 +50,8 @@ def cargar(a: int, zona: str = "23_ciudades") -> pd.DataFrame:
     dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,
               "rural": x["zona"].eq("Rural (centros poblados y disperso)")}[zona]
     x = x[b(dentro) & (x["edad"] >= 15)]
+    if a == 2020:   # marzo y abril (encuesta telefónica) no traen P6920 para el 88 % de los ocupados: no se sabe quién es formal
+        x = x[~x["mes"].isin([3, 4])]
     col = lambda v: pd.to_numeric(x[v], errors="coerce").astype(float) if v in x else pd.Series(np.nan, index=x.index)
     ocupado, desocupado = b(x["ocupado"].eq(1)), b(x["desocupado"].eq(1))
     asal = ocupado & b(col("P6430").isin([1, 2, 3, 8 if a <= 2021 else 7]))

@@ -94,7 +94,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 - La GEIH son cortes transversales repetidos, no un panel.
 - En 2026 la fracción con educación superior sube 2,1 pp ponderada, sin causa identificada (está en consulta con el DANE). Por eso 2026 se pondera con la composición educativa de 2025 (`funciones.reponderar`).
 - En agosto de 2026 el DANE ajustó los factores de expansión por el sismo del 10 de agosto.
-- 2020 no sirve: la encuesta fue telefónica de marzo a julio.
+- 2020 no sirve: la encuesta fue telefónica de marzo a julio. Solo entra en la figura 2, y sin marzo ni abril, que no traen P6920 (cotización a pensión) para el 88 % de los ocupados: `funciones.cargar` los deja fuera.
 
 ## Licencias
 
