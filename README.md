@@ -63,7 +63,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 5.1, asalariados que cubre cada ventana y elección de W̄ | `m2_tramos_final_cobertura.csv`, `m2_tramos_final_derrames.csv` | 02 |
 | § 5.3, cambio por encima de 1,75 mínimos | `m2_tramos_final.csv` (fila `principal`, `todos`: `arriba_pp`, `arriba_min_normales`, `arriba_max_normales`), `m2_tramos_final_cobertura.csv` | 02 |
 | Tabla 1 | `m2_tramos_final.csv` (variante `principal`) | 02 |
-| Tablas 2 y 3, crecimiento real e intervalos de los deciles | `m2_series_jerarquia.csv` | 01 |
+| Tablas 2 y 3, crecimiento real e intervalos de los deciles; en el apéndice, la tabla 2 sin reponderar (variante `original` de 2026) | `m2_series_jerarquia.csv` | 01 |
 | Figura 3, § 6.2, cambio por tramo y bandas de 0,25 | `figuras/articulo_fig1_tramos.png`, `m2_tramos_final_perfil.csv`, `m2_tramos_final_derrames.csv` | 03, 02 |
 | § 6.2, redondeo de los salarios | `m2_redondeo_minimo.csv` | 03 |
 | Tabla 4, resultados según W̄ | `m2_tramos_final_wbar.csv` | 02 |
