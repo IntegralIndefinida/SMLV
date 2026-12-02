@@ -14,7 +14,9 @@ Uso: python scripts/04_revision_robustez.py
 Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
 parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
 m2_rev2_reponderar_ase.csv (solo área × sexo × edad; la principal y la sin reponderar están en m2_tramos_final.csv),
-m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrato)
+m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrato),
+m2_rev4_robustez.csv (RF-12: reponderación simétrica; RF-13: sin agosto y salarios faltantes repartidos por celdas;
+RF-11: contrafactual con el ciclo, con el PIB de `data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02)
 """
 import importlib.util
 from pathlib import Path
@@ -23,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import celda, reponderar   # las celdas de funciones.reponderar
+from funciones import INSUMOS, celda, reponderar   # las celdas de funciones.reponderar
 
 ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
 spec = importlib.util.spec_from_file_location("m02", ruta)
@@ -53,6 +55,20 @@ def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
             "razon_minimo_mediana_formal": m02.SMLV[2025] / mediana(d[con & asal_f]),
             "bajo_minimo_2025": w[con & (s < m02.SMLV[2025])].sum() / w[con].sum(),
             "bajo_minimo_2026": w[con & (s * inflacion < m02.SMLV[2026])].sum() / w[con].sum()}
+
+
+def pib_ene_sep() -> pd.Series:
+    """Crecimiento del PIB de enero–septiembre frente al mismo periodo del año anterior, por año (DANE, PIB trimestral,
+    series encadenadas de volumen, datos originales; anexo del tercer trimestre de 2026, cuadro 1)."""
+    d = pd.read_excel(INSUMOS / "anex-ProduccionConstantes-IIItrim2026.xlsx", "Cuadro 1", header=None)
+    anio = pd.to_numeric(d.iloc[11, 3:].astype(str).str.extract(r"(\d{4})")[0], errors="coerce").ffill().astype(int)
+    tri = d.iloc[12, 3:].astype(str).str.strip()
+    fila = d.index[d[2].astype(str).str.strip().eq("Producto Interno Bruto")][0]
+    pib = pd.Series(d.iloc[fila, 3:].astype(float).to_numpy(), index=[anio.to_numpy(), tri.to_numpy()])
+    pib = pib[pib.index.get_level_values(1).isin(["I", "II", "III"])]
+    assert (pib.groupby(level=0).size().loc[2010:2026] == 3).all(), "faltan trimestres del PIB"
+    q = pib.groupby(level=0).sum()
+    return q / q.shift() - 1
 
 
 def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
@@ -137,6 +153,73 @@ def main():
     rr_e = pd.DataFrame(filas_e)
     rr_e.to_csv(SALIDA / "m2_rev3_reponderar_estrato.csv", index=False)
 
+    # RF-12: reponderación simétrica. Cada año t (los normales y 2026) va a la composición educativa de t − 1, así el
+    # contrafactual también pierde la deriva educativa normal. En 3 niveles (`educ`) porque P3042 empieza en 2022: se
+    # compara con la variante «educación en 3 niveles» de arriba, que solo repondera 2026.
+    sup = lambda d: np.average(m02.b(d["educ"].eq("superior")), weights=d["fex"])
+    post = {}
+    for t in [*NOR, 2026]:
+        par = pd.concat([base[t - 1], base[t]], ignore_index=True)
+        rep = reponderar(par, nivel=par["educ"].astype(str), anio=t)
+        post[t] = rep[rep["anio"] == t].reset_index(drop=True)
+        assert np.allclose(post[t].groupby("mes")["fex"].sum(), base[t].groupby("mes")["fex"].sum())
+        ene_sep = lambda d: d[d["mes"].isin(m02.MESES_2026)]
+        assert abs(sup(ene_sep(post[t])) - sup(ene_sep(base[t - 1]))) < 0.005, f"{t} no quedó con la educación de {t - 1}"
+    res_s, _ = m02.estimar({**base, "2026_cf": post[2026]}, precios,
+                           post={**base, **{t: post[t] for t in NOR}, "2026_cf": post[2026]})
+    filas_4 = m02.resumir(res_s, NOR, WBAR, "2026_cf", "reponderación simétrica (educación en 3 niveles)")
+
+    # RF-13a: sin agosto en ningún año (en 2026 el DANE ajustó los factores de agosto por el sismo). El deflactor sigue
+    # siendo el IPC de enero–agosto aunque falten los salarios de julio: cambia en centésimas
+    sin_ago = {a: v[v["mes"] != 8].reset_index(drop=True) for a, v in base.items()}
+    res_a, _ = m02.estimar(m02.con_composicion_fija(sin_ago), precios)
+    filas_4 += m02.resumir(res_a, NOR, WBAR, "2026_cf", "sin agosto")
+
+    # RF-13b: los asalariados sin salario reportado pasan su peso a los que sí lo reportan en su celda (área × sexo ×
+    # edad × educación × formalidad × mes), en lugar de repartirse en proporción dentro de cada grupo como en 02
+    def por_celdas(d):
+        d = d.copy()
+        asal = m02.b(d["asalariado"])
+        con = asal & d["salario"].notna().to_numpy()
+        c = celda(d) + "|" + d["educ"].astype(str) + "|" + d["asal_formal"].astype(str) + "|" + d["mes"].astype(str)
+        tot = d["fex"].where(asal, 0.0).groupby(c).transform("sum")
+        resp = d["fex"].where(con, 0.0).groupby(c).transform("sum")
+        hay = (resp > 0).to_numpy()   # en una celda sin nadie que reporte, 02 los sigue repartiendo en proporción
+        d["fex"] = np.where(con & hay, d["fex"] * tot / resp.where(resp > 0), np.where(asal & ~con & hay, 0.0, d["fex"]))
+        return d
+    rc = {a: por_celdas(v) for a, v in base.items()}
+    assert all(np.allclose(rc[a].groupby("mes")["fex"].sum(), base[a].groupby("mes")["fex"].sum()) for a in rc)
+    res_c, _ = m02.estimar(m02.con_composicion_fija(rc), precios)
+    filas_4 += m02.resumir(res_c, NOR, WBAR, "2026_cf", "sin salario repartido por celdas")
+    resto_sin = {a: m02.tramos(v, 1.0, 1.0).attrs["sin_salario"] for a, v in rc.items()}
+
+    # RF-11: contrafactual con el ciclo. En lugar del cambio medio de los años normales, una recta del cambio del empleo
+    # asalariado total sobre el crecimiento del PIB de enero–septiembre, ajustada con los años normales (para cada falso
+    # 2026, con los otros once). Con grado 0 la recta es la media y reproduce la especificación principal.
+    pib = pib_ene_sep()
+    perfil = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv").astype({"evento": str})
+    t1 = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante == 'principal'").set_index("grupo")
+    nor = [str(n) for n in NOR]
+    x = lambda ev: pib[2026 if ev == "2026_cf" else int(ev)]
+
+    def con_recta(c, grado):
+        def resid(ev):
+            otros = [n for n in nor if n != ev]
+            return c[ev] - np.polyval(np.polyfit([x(n) for n in otros], c[otros], grado), x(ev))
+        return pd.Series({ev: resid(ev) for ev in [*nor, "2026_cf"]})
+    for g in m02.GRUPOS:
+        c = perfil[perfil["grupo"] == g].groupby("evento")["cambio_bruto"].sum()
+        b1 = t1.loc[g, "total_asalariados_pp"] / t1.loc[g, "empleo_pct"]   # b₋₁ de la especificación principal
+        assert np.isclose(con_recta(c, 0)["2026_cf"] / b1, t1.loc[g, "empleo_pct"])
+        e = con_recta(c, 1)
+        lo, hi = m02.banda(e[nor], e["2026_cf"])
+        filas_4.append({"variante": "contrafactual con el ciclo (PIB de enero–septiembre)", "grupo": g, "wbar": WBAR,
+                        "normales": len(nor), "empleo_pct": e["2026_cf"] / b1, "empleo_pct_bajo": lo / b1,
+                        "empleo_pct_alto": hi / b1, "p_empleo": m02.p_rango(e[nor], e["2026_cf"]),
+                        "total_asalariados_pp": e["2026_cf"]})
+    rr4 = pd.DataFrame(filas_4)
+    rr4.to_csv(SALIDA / "m2_rev4_robustez.csv", index=False)
+
     pd.set_option("display.width", 220)
     print(k.round(3).to_string(index=False))
     print(pd.DataFrame(filas).round(3).to_string(index=False))
@@ -149,6 +232,10 @@ def main():
                 "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
     print(rr_e[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
                 "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
+    print(rr4[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
+               "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
+    print("sin salario después del reparto por celdas:", {a: round(s, 4) for a, s in resto_sin.items()})
+    print("PIB, enero–septiembre (%):", (pib.loc[[*NOR, 2026]] * 100).round(2).to_dict())
 
 
 if __name__ == "__main__":

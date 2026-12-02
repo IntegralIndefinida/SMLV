@@ -88,13 +88,16 @@ def celda(d: pd.DataFrame) -> pd.Series:
     return d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
 
 
-def reponderar(d: pd.DataFrame, nivel: pd.Series | None = None) -> pd.DataFrame:
-    """Lleva 2026 a la composición educativa (P3042 exacto) de enero–septiembre de 2025 dentro de cada área × sexo × edad.
+def reponderar(d: pd.DataFrame, nivel: pd.Series | None = None, anio: int = 2026) -> pd.DataFrame:
+    """Lleva enero–septiembre de 2026 a la composición educativa (P3042 exacto) de enero–septiembre de 2025 dentro de
+    cada área × sexo × edad.
 
     En enero de 2026 salta la fracción con educación superior sin causa documentada (§ 4.3 del artículo). Conserva el
     total de cada área × sexo × edad × mes, de modo que solo cambia la composición educativa.
 
     nivel: otra clasificación en lugar de P3042, alineada con d (04 la usa para reponderar también por estrato).
+    anio: el año que se lleva a la composición del anterior (04 repondera así cada año normal; P3042 solo existe desde
+    2022, así que antes hay que pasar `nivel`).
     """
     d = d.copy()
     est = celda(d)
@@ -105,7 +108,7 @@ def reponderar(d: pd.DataFrame, nivel: pd.Series | None = None) -> pd.DataFrame:
         return n / n.groupby(level=0).transform("sum")
 
     d["fex"] = d["fex"].astype(float)
-    m, ref = d["anio"] == 2026, (d["anio"] == 2025) & d["mes"].isin(MESES_2026)
+    m, ref = (d["anio"] == anio) & d["mes"].isin(MESES_2026), (d["anio"] == anio - 1) & d["mes"].isin(MESES_2026)
     razon = (proporcion(ref) / proporcion(m)).replace([np.inf, -np.inf], np.nan)
     claves = pd.MultiIndex.from_arrays([est[m], niv[m]])
     factor = pd.Series(razon.reindex(claves).to_numpy(), index=d.index[m]).fillna(1.0)

@@ -1,6 +1,7 @@
 # Microdatos y bases derivadas: se descargan o regeneran (ver README)
 /data/*
 !/data/anex-IPC-Indices-sep2026.xlsx
+!/data/anex-ProduccionConstantes-IIItrim2026.xlsx
 # Notas locales y copias en Word
 CLAUDE.md
 *.docx

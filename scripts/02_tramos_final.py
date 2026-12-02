@@ -90,8 +90,9 @@ def p90_formal(d: pd.DataFrame) -> float:
     return cuantil(x["salario"].to_numpy(), x["fex"].to_numpy(), 0.9)
 
 
-def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc"):
-    """Estadísticos por evento, grupo y W̄ de la rejilla GRID, con el contrafactual y el deflactor dados."""
+def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc", post: dict | None = None):
+    """Estadísticos por evento, grupo y W̄ de la rejilla GRID, con el contrafactual y el deflactor dados.
+    post: datos del año t de cada evento, si difieren de los del año t como base del evento t + 1 (04 los repondera)."""
     bordes = BORDES
     eventos = {t: (t - 1, t) for t in [*normales, 2026]}
     eventos["2026_cf"] = (2025, "2026_cf")
@@ -100,7 +101,7 @@ def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc"):
         t = 2026 if ev == "2026_cf" else ev
         f = precios[t] / precios[t - 1] if deflactor == "ipc" else p90_formal(datos[a1]) / p90_formal(datos[a0])
         niveles[(ev, "pre")] = tramos(datos[a0], f, SMLV[t])
-        niveles[(ev, "post")] = tramos(datos[a1], 1.0, SMLV[t])
+        niveles[(ev, "post")] = tramos((post or datos)[a1], 1.0, SMLV[t])
     resumen, perfil = [], []
     for g in GRUPOS:
         cambios = {ev: niveles[(ev, "post")].query("grupo == @g")["empleos"].to_numpy()
