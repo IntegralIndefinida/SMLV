@@ -74,7 +74,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 7, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
 | § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
 | § 6.1, acumulación en el tramo del nuevo mínimo (asalariados informales y cuenta propia) | `m2_faro_acumulacion.csv` | 08 |
-| Tabla 8, § 6.7, § 6.3 y § 6.5, estados de la población (adónde fueron los empleos) | `m2_estados.csv`, `m2_estados_diferencia.csv` | 08 |
+| Tabla 8, § 6.7, § 6.3 y § 6.5, estados de la población (adónde fueron los empleos) y ocupación total (fila `ocupados`) | `m2_estados.csv`, `m2_estados_diferencia.csv` | 08 |
 | Tabla 9, § 6.8, predicciones previas frente a la banda y mordida del alza | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` | 07 |
 | § 6.7, § 7 y apéndice, otros márgenes | `m2_series_cambios.csv`; contratados de 2022–2026 en `m2_series_niveles.csv` | 01 |
 
@@ -91,7 +91,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `05_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades | `m2_zonas*.csv` |
 | `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026 | `m2_ocupados_en_minimo.csv` |
 | `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` |
-| `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_faro_cuenta_propia*.csv` |
+| `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) y la ocupación total frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_faro_cuenta_propia*.csv` |
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
 | `ejecutar.py` | Corre 01 a 09 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |

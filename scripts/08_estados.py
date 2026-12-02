@@ -7,7 +7,7 @@ trabajadores sin remuneración y demás), desempleo e inactividad. El efecto de 
 a 2025 (2026 con la composición educativa de 2025) menos el cambio medio de los 12 años normales, en fracción de la
 población; cada año normal es un falso 2026 frente al promedio de los otros once, y la banda y el p salen de ellos como
 en 02. Como los estados suman uno, los efectos suman cero. Se repite en Bogotá y en las otras 22 ciudades, con la
-diferencia entre las dos frente a la de los falsos 2026.
+diferencia entre las dos frente a la de los falsos 2026. La fila «ocupados» suma los cuatro estados de ocupados.
 
 Efecto faro: el estimador de 02 con los cuenta propia en lugar de los asalariados y su ingreso laboral (INGLABO) en
 lugar del salario; formales son los que cotizan a pensión o están pensionados. Los que no reportan ingreso o reportan
@@ -32,6 +32,7 @@ m02 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m02)
 b, NOR = m02.b, [str(n) for n in m02.NORMALES]
 BOGOTA = 11
+OCUPADOS = ["asal_formal", "asal_informal", "cuenta_propia", "otros_ocupados"]
 
 
 def estados(d: pd.DataFrame) -> pd.Series:
@@ -51,6 +52,7 @@ def efectos(datos: dict) -> pd.DataFrame:
     normales, cada uno frente al promedio de los otros once). Columna «nivel_2025»: niveles antes del alza."""
     niv = {k: estados(v) for k, v in datos.items()}
     assert all(np.isclose(s.sum(), 1) for s in niv.values()), "los estados no suman la población"
+    niv = {k: pd.concat([s, pd.Series({"ocupados": s[OCUPADOS].sum()})]) for k, s in niv.items()}   # fila total (RF-07)
     cambio = {str(t): niv[t] - niv[t - 1] for t in m02.NORMALES} | {"2026_cf": niv["2026_cf"] - niv[2025]}
     e = pd.DataFrame({ev: c - pd.concat([cambio[n] for n in NOR if n != ev], axis=1).mean(axis=1)
                       for ev, c in cambio.items()})
@@ -90,7 +92,7 @@ def main():
     e23 = zonas["23 ciudades"]["2026_cf"]
     assert np.isclose(e23["asal_formal"], t1.loc["formal", "total_asalariados_pp"])
     assert np.isclose(e23["asal_formal"] + e23["asal_informal"], t1.loc["todos", "total_asalariados_pp"])
-    assert all(np.isclose(z[["2026_cf", *NOR]].sum(), 0).all() for z in zonas.values())
+    assert all(np.isclose(z.drop("ocupados")[["2026_cf", *NOR]].sum(), 0).all() for z in zonas.values())
 
     # Efecto faro en los cuenta propia
     cp = {k: como_cuenta_propia(v) for k, v in datos.items()}
