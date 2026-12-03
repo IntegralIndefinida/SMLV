@@ -17,7 +17,9 @@ Uso: python scripts/08_estados.py   (después de 02)
 Salidas: output/m2_estados.csv (efecto por zona y estado, con banda y p), m2_estados_diferencia.csv (Bogotá menos las
 otras 22 ciudades), m2_faro_cuenta_propia.csv (resumen de 02 para los cuenta propia, en cada W̄ de la rejilla) y
 m2_faro_cuenta_propia_perfil.csv (cambio de los cuenta propia por bandas de 0,25 mínimos, en fracción de la población)
-y m2_faro_acumulacion.csv (acumulación de asalariados informales y cuenta propia en el tramo del nuevo mínimo)
+y m2_faro_acumulacion.csv (acumulación de asalariados informales y cuenta propia en el tramo del nuevo mínimo),
+m2_estados_eventos.csv (efecto de cada estado en cada falso 2026, 23 ciudades) y m2_empleos.csv (efectos de la tabla 1
+y la predicción de Flórez et al. para febrero–septiembre en número de empleos)
 """
 import importlib.util
 from pathlib import Path
@@ -94,6 +96,19 @@ def main():
     assert np.isclose(e23["asal_formal"] + e23["asal_informal"], t1.loc["todos", "total_asalariados_pp"])
     assert all(np.isclose(z.drop("ocupados")[["2026_cf", *NOR]].sum(), 0).all() for z in zonas.values())
 
+    # § 6.3, § 7 y § 9 (RF-02): efectos en número de empleos, con la población de 15 años o más de las 23 ciudades en
+    # febrero–septiembre de 2025 (promedio mensual). Fracción de b₋₁ × b₋₁ (fracción de la población) × población.
+    d25 = datos[2025][b(datos[2025]["mes"].isin(m02.MESES))]
+    pob = d25["fex"].sum() / d25["mes"].nunique()
+    b1 = t1["total_asalariados_pp"] / t1["empleo_pct"]
+    pred = pd.read_csv(SALIDA / "m2_predicciones.csv")
+    fl = pred[pred["fuente"].eq("Flórez et al. (2022)") & pred["horizonte"].eq("febrero–septiembre")].squeeze()
+    filas_emp = [(g, c, t1.loc[g, c]) for g in m02.GRUPOS for c in ("empleo_pct", "empleo_pct_bajo", "empleo_pct_alto")]
+    filas_emp += [("formal", "Flórez et al. (2022), febrero–septiembre, baja", fl["prediccion_baja"]),
+                  ("formal", "Flórez et al. (2022), febrero–septiembre, alta", fl["prediccion_alta"])]
+    empleos = pd.DataFrame([{"grupo": g, "concepto": c, "fraccion_b1": v, "empleos": v * b1[g] * pob} for g, c, v in filas_emp])
+    empleos["poblacion_15_mas"], empleos["b1_empleos"] = pob, empleos["grupo"].map(b1 * pob)
+
     # Efecto faro en los cuenta propia
     cp = {k: como_cuenta_propia(v) for k, v in datos.items()}
     res, perfil = m02.estimar(cp, precios)
@@ -140,6 +155,9 @@ def main():
     assert np.isclose(faro.query("grupo == 'todos'")["total_asalariados_pp"].iloc[0], e23["cuenta_propia"])
 
     tabla.to_csv(SALIDA / "m2_estados.csv", index=False)
+    # § 5.3 (RF-11): cada año normal como falso 2026, para comparar con 2014 y 2018, también electorales
+    zonas["23 ciudades"].drop(columns="nivel_2025").rename_axis("estado").to_csv(SALIDA / "m2_estados_eventos.csv")
+    empleos.to_csv(SALIDA / "m2_empleos.csv", index=False)
     dif.to_csv(SALIDA / "m2_estados_diferencia.csv", index=False)
     faro.to_csv(SALIDA / "m2_faro_cuenta_propia.csv", index=False)
     der.to_csv(SALIDA / "m2_faro_cuenta_propia_perfil.csv", index=False)
@@ -154,6 +172,8 @@ def main():
     print(faro[cols].round(3).to_string(index=False))
     print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
     print(acum.assign(**{c: acum[c] * 100 for c in ("efecto_pp", "min_placebos", "max_placebos")}).round(2).to_string(index=False))
+    print(empleos.round(4).to_string(index=False))
+    print(zonas["23 ciudades"].loc[["cuenta_propia", "ocupados"], [*NOR, "2026_cf"]].mul(100).round(2).to_string())
 
 
 if __name__ == "__main__":
