@@ -26,7 +26,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
 
 `borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a septiembre, descargada entre octubre y noviembre de 2026 (septiembre, el 30 de noviembre). Todas las comparaciones usan los mismos meses en cada año: febrero–septiembre para los salarios (la encuesta pregunta el del mes anterior) y enero–septiembre para los indicadores en niveles. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
 
-**Insumo incluido.** `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `funciones.ipc` (deflactor de los tramos y de los deciles) y `funciones.inflacion_dic` (alza real de la figura 1). `data/anex-ProduccionConstantes-IIItrim2026.xlsx`: anexo del PIB trimestral del DANE (tercer trimestre de 2026, actualizado el 17 de noviembre de 2026; series encadenadas de volumen). Lo lee `04_revision_robustez.pib_ene_sep` (contrafactual con el ciclo de la tabla 7).
+**Insumo incluido.** `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `funciones.ipc` (deflactor de los tramos y de los deciles) y `funciones.inflacion_dic` (alza real de la figura 1). `data/anex-ProduccionConstantes-IIItrim2026.xlsx`: anexo del PIB trimestral del DANE (tercer trimestre de 2026, actualizado el 17 de noviembre de 2026; series encadenadas de volumen). Lo lee `04_revision_robustez.pib_ene_sep` (§ 5.3 y contrafactual con el ciclo de la tabla 7).
 
 ## Entorno
 
@@ -63,7 +63,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 5.1, asalariados que cubre cada ventana y elección de W̄ | `m2_tramos_final_cobertura.csv`, `m2_tramos_final_derrames.csv` | 02 |
 | § 5.3, cambio por encima de 1,75 mínimos | `m2_tramos_final.csv` (fila `principal`, `todos`: `arriba_pp`, `arriba_min_normales`, `arriba_max_normales`), `m2_tramos_final_cobertura.csv` | 02 |
 | Tabla 1 | `m2_tramos_final.csv` (variante `principal`) | 02 |
-| Tablas 2 y 3, crecimiento real e intervalos de los deciles; en el apéndice, la tabla 2 sin reponderar (variante `original` de 2026) | `m2_series_jerarquia.csv` | 01 |
+| Tablas 2 y 3, crecimiento real e intervalos de los deciles; tabla A2 del apéndice, la tabla 2 sin reponderar (variante `original` de 2026) | `m2_series_jerarquia.csv` | 01 |
 | Figura 3, § 6.2, cambio por tramo y bandas de 0,25 | `figuras/articulo_fig1_tramos.png`, `m2_tramos_final_perfil.csv`, `m2_tramos_final_derrames.csv` | 03, 02 |
 | § 6.2, redondeo de los salarios | `m2_redondeo_minimo.csv` | 03 |
 | Tabla 4, resultados según W̄ | `m2_tramos_final_wbar.csv` | 02 |
@@ -71,7 +71,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Tabla 6, § 6.5, Bogotá y las otras 22 ciudades | `m2_rev_bogota_descriptivos.csv`, `m2_rev_bogota_resumen.csv`, `m2_rev_bogota.csv` | 04 |
 | Tabla 7, § 6.6, robustez | `m2_tramos_final.csv`, `m2_rev_bogota_resumen.csv` (variante `resto`: sin Bogotá), `m2_rev_sin_comercio.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv`, `m2_rev4_robustez.csv` (reponderación simétrica, sin agosto, salarios faltantes repartidos por celdas y contrafactual con el ciclo) | 02, 04 |
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
-| § 7, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
+| § 7 y tabla A3 del apéndice, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
 | § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
 | § 6.1, acumulación en el tramo del nuevo mínimo (asalariados informales y cuenta propia) | `m2_faro_acumulacion.csv` | 08 |
 | Tabla 8, § 6.7, § 6.3 y § 6.5, estados de la población (adónde fueron los empleos) y ocupación total (fila `ocupados`) | `m2_estados.csv`, `m2_estados_diferencia.csv` | 08 |
