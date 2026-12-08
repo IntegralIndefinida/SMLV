@@ -1,4 +1,4 @@
-"""Corre en orden todos los scripts del artículo y guarda la salida de consola de 01 y 02 en output/.
+"""Corre en orden todos los scripts del artículo (01 a 10) y guarda la salida de consola de 01 y 02 en output/.
 
 Requiere la GEIH en data/GEIH/ y el entorno de requirements.lock (ver README). Cada script corre en su propio
 proceso, así que la memoria se libera entre uno y otro.
@@ -13,12 +13,12 @@ AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI.parent / "output"
 # 03 lee las salidas de 01 y 02; 04, 05, 07, 08 y 09 importan 02
 ORDEN = ["01_series", "02_tramos_final", "03_figuras_articulo", "04_revision_robustez", "05_tramos_zonas",
-         "06_ocupados_en_minimo", "07_predicciones", "08_estados", "09_balance"]
+         "06_ocupados_en_minimo", "07_predicciones", "08_estados", "09_balance", "10_razones"]
 LOGS = {"01_series": "m2_series_log.txt", "02_tramos_final": "m2_tramos_final_log.txt"}   # § 4.1 cita el de 01
 
 
 def main():
-    assert sorted(ORDEN) == sorted(p.stem for p in AQUI.glob("0*.py")), "ORDEN no cubre todos los scripts numerados"
+    assert sorted(ORDEN) == sorted(p.stem for p in AQUI.glob("[0-9][0-9]_*.py")), "ORDEN no cubre todos los scripts numerados"
     for s in ORDEN:
         print(f"== scripts/{s}", flush=True)
         p = subprocess.Popen([sys.executable, str(AQUI / f"{s}.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

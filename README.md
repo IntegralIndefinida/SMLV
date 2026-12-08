@@ -43,7 +43,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
 ## Ejecución
 
 ```bash
-python scripts/ejecutar.py       # 01 a 09, en ese orden
+python scripts/ejecutar.py       # 01 a 10, en ese orden
 ```
 
 Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. 03 lee las salidas de 01 y 02, y 07 y 08 la de 02, así que van después de ellos. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` su salida de consola de 01 (`m2_series_log.txt`) y 02 (`m2_tramos_final_log.txt`).
@@ -78,6 +78,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 6.3, § 7 y § 9, efectos en número de empleos | `m2_empleos.csv` | 08 |
 | § 5.3, cuenta propia en 2014 y 2018 (años electorales) | `m2_estados_eventos.csv` | 08 |
 | Tabla 9, § 6.8, predicciones previas frente a la banda y mordida del alza | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` | 07 |
+| § 5.2 y todo el artículo, razón con el mayor año normal de cada efecto | `m2_razones.csv` (archivo de origen, fila y medida) | 10 |
 | § 6.7, § 7 y apéndice, otros márgenes | `m2_series_cambios.csv`; contratados de 2022–2026 en `m2_series_niveles.csv` | 01 |
 
 ## Scripts
@@ -96,7 +97,8 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) y la ocupación total frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_faro_cuenta_propia*.csv` |
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
-| `ejecutar.py` | Corre 01 a 09 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
+| `10_razones.py` | Razón con el mayor año normal de cada efecto (\|efecto de 2026\| / mayor \|falso 2026\|), que el artículo reporta en lugar del valor p de rango; comprueba que la razón pasa de 1 solo cuando el p es el mínimo | `m2_razones.csv` |
+| `ejecutar.py` | Corre 01 a 10 en orden y guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
 
