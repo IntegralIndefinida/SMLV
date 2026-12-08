@@ -1,7 +1,7 @@
 """§ 1 del artículo: qué parte de los ocupados del país gana el salario mínimo.
 
-Ocupados de 15 años o más de todo el país (las 23 ciudades, las demás cabeceras y la zona rural), febrero–diciembre
-(febrero–septiembre en 2026), porque la encuesta pregunta el ingreso del mes anterior. Gana el mínimo quien tiene un
+Ocupados de 15 años o más de todo el país (las 23 ciudades, las demás cabeceras y la zona rural), febrero–septiembre,
+porque la encuesta pregunta el ingreso del mes anterior. Gana el mínimo quien tiene un
 ingreso laboral (INGLABO) entre 95 % y 105 % del mínimo de su año; los que no reportan ingreso se reparten como los
 que sí.
 
@@ -14,14 +14,14 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, TOL, ZONAS, b, cargar
+from funciones import MESES, SMLV, TOL, ZONAS, b, cargar
 
 
 def fila(a: int) -> dict:
     zonas = [cargar(a, z) for z in ZONAS]
     assert all(len(z) for z in zonas), f"alguna zona de {a} quedó vacía"
     d = pd.concat(zonas, ignore_index=True)
-    d = d[b(d["estado"].isin(["formal", "informal"])) & (d["mes"] >= 2)]
+    d = d[b(d["estado"].isin(["formal", "informal"])) & b(d["mes"].isin(MESES))]
     con = d["INGLABO"].notna().to_numpy()
     gana = d["INGLABO"].between((1 - TOL) * SMLV[a], (1 + TOL) * SMLV[a]).to_numpy()
     w = d["fex"].to_numpy()

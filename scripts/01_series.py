@@ -6,7 +6,7 @@ oficial del DANE usa preguntas que solo existen desde 2022. Los indicadores, las
 de funciones.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apéndice del artículo.
 
 § 4.3: fracción ponderada de la población de 15 años o más con educación superior (educación armonizada de
-dane-data), enero–septiembre de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
+dane-data), febrero–septiembre de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
 2025 y 2026, también por grupo de edad (los de funciones.reponderar) y por área.
 
 Datos: empalme de 2010–2020, GEIH original de 2021 (marco 2005) y marco 2018 desde 2022; 23 áreas, 15 años o más.
@@ -45,7 +45,7 @@ def deciles(d: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
 
 
 def fracciones(d: pd.DataFrame, a: int) -> pd.DataFrame:
-    d = d[d["mes"].between(1, 9)]
+    d = d[d["mes"].isin(funciones.MESES)]
     x = pd.DataFrame({"total": "todas", "edad": pd.cut(d["edad"], EDADES[0], labels=EDADES[1]).astype(str),
                       "area": d["area"].astype(str), "fex": d["fex"], "sup": d["fex"] * b(d["educ"].eq("superior"))})
     dims = ["total"] + (["edad", "area"] if a >= 2025 else [])
@@ -93,7 +93,8 @@ def main():
             guardados[a] = d
         if a not in (2020, 2021):                     # § 4.3 compara con los años normales
             salto.append(fracciones(d, a))
-        print(a, len(d), "personas-mes;", round(d["fex"].sum() / d["mes"].nunique() / 1e6, 2), "millones", flush=True)
+        v = d[d["mes"].isin(funciones.MESES)]       # § 4.1: registros y población de febrero–septiembre
+        print(a, len(v), "personas-mes;", round(v["fex"].sum() / v["mes"].nunique() / 1e6, 2), "millones", flush=True)
 
     # 2026 con la composición educativa de 2025 (en 2026 salta la fracción con educación superior)
     rep = reponderar(pd.concat([guardados[2025], guardados[2026]], ignore_index=True))
