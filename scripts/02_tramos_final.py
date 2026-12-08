@@ -66,8 +66,8 @@ def estadisticos(e: pd.DataFrame, pre: pd.DataFrame, cf_crec: dict, crec: dict) 
     """e: cambio en exceso sobre el contrafactual por tramo; pre: niveles por tramo antes del alza, del mismo grupo."""
     filas = []
     for w in GRID:
-        abajo, ventana = e["tramo"] < 1, e["tramo"] < 1 + w
-        neto = e.loc[abajo, "cambio"].sum() + e.loc[~abajo & ventana, "cambio"].sum()   # faltantes + exceso
+        ventana = e["tramo"] < 1 + w
+        neto = e.loc[ventana, "cambio"].sum()   # faltantes bajo el mínimo + exceso hasta 1 + W̄
         filas.append({"wbar": w, "neto": neto, "total": e["cambio"].sum(), "arriba": e.loc[~ventana, "cambio"].sum(),
                       "bajo_minimo_antes": pre.loc[pre["tramo"] < 1, "empleos"].sum(),
                       "efecto_salarial": crec[w] - cf_crec[w]})
