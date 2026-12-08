@@ -80,7 +80,8 @@ def figura_tramos(tx: dict):
     ax.xaxis.set_major_formatter(ejes(tx))
     ax.yaxis.set_major_formatter(ejes(tx))
     fig.tight_layout()
-    fig.savefig(FIG / f"articulo_fig1_tramos{tx['sufijo']}.png", dpi=200)
+    for ext in ("png", "pdf"):  # el PDF (vectorial) es el que usa la versión en LaTeX de SSRN
+        fig.savefig(FIG / f"articulo_fig1_tramos{tx['sufijo']}.{ext}", dpi=200)
     plt.close(fig)
 
 
@@ -103,7 +104,8 @@ def figura_alzas(tx: dict):
     ax.yaxis.set_major_formatter(ejes(tx))
     ax.legend(frameon=False, loc="upper left", fontsize=8.5)
     fig.tight_layout()
-    fig.savefig(FIG / f"articulo_fig_alzas{tx['sufijo']}.png", dpi=200)
+    for ext in ("png", "pdf"):  # el PDF (vectorial) es el que usa la versión en LaTeX de SSRN
+        fig.savefig(FIG / f"articulo_fig_alzas{tx['sufijo']}.{ext}", dpi=200)
     plt.close(fig)
 
 
@@ -128,7 +130,8 @@ def figura_en_minimo(tx: dict):
     ax.yaxis.set_major_formatter(ejes(tx))
     ax.legend(frameon=False, loc="lower left", fontsize=8.5)
     fig.tight_layout()
-    fig.savefig(FIG / f"articulo_fig_en_minimo{tx['sufijo']}.png", dpi=200)
+    for ext in ("png", "pdf"):  # el PDF (vectorial) es el que usa la versión en LaTeX de SSRN
+        fig.savefig(FIG / f"articulo_fig_en_minimo{tx['sufijo']}.{ext}", dpi=200)
     plt.close(fig)
 
 
