@@ -135,11 +135,19 @@ def p_rango(nor: pd.Series, v: float) -> float:
     return (1 + (nor.abs() >= abs(v)).sum()) / (1 + len(nor))
 
 
-def banda(nor: pd.Series, v: float) -> tuple[float, float]:
+def banda(nor: pd.Series | pd.DataFrame, v):
     """Banda de efectos compatibles, la contraparte de p_rango: los θ con los que |v − θ| no supera al mayor |placebo|.
-    Un θ queda fuera de la banda si y solo si p_rango da el mínimo (1/13) bajo θ. Con 12 años normales cubre 12/13."""
-    m = nor.abs().max()
+    Un θ queda fuera de la banda si y solo si p_rango da el mínimo (1/13) bajo θ. Con 12 años normales cubre 12/13.
+    nor también puede ser una tabla con una fila por medida y una columna por año normal (v, una Series por medida)."""
+    m = nor.abs().max(axis=nor.ndim - 1)
     return v - m, v + m
+
+
+def contra_normales(cambio: pd.DataFrame) -> pd.DataFrame:
+    """cambio: una fila por medida y una columna por evento (los años normales como texto, 2026 y 2026_cf). Resta a cada
+    evento el cambio medio de los años normales sin él: cada año normal es un falso 2026 frente a los otros once."""
+    nor = [str(n) for n in NORMALES]
+    return pd.DataFrame({ev: c - cambio[[n for n in nor if n != ev]].mean(axis=1) for ev, c in cambio.items()})
 
 
 def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:

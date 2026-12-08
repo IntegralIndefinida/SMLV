@@ -52,17 +52,16 @@ def efectos(datos: dict) -> pd.DataFrame:
     niv = {k: estados(v) for k, v in datos.items()}
     assert all(np.isclose(s.sum(), 1) for s in niv.values()), "los estados no suman la población"
     niv = {k: pd.concat([s, pd.Series({"ocupados": s[OCUPADOS].sum()})]) for k, s in niv.items()}   # fila total (RF-07)
-    cambio = {str(t): niv[t] - niv[t - 1] for t in m02.NORMALES} | {"2026_cf": niv["2026_cf"] - niv[2025]}
-    e = pd.DataFrame({ev: c - pd.concat([cambio[n] for n in NOR if n != ev], axis=1).mean(axis=1)
-                      for ev, c in cambio.items()})
-    return e.assign(nivel_2025=niv[2025])
+    cambio = pd.DataFrame({str(t): niv[t] - niv[t - 1] for t in m02.NORMALES} | {"2026_cf": niv["2026_cf"] - niv[2025]})
+    return m02.contra_normales(cambio).assign(nivel_2025=niv[2025])
 
 
 def resumen(e: pd.DataFrame, zona: str) -> pd.DataFrame:
-    """Efecto de 2026, banda simétrica (efecto ± el mayor |placebo|, como `m02.banda`) y p de rango, por estado."""
+    """Efecto de 2026, banda simétrica (`m02.banda`: efecto ± el mayor |placebo|) y p de rango, por estado."""
     nor, v = e[NOR], e["2026_cf"]
+    baja, alta = m02.banda(nor, v)
     return pd.DataFrame({"zona": zona, "estado": e.index, "nivel_2025": e["nivel_2025"], "efecto": v,
-                         "banda_baja": v - nor.abs().max(axis=1), "banda_alta": v + nor.abs().max(axis=1),
+                         "banda_baja": baja, "banda_alta": alta,
                          "p": [m02.p_rango(nor.loc[k], v[k]) for k in e.index]}).reset_index(drop=True)
 
 
