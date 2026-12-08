@@ -130,6 +130,8 @@ def ipc() -> pd.Series:
     x = pd.read_excel(INSUMOS / "anex-IPC-Indices-sep2026.xlsx", header=None)
     cab = x.index[x[0].astype(str).str.strip().eq("Mes")][0]
     t = x.iloc[cab + 1:cab + 13].set_index(0)
+    # sin esto, una fila de más en un anexo nuevo correría todos los meses sin fallar
+    assert t.index[0].strip() == "Enero" and t.index[-1].strip() == "Diciembre", "el anexo del IPC cambió de forma"
     t.columns = x.iloc[cab, 1:].astype(float).astype(int)
     t.index = range(1, 13)
     return t.stack().astype(float).rename_axis(["mes", "anio"]).swaplevel().sort_index()
