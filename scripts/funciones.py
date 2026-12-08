@@ -26,7 +26,7 @@ def b(s) -> np.ndarray:
 # ---------- GEIH 2007–2026 a nivel persona, formalidad por protección social ----------
 
 CRUDAS = ["P6500", "P6426"]                                    # salario y meses en la empresa
-COPIAS = ["P6800", "P6430", "P6920", "INGLABO", "P6426", "P3042"]
+COPIAS = ["P6800", "P6430", "P6920", "P6426", "P3042"]
 EDUC = {"Ninguno": "primaria_o_menos", "Primaria": "primaria_o_menos", "Secundaria": "secundaria", "Media": "secundaria",
         "Superior": "superior"}
 
@@ -58,12 +58,15 @@ def cargar(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame
     # silencio: sin asalariados, sin salarios o con todos los ocupados como informales
     assert {"P6430", "P6920", "P6500", "P6800"} <= set(x.columns), f"a {a} le faltan columnas de la GEIH"
     col = lambda v: pd.to_numeric(x[v], errors="coerce").astype(float) if v in x else pd.Series(np.nan, index=x.index)
+    # En los montos, 98 y 99 son «no sabe» y «no informa», y 999.999.999 también es «no informa» (como en dane-data):
+    # en enero de 2022 hay 1.355 asalariados con salario de 98 o 99 pesos
+    monto = lambda v: col(v).mask(lambda s: s.isin([98, 99]) | (s >= 999_999_999))
     ocupado, desocupado = b(x["ocupado"].eq(1)), b(x["desocupado"].eq(1))
     # Un ocupado sin P6920 cuenta como informal: se tolera poco (el máximo, 0,56 %, es Putumayo en abril–mayo de 2017)
     assert col("P6920")[ocupado].isna().mean() < 0.01, f"en {a} ({zona}) falta P6920 a más del 1 % de los ocupados"
     asal = ocupado & b(col("P6430").isin([1, 2, 3, 8 if a <= 2021 else 7]))
     protegido = b(col("P6920").isin([1, 3]))
-    salario = col("P6500")
+    salario = monto("P6500")
     r4, r3 = col("RAMA2D_R4"), col("RAMA2D")
     # CIIU rev. 3 (hasta 2014): comercio 50–52, hoteles y restaurantes 55; se llevan a divisiones de la rev. 4
     sector = r4 if r4.notna().any() else pd.Series(np.select([r3.isin([50, 51, 52]), r3 == 55, r3.notna()], [47, 55, 0], np.nan), index=x.index)
@@ -76,7 +79,7 @@ def cargar(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame
         "estado": np.select([ocupado & protegido, ocupado, desocupado], ["formal", "informal", "desempleo"], "inactividad"),
         "asalariado": asal, "asal_formal": asal & protegido, "salario": salario.where(asal & (salario > 0)),
         "RAMA2D_R4": sector,
-        **{v: col(v) for v in (*COPIAS, *extra)}})
+        **{v: col(v) for v in (*COPIAS, *extra)}, "INGLABO": monto("INGLABO")})
     return d.reset_index(drop=True)
 
 
