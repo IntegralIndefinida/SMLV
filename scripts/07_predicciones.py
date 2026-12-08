@@ -16,17 +16,14 @@ Uso: python scripts/07_predicciones.py   (después de 02)
 Salidas: output/m2_predicciones.csv (una fila por fuente y horizonte) y output/m2_predicciones_insumos.csv (d, E/b₋₁,
 banda y mordida)
 """
-import importlib.util
+import importlib
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
-spec = importlib.util.spec_from_file_location("m02", ruta)
-m02 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m02)
+m02 = importlib.import_module("02_tramos_final")
 
 # Flórez et al. (2022, tabla 1) dan el efecto por 1 % de costo de cumplimiento; Arango et al. (2022, p. 21) lo llevan a
 # 1 % del mínimo real multiplicando por 0,49, la fracción media de empleados en el mínimo por establecimiento.

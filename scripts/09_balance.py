@@ -11,16 +11,14 @@ la composición fija) menos el cambio medio de los 12 años normales, con la ban
 Uso: python scripts/09_balance.py   (después de 02)
 Salida: output/m2_balance.csv
 """
-import importlib.util
+import importlib
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-spec = importlib.util.spec_from_file_location("m02", Path(__file__).resolve().parent / "02_tramos_final.py")
-m02 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m02)
+m02 = importlib.import_module("02_tramos_final")
 EXTRA = ("P4030S1A1", "P5090", "P5000")
 NOR = [str(n) for n in m02.NORMALES]
 

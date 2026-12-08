@@ -18,7 +18,7 @@ m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrat
 m2_rev4_robustez.csv (RF-12: reponderación simétrica; RF-13: sin agosto y salarios faltantes repartidos por celdas;
 RF-11: contrafactual con el ciclo, con el PIB de `data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02)
 """
-import importlib.util
+import importlib
 from pathlib import Path
 
 import numpy as np
@@ -27,10 +27,7 @@ import pandas as pd
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 from funciones import INSUMOS, celda, reponderar   # las celdas de funciones.reponderar
 
-ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
-spec = importlib.util.spec_from_file_location("m02", ruta)
-m02 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m02)
+m02 = importlib.import_module("02_tramos_final")
 WBAR, NOR = m02.WBAR, m02.NORMALES
 
 

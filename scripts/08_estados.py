@@ -21,17 +21,14 @@ y m2_faro_acumulacion.csv (acumulación de asalariados informales y cuenta propi
 m2_estados_eventos.csv (efecto de cada estado en cada falso 2026, 23 ciudades) y m2_empleos.csv (efectos de la tabla 1
 y la predicción de Flórez et al. para febrero–septiembre en número de empleos)
 """
-import importlib.util
+import importlib
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
-spec = importlib.util.spec_from_file_location("m02", ruta)
-m02 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m02)
+m02 = importlib.import_module("02_tramos_final")
 b, NOR = m02.b, [str(n) for n in m02.NORMALES]
 BOGOTA = 11
 OCUPADOS = ["asal_formal", "asal_informal", "cuenta_propia", "otros_ocupados"]

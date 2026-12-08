@@ -17,7 +17,7 @@ Salidas: output/m2_zonas.csv (estadísticos por zona y grupo), m2_zonas_diferenc
 m2_zonas_derrames.csv (perfil de derrames por zona), m2_zonas_muestra.csv (asalariados con salario por año y mordida
 de 2025)
 """
-import importlib.util
+import importlib
 from pathlib import Path
 
 import numpy as np
@@ -26,10 +26,7 @@ import pandas as pd
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 from funciones import SMLV, ZONAS, b, cargar, cuantil, ipc_ene_ago
 
-ruta = Path(__file__).resolve().parent / "02_tramos_final.py"
-spec = importlib.util.spec_from_file_location("m02", ruta)
-m02 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m02)
+m02 = importlib.import_module("02_tramos_final")
 WBAR, NOR = m02.WBAR, m02.NORMALES
 
 
