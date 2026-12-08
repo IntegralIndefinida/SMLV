@@ -88,7 +88,8 @@ def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
 
 def main():
     precios = m02.ipc_ene_ago(m02.ANIOS)
-    base = {a: m02.cargar(a) for a in m02.ANIOS}
+    # el estrato (P4030S1A1) solo lo usa RF-04, en 2025 y 2026
+    base = {a: m02.cargar(a, extra=("P4030S1A1",) if a >= 2025 else ()) for a in m02.ANIOS}
 
     # RR-04a: razón mínimo / mediana del salario formal por área, 2025
     d = base[2025]
@@ -136,7 +137,7 @@ def main():
     # RF-04 (revisión de diciembre): la prueba de balance (09) muestra más estratos 4–6 en 2026 aun con la composición
     # fija. Se repondera 2026 por educación en 3 niveles × estrato (1–2, 3, 4–6, sin estrato) dentro de área × sexo ×
     # edad; la versión solo con la educación en 3 niveles separa el efecto del estrato del de agrupar la educación.
-    ext = pd.concat([m02.cargar(a, extra=("P4030S1A1",)) for a in (2025, 2026)], ignore_index=True)
+    ext = pd.concat([base[2025], base[2026]], ignore_index=True)
     e = ext["P4030S1A1"]
     estrato = pd.Series(np.select([e.isin([1, 2]), e.eq(3), e.isin([4, 5, 6])], ["1-2", "3", "4-6"], "sin"), index=ext.index)
     filas_e = []
