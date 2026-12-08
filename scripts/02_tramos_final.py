@@ -187,11 +187,11 @@ def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str
     return filas
 
 
-def derrames(perfil: pd.DataFrame, normales, grupo="todos", evento="2026_cf", ancho=0.25) -> pd.DataFrame:
-    """Cambio del empleo por bandas de `ancho` mínimos desde el nuevo mínimo hasta el tope (la última banda incluye el
-    tramo abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+ años."""
-    p = perfil[(perfil["grupo"] == grupo) & (perfil["tramo"] >= 1 - 1e-9)]
-    banda = np.minimum(np.floor((p["tramo"] + 1e-9 - 1) / ancho) * ancho + 1, TOPE).round(3)
+def derrames(perfil: pd.DataFrame, normales, grupo="todos", evento="2026_cf", ancho=0.25, desde=1.0) -> pd.DataFrame:
+    """Cambio del empleo por bandas de `ancho` mínimos desde `desde` (el nuevo mínimo; 08 empieza en 0) hasta el tope (la
+    última banda incluye el tramo abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+."""
+    p = perfil[(perfil["grupo"] == grupo) & (perfil["tramo"] >= desde - 1e-9)]
+    banda = np.minimum(np.floor((p["tramo"] + 1e-9 - desde) / ancho) * ancho + desde, TOPE).round(3)
     t = p.assign(banda=banda).pivot_table(index="banda", columns="evento", values="cambio", aggfunc="sum")
     nor = t[[str(n) for n in normales]]
     out = pd.DataFrame({"cambio_2026": t[evento], "min_normales": nor.min(axis=1), "max_normales": nor.max(axis=1)})

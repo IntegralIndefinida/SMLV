@@ -111,12 +111,7 @@ def main():
     faro = pd.DataFrame([f for w in m02.GRID for f in m02.resumir(res, m02.NORMALES, w, "2026_cf", "cuenta propia")])
     # Perfil de los cuenta propia en bandas de 0,25 mínimos (la última incluye el tramo abierto desde 4), 2026 frente al
     # rango de los falsos 2026: explica por qué la ventana de hasta 1,25 mínimos no muestra efecto
-    p = perfil[perfil["grupo"] == "todos"]
-    t = p.assign(banda=np.minimum(np.floor((p["tramo"] + 1e-9) / 0.25) * 0.25, m02.TOPE).round(2)).pivot_table(
-        index="banda", columns="evento", values="cambio", aggfunc="sum")
-    der = pd.DataFrame({"cambio_2026": t["2026_cf"], "min_normales": t[NOR].min(axis=1), "max_normales": t[NOR].max(axis=1)})
-    der["fuera"] = ~der["cambio_2026"].between(der["min_normales"], der["max_normales"])
-    der = der.reset_index()
+    der = m02.derrames(perfil, m02.NORMALES, desde=0.0)
     # Firma del efecto faro (§ 6.1): acumulación en el tramo del nuevo mínimo, [0,95; 1,05) mínimos, frente a los falsos
     # 2026. Los asalariados informales salen del perfil de 02; abajo, las dos bandas de los cuenta propia que cita § 6.1
     asal = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv")
