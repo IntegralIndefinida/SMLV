@@ -25,7 +25,9 @@ WBAR = importlib.import_module("02_tramos_final").WBAR
 
 COMA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))   # decimales en español
 
-AZUL, GRIS, GRIS_CLARO, TINTA, TINTA2, FONDO = "#2a78d6", "#8a8984", "#dcdbd6", "#0b0b0b", "#52514e", "#fcfcfb"
+# Series: paleta 0 de la librería wesanderson (Bottle Rocket 1, color_palettes_tuples[0]), el 1.º y el 4.º color
+ROJO, PIZARRA = "#A42820", "#3F5151"
+GRIS, GRIS_CLARO, TINTA, TINTA2, FONDO = "#8a8984", "#dcdbd6", "#0b0b0b", "#52514e", "#fcfcfb"
 plt.rcParams.update({"figure.facecolor": FONDO, "axes.facecolor": FONDO, "savefig.facecolor": FONDO, "font.size": 10,
                      "axes.edgecolor": GRIS, "axes.labelcolor": TINTA2, "xtick.color": TINTA2, "ytick.color": TINTA2,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#ecebe6",
@@ -43,7 +45,7 @@ def figura_tramos():
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     ax.fill_between(x, nor["min"] * 100, nor["max"] * 100, color=GRIS_CLARO, step="mid", linewidth=0,
                     label="Rango de los 12 años normales")
-    ax.bar(x, e * 100, width=0.04, color=AZUL, label="2026 frente al contrafactual")
+    ax.bar(x, e * 100, width=0.04, color=ROJO, label="2026 frente al contrafactual")
     ax.axhline(0, color=GRIS, linewidth=0.8)
     for v, t in ((1.0, "nuevo mínimo"), (1 + WBAR, f"{1 + WBAR:g} mínimos (ventana del efecto salarial)".replace(".", ","))):
         ax.axvline(v, color=TINTA2, linewidth=0.8, linestyle=(0, (3, 3)))
@@ -66,7 +68,7 @@ def figura_alzas():
     t.to_csv(SALIDA / "m2_alzas.csv")
     b = t * 100
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
-    series = (("alza", "Alza nominal", AZUL, "o"), ("alza_real", "Alza real", "#eb6834", "s"))
+    series = (("alza", "Alza nominal", ROJO, "o"), ("alza_real", "Alza real", PIZARRA, "s"))
     for col, nombre, color, m in series:
         ax.plot(b.index, b[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
         ax.annotate(f"{b.at[2026, col]:.1f} %".replace(".", ","), (2026, b.at[2026, col]), xytext=(6, 0),
@@ -91,7 +93,7 @@ def figura_en_minimo():
     t = s.pivot(index="anio", columns="indicador", values="valor") * 100
     assert list(t.index) == list(range(2011, 2027)), t.index
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
-    for col, nombre, color, m in (("en_min_formal", "Formales", AZUL, "o"), ("en_min_informal", "Informales", "#eb6834", "s")):
+    for col, nombre, color, m in (("en_min_formal", "Formales", ROJO, "o"), ("en_min_informal", "Informales", PIZARRA, "s")):
         ax.plot(t.index, t[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
         ax.annotate(f"{t.at[2026, col]:.1f} %".replace(".", ","), (2026, t.at[2026, col]), xytext=(6, 0),
                     textcoords="offset points", va="center", fontsize=8.5, color=TINTA)
