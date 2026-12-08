@@ -56,6 +56,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 1, ocupados del país que ganan el mínimo | `m2_ocupados_en_minimo.csv` | 06 |
 | Figura 1, § 2.1, alzas nominal y real | `figuras/articulo_fig_alzas.png`, `m2_alzas.csv` | 03 |
 | Figura 2, § 2.4, asalariados que ganan el mínimo | `figuras/articulo_fig_en_minimo.png`, `m2_series_niveles.csv` | 03, 01 |
+| Figuras 1 a 3 de la versión en inglés (SSRN) | `figuras/articulo_fig_alzas_en.png`, `figuras/articulo_fig_en_minimo_en.png`, `figuras/articulo_fig1_tramos_en.png` | 03 |
 | § 4.1, registros por año y población de 15 años o más | `m2_series_log.txt` | 01 |
 | § 4.2, asalariados sin salario reportado | `m2_tramos_sin_salario.csv` | 02 |
 | § 4.3, salto de la educación superior en 2026 | `m2_salto_educativo.csv` | 01 |

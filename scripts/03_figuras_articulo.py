@@ -6,7 +6,8 @@ Figura 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
 Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e informales, de la salida de 01.
 
 Uso: python scripts/03_figuras_articulo.py
-Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
+Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png (y las tres en
+inglés, con sufijo _en, para la versión de ../../SSRN/), output/m2_alzas.csv, m2_redondeo_minimo.csv
 """
 import importlib
 from pathlib import Path
@@ -23,7 +24,30 @@ from funciones import SMLV, b, cargar, inflacion_dic
 
 WBAR = importlib.import_module("02_tramos_final").WBAR
 
-COMA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))   # decimales en español
+# Etiquetas en español (artículo) y en inglés (versión para SSRN, ../../SSRN/); las figuras en inglés llevan sufijo _en
+TEXTOS = {
+    "es": {"sufijo": "", "decimal": ",", "pct": " %", "rango": "Rango de los 12 años normales",
+           "efecto": "2026 frente al contrafactual", "nuevo": "nuevo mínimo", "ventana": "{} mínimos (ventana del efecto salarial)",
+           "x_tramos": "Salario real en múltiplos del salario mínimo de cada año",
+           "y_tramos": "Cambio en puntos porcentuales\nde la población de 15+ años", "nominal": "Alza nominal",
+           "real": "Alza real", "y_alzas": "Por ciento", "formales": "Formales", "informales": "Informales",
+           "y_en_minimo": "Por ciento de los asalariados\nde tiempo completo"},
+    "en": {"sufijo": "_en", "decimal": ".", "pct": "%", "rango": "Range of the 12 ordinary years",
+           "efecto": "2026 relative to the counterfactual", "nuevo": "new minimum",
+           "ventana": "{} times the minimum (wage-effect window)",
+           "x_tramos": "Real wage in multiples of each year's minimum wage",
+           "y_tramos": "Change in percentage points\nof the population aged 15+", "nominal": "Nominal increase",
+           "real": "Real increase", "y_alzas": "Percent", "formales": "Formal", "informales": "Informal",
+           "y_en_minimo": "Percent of full-time\nwage earners"},
+}
+
+
+def numero(v: float, formato: str, tx: dict) -> str:
+    return f"{v:{formato}}".replace(".", tx["decimal"]).replace("-", "−")
+
+
+def ejes(tx: dict) -> FuncFormatter:
+    return FuncFormatter(lambda v, _: numero(v, "g", tx))
 
 # Series: paleta 0 de la librería wesanderson (Bottle Rocket 1, color_palettes_tuples[0]), el 1.º y el 4.º color
 ROJO, PIZARRA = "#A42820", "#3F5151"
@@ -35,7 +59,7 @@ plt.rcParams.update({"figure.facecolor": FONDO, "axes.facecolor": FONDO, "savefi
 FIG = SALIDA / "figuras"
 
 
-def figura_tramos():
+def figura_tramos(tx: dict):
     """Figura 3 (el archivo conserva el nombre articulo_fig1_tramos.png, que cita el artículo)."""
     p = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv")
     p = p[(p["grupo"] == "todos") & p["tramo"].between(0.4, 2.5 - 1e-9)]
@@ -44,23 +68,23 @@ def figura_tramos():
     x = e.index.to_numpy() + 0.025                                        # centro del tramo de 0,05
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     ax.fill_between(x, nor["min"] * 100, nor["max"] * 100, color=GRIS_CLARO, step="mid", linewidth=0,
-                    label="Rango de los 12 años normales")
-    ax.bar(x, e * 100, width=0.04, color=ROJO, label="2026 frente al contrafactual")
+                    label=tx["rango"])
+    ax.bar(x, e * 100, width=0.04, color=ROJO, label=tx["efecto"])
     ax.axhline(0, color=GRIS, linewidth=0.8)
-    for v, t in ((1.0, "nuevo mínimo"), (1 + WBAR, f"{1 + WBAR:g} mínimos (ventana del efecto salarial)".replace(".", ","))):
+    for v, t in ((1.0, tx["nuevo"]), (1 + WBAR, tx["ventana"].format(numero(1 + WBAR, "g", tx)))):
         ax.axvline(v, color=TINTA2, linewidth=0.8, linestyle=(0, (3, 3)))
         ax.text(v + 0.02, ax.get_ylim()[1] * 0.92, t, color=TINTA2, fontsize=8.5, va="top")
-    ax.set_xlabel("Salario real en múltiplos del salario mínimo de cada año")
-    ax.set_ylabel("Cambio en puntos porcentuales\nde la población de 15+ años")
+    ax.set_xlabel(tx["x_tramos"])
+    ax.set_ylabel(tx["y_tramos"])
     ax.legend(frameon=False, loc="lower right", fontsize=8.5)
-    ax.xaxis.set_major_formatter(COMA)
-    ax.yaxis.set_major_formatter(COMA)
+    ax.xaxis.set_major_formatter(ejes(tx))
+    ax.yaxis.set_major_formatter(ejes(tx))
     fig.tight_layout()
-    fig.savefig(FIG / "articulo_fig1_tramos.png", dpi=200)
+    fig.savefig(FIG / f"articulo_fig1_tramos{tx['sufijo']}.png", dpi=200)
     plt.close(fig)
 
 
-def figura_alzas():
+def figura_alzas(tx: dict):
     """Figura 1: alza nominal y real (descontando la inflación dic–dic del año anterior), 2011–2026."""
     inflacion, anios = inflacion_dic(), range(2011, 2027)
     t = pd.DataFrame({"alza": [SMLV[s] / SMLV[s - 1] - 1 for s in anios]}, index=pd.Index(anios, name="anio"))
@@ -68,22 +92,22 @@ def figura_alzas():
     t.to_csv(SALIDA / "m2_alzas.csv")
     b = t * 100
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
-    series = (("alza", "Alza nominal", ROJO, "o"), ("alza_real", "Alza real", PIZARRA, "s"))
+    series = (("alza", tx["nominal"], ROJO, "o"), ("alza_real", tx["real"], PIZARRA, "s"))
     for col, nombre, color, m in series:
         ax.plot(b.index, b[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
-        ax.annotate(f"{b.at[2026, col]:.1f} %".replace(".", ","), (2026, b.at[2026, col]), xytext=(6, 0),
+        ax.annotate(numero(b.at[2026, col], ".1f", tx) + tx["pct"], (2026, b.at[2026, col]), xytext=(6, 0),
                     textcoords="offset points", va="center", fontsize=8.5, color=TINTA)
     ax.set_xlim(2010.5, 2027.2)
     ax.set_xticks(range(2011, 2027, 2))
-    ax.set_ylabel("Por ciento")
-    ax.yaxis.set_major_formatter(COMA)
+    ax.set_ylabel(tx["y_alzas"])
+    ax.yaxis.set_major_formatter(ejes(tx))
     ax.legend(frameon=False, loc="upper left", fontsize=8.5)
     fig.tight_layout()
-    fig.savefig(FIG / "articulo_fig_alzas.png", dpi=200)
+    fig.savefig(FIG / f"articulo_fig_alzas{tx['sufijo']}.png", dpi=200)
     plt.close(fig)
 
 
-def figura_en_minimo():
+def figura_en_minimo(tx: dict):
     """Figura 2: asalariados de tiempo completo que ganan el mínimo (±5 %), formales e informales, febrero–septiembre, de
     la serie en niveles de 01; 2026 con la composición educativa de 2025, como el apéndice."""
     s = pd.read_csv(SALIDA / "m2_series_niveles.csv")
@@ -93,18 +117,18 @@ def figura_en_minimo():
     t = s.pivot(index="anio", columns="indicador", values="valor") * 100
     assert list(t.index) == list(range(2011, 2027)), t.index
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
-    for col, nombre, color, m in (("en_min_formal", "Formales", ROJO, "o"), ("en_min_informal", "Informales", PIZARRA, "s")):
+    for col, nombre, color, m in (("en_min_formal", tx["formales"], ROJO, "o"), ("en_min_informal", tx["informales"], PIZARRA, "s")):
         ax.plot(t.index, t[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
-        ax.annotate(f"{t.at[2026, col]:.1f} %".replace(".", ","), (2026, t.at[2026, col]), xytext=(6, 0),
+        ax.annotate(numero(t.at[2026, col], ".1f", tx) + tx["pct"], (2026, t.at[2026, col]), xytext=(6, 0),
                     textcoords="offset points", va="center", fontsize=8.5, color=TINTA)
     ax.set_xlim(2010.5, 2027.2)
     ax.set_ylim(0, 40)
     ax.set_xticks(range(2011, 2027, 2))
-    ax.set_ylabel("Por ciento de los asalariados\nde tiempo completo")
-    ax.yaxis.set_major_formatter(COMA)
+    ax.set_ylabel(tx["y_en_minimo"])
+    ax.yaxis.set_major_formatter(ejes(tx))
     ax.legend(frameon=False, loc="lower left", fontsize=8.5)
     fig.tight_layout()
-    fig.savefig(FIG / "articulo_fig_en_minimo.png", dpi=200)
+    fig.savefig(FIG / f"articulo_fig_en_minimo{tx['sufijo']}.png", dpi=200)
     plt.close(fig)
 
 
@@ -121,8 +145,9 @@ def redondeo():
 
 if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
-    figura_tramos()
-    figura_alzas()
-    figura_en_minimo()
+    for tx in TEXTOS.values():
+        figura_tramos(tx)
+        figura_alzas(tx)
+        figura_en_minimo(tx)
     redondeo()
     print("figuras listas")
