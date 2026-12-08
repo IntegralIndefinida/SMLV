@@ -83,7 +83,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 
 ## Scripts
 
-Los nombres de los scripts empiezan por dígito, así que no se pueden importar con `import`: 04, 05, 07, 08 y 09 cargan 02 con `importlib.import_module("02_tramos_final")` para usar sus funciones. Lo común está en `funciones.py`, que los scripts importan con `import funciones` porque está en la misma carpeta.
+Los nombres de los scripts empiezan por dígito, así que no se pueden importar con `import`: 03, 04, 05, 07, 08 y 09 cargan 02 con `importlib.import_module("02_tramos_final")` para usar sus funciones. Lo común está en `funciones.py`, que los scripts importan con `import funciones` porque está en la misma carpeta.
 
 | Script | Qué hace | Salidas |
 |---|---|---|

@@ -8,6 +8,7 @@ Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e inform
 Uso: python scripts/03_figuras_articulo.py
 Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png, output/m2_alzas.csv, m2_redondeo_minimo.csv
 """
+import importlib
 from pathlib import Path
 
 import matplotlib
@@ -19,6 +20,8 @@ from matplotlib.ticker import FuncFormatter
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 from funciones import SMLV, b, cargar, inflacion_dic
+
+WBAR = importlib.import_module("02_tramos_final").WBAR
 
 COMA = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))   # decimales en español
 
@@ -42,7 +45,7 @@ def figura_tramos():
                     label="Rango de los 12 años normales")
     ax.bar(x, e * 100, width=0.04, color=AZUL, label="2026 frente al contrafactual")
     ax.axhline(0, color=GRIS, linewidth=0.8)
-    for v, t in ((1.0, "nuevo mínimo"), (1.75, "1,75 mínimos (ventana del efecto salarial)")):
+    for v, t in ((1.0, "nuevo mínimo"), (1 + WBAR, f"{1 + WBAR:g} mínimos (ventana del efecto salarial)".replace(".", ","))):
         ax.axvline(v, color=TINTA2, linewidth=0.8, linestyle=(0, (3, 3)))
         ax.text(v + 0.02, ax.get_ylim()[1] * 0.92, t, color=TINTA2, fontsize=8.5, va="top")
     ax.set_xlabel("Salario real en múltiplos del salario mínimo de cada año")
@@ -106,7 +109,7 @@ def figura_en_minimo():
 def redondeo():
     """Cifra del texto: asalariados que reportan exactamente el mínimo o 1.750.000 (redondeo por debajo), febrero–septiembre."""
     filas = []
-    for a, valores in ((2025, (1_423_500, 1_400_000)), (2026, (1_750_905, 1_750_000))):
+    for a, valores in ((2025, (SMLV[2025], 1_400_000)), (2026, (SMLV[2026], 1_750_000))):
         d = cargar(a)
         d = d[d["mes"].between(2, 9) & d["salario"].notna() & b(d["asalariado"])]
         for v in valores:
