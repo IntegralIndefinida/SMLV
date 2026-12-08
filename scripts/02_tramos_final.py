@@ -89,8 +89,19 @@ def p90_formal(d: pd.DataFrame) -> float:
     return cuantil(x["salario"].to_numpy(), x["fex"].to_numpy(), 0.9)
 
 
-def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc", post: dict | None = None):
-    """Estadísticos por evento, grupo y W̄ de la rejilla GRID, con el contrafactual y el deflactor dados.
+def indice_p90(datos: dict) -> dict:
+    """Índice encadenado con el crecimiento del percentil 90 del salario formal (2026 con la composición fija), para
+    pasarlo a `estimar` en lugar del IPC: estimar solo usa precios[t] / precios[t − 1]."""
+    f = {t: p90_formal(datos["2026_cf" if t == 2026 else t]) / p90_formal(datos[t - 1]) for t in [*NORMALES, 2026]}
+    p = {t - 1: 1.0 for t in f if t - 1 not in f}   # el comienzo de cada tramo de años seguidos (2010 y 2022)
+    for t in sorted(f):
+        p[t] = p[t - 1] * f[t]
+    return p
+
+
+def estimar(datos: dict, precios: dict, normales=NORMALES, post: dict | None = None):
+    """Estadísticos por evento, grupo y W̄ de la rejilla GRID, con el contrafactual dado.
+    precios: índice con el que el salario de t − 1 pasa a precios de t (el IPC de `ipc_ene_ago` o `indice_p90`).
     post: datos del año t de cada evento, si difieren de los del año t como base del evento t + 1 (04 los repondera)."""
     bordes = BORDES
     eventos = {t: (t - 1, t) for t in [*normales, 2026]}
@@ -98,7 +109,7 @@ def estimar(datos: dict, precios: dict, normales=NORMALES, deflactor="ipc", post
     niveles = {}
     for ev, (a0, a1) in eventos.items():
         t = 2026 if ev == "2026_cf" else ev
-        f = precios[t] / precios[t - 1] if deflactor == "ipc" else p90_formal(datos[a1]) / p90_formal(datos[a0])
+        f = precios[t] / precios[t - 1]
         niveles[(ev, "pre")] = tramos(datos[a0], f, SMLV[t])
         niveles[(ev, "post")] = tramos((post or datos)[a1], 1.0, SMLV[t])
     resumen, perfil = [], []
@@ -226,7 +237,8 @@ def main():
     filas = resumir(res, NORMALES, wbar, "2026_cf", "principal")
     filas += resumir(res, NORMALES, wbar, "2026", "sin composición fija")
     # El percentil 90 del salario formal no depende del mínimo para escoger a quién mide
-    r, _ = estimar(datos, precios, deflactor="p90")
+    p90 = indice_p90(datos)
+    r, _ = estimar(datos, p90)
     filas += resumir(r, NORMALES, wbar, "2026_cf", "deflactor: percentil 90 del salario formal (desvío del plan)")
 
     def tiempo_completo(d):
@@ -246,7 +258,7 @@ def main():
     # Para leer la prueba del deflactor: crecimiento de los salarios altos frente al IPC y al alza, por año. 2026 con la
     # composición educativa de 2025, la misma base del deflactor de la tabla 7 y del resto del artículo
     defl = pd.DataFrame([{"anio": t, "ipc": precios[t] / precios[t - 1] - 1, "alza": SMLV[t] / SMLV[t - 1] - 1,
-                          "p90_formal": p90_formal(datos["2026_cf" if t == 2026 else t]) / p90_formal(datos[t - 1]) - 1}
+                          "p90_formal": p90[t] / p90[t - 1] - 1}
                          for t in [*NORMALES, 2026]])
     defl.to_csv(SALIDA / "m2_tramos_final_deflactor.csv", index=False)
 

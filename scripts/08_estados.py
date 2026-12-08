@@ -133,16 +133,9 @@ def main():
                          acumulacion(perfil, "informal", 0.95, 1.05, "cuenta propia que no cotizan"),
                          acumulacion(perfil, "todos", 0.0, 0.5, "cuenta propia"),
                          acumulacion(perfil, "todos", 1.25, 1.75, "cuenta propia")])
-    # Prueba del deflactor de § 6.6: crecimiento del percentil 90 del salario de los asalariados formales en lugar del
-    # IPC. estimar solo usa precios[t] / precios[t − 1], así que basta un índice encadenado con ese crecimiento.
-    f = {t: m02.p90_formal(datos["2026_cf" if t == 2026 else t]) / m02.p90_formal(datos[t - 1]) for t in [*m02.NORMALES, 2026]}
-    p90 = {2010: 1.0, 2022: 1.0}
-    for t in sorted(f):
-        p90[t] = p90[t - 1] * f[t]
-    r, _ = m02.estimar(datos, p90)   # con los asalariados reproduce la variante del percentil 90 de la tabla 7
-    t7 = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante.str.startswith('deflactor') and grupo == 'todos'")
-    assert np.isclose(m02.efectos(r, "todos").loc["2026_cf", "salarial"], t7["efecto_salarial"].iloc[0])
-    r, _ = m02.estimar(cp, p90)
+    # Prueba del deflactor de § 6.6: el crecimiento del percentil 90 del salario de los asalariados formales en lugar
+    # del IPC, el mismo índice de la variante de la tabla 7 en 02
+    r, _ = m02.estimar(cp, m02.indice_p90(datos))
     faro = pd.concat([faro, pd.DataFrame(m02.resumir(r, m02.NORMALES, m02.WBAR, "2026_cf",
                                                      "cuenta propia, deflactor: percentil 90 del salario formal"))],
                      ignore_index=True)
