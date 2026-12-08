@@ -16,6 +16,8 @@ SMLV = dd.SMLV
 # 13 áreas principales + 10 ciudades (las 23 de la GEIH); se excluyen las otras 9 capitales
 AREAS_23 = [5, 8, 11, 13, 15, 17, 18, 19, 20, 23, 27, 41, 44, 47, 50, 52, 54, 63, 66, 68, 70, 73, 76]
 MESES_2026 = range(1, 10)               # enero–septiembre 2026 disponibles
+# años normales: sin pandemia y con t − 1 en el mismo marco muestral (empalme 2011–2019, marco 2018 desde 2023)
+NORMALES = [*range(2011, 2020), *range(2023, 2026)]
 
 
 def b(s) -> np.ndarray:
@@ -153,7 +155,6 @@ def inflacion_dic() -> dict:
 # Ventana enero–septiembre (los meses de 2026 disponibles); los de salario usan febrero–septiembre, porque
 # P6500 es el salario del mes anterior. "En el mínimo" es ±5 %; tiempo completo es 40 horas o más a la semana.
 
-MESES = range(1, 10)
 TOL = 0.05
 ESTADOS = ["formal", "informal", "desempleo", "inactividad"]
 BANDAS = ["bajo_ant", "entre", "en_min", "sobre"]
@@ -203,8 +204,8 @@ def sumas(d: pd.DataFrame, ind: dict) -> pd.DataFrame:
 
 
 def niveles(sm: pd.DataFrame, ind: dict, variante: str) -> pd.DataFrame:
-    """Nivel de cada indicador por año, en la ventana enero–septiembre (MESES)."""
-    x = sm[sm["mes"].isin(MESES)].groupby("anio").sum(numeric_only=True)
+    """Nivel de cada indicador por año, en la ventana enero–septiembre (MESES_2026)."""
+    x = sm[sm["mes"].isin(MESES_2026)].groupby("anio").sum(numeric_only=True)
     t = pd.DataFrame({k: x[f"n_{k}"] / x[f"d_{k}"].where(x[f"d_{k}"] > 0) for k in ind})
     return t.reset_index().melt("anio", var_name="indicador", value_name="valor").assign(variante=variante)
 

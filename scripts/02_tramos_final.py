@@ -27,10 +27,9 @@ import numpy as np
 import pandas as pd
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import MESES_2026, SMLV, b, cargar, cuantil, ipc_ene_ago, reponderar  # 04 y 05 los usan como m02.*
+from funciones import MESES_2026, NORMALES, SMLV, b, cargar, cuantil, ipc_ene_ago, reponderar  # 04, 07, 08 y 09 los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
-NORMALES = [*range(2011, 2020), *range(2023, 2026)]
 MESES = range(2, 10)                                  # salarios de febrero–septiembre
 ANCHO, TOPE = 0.05, 4.0
 BORDES = np.append(np.arange(0, TOPE + 1e-9, ANCHO), np.inf)

@@ -22,12 +22,11 @@ import numpy as np
 import pandas as pd
 
 import funciones
-from funciones import SMLV, b, cargar, reponderar
+from funciones import NORMALES, SMLV, b, cargar, reponderar
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
 
 ANIOS = range(2010, 2027)
-NORMALES = [*range(2011, 2020), *range(2023, 2026)]
 EDADES = ([14, 24, 34, 44, 54, 200], ["15–24", "25–34", "35–44", "45–54", "55 o más"])
 
 
