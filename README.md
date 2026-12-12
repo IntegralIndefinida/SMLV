@@ -64,7 +64,8 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 5.1, asalariados que cubre cada ventana y elección de W̄ | `m2_tramos_final_cobertura.csv`, `m2_tramos_final_derrames.csv` | 02 |
 | § 5.3, cambio por encima de 1,75 mínimos | `m2_tramos_final.csv` (fila `principal`, `todos`: `arriba_pp`, `arriba_min_normales`, `arriba_max_normales`), `m2_tramos_final_cobertura.csv` | 02 |
 | Tabla 1 | `m2_tramos_final.csv` (variante `principal`) | 02 |
-| Tablas 2 y 3, crecimiento real e intervalos de los deciles; tabla A2 del apéndice, la tabla 2 sin reponderar (variante `original` de 2026) | `m2_series_jerarquia.csv` | 01 |
+| Tablas 2 y A2 (la tabla 2 sin reponderar), crecimiento real por grupo de deciles: promedios y rango de los 12 años normales | `m2_series_jerarquia_resumen.csv` (2026 y `2026 sin reponderar`; por año en `m2_series_jerarquia.csv`) | 01 |
+| Tabla 3, intervalos de los deciles | `m2_series_jerarquia.csv` | 01 |
 | Figura 3, § 6.2, cambio por tramo y bandas de 0,25 | `figuras/articulo_fig1_tramos.png`, `m2_tramos_final_perfil.csv`, `m2_tramos_final_derrames.csv` | 03, 02 |
 | § 6.2, redondeo de los salarios | `m2_redondeo_minimo.csv` | 03 |
 | Tabla 4, resultados según W̄ | `m2_tramos_final_wbar.csv` | 02 |
@@ -88,7 +89,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 
 | Script | Qué hace | Salidas |
 |---|---|---|
-| `01_series.py` | Los indicadores de `funciones.py` en niveles desde 2010, con formalidad por protección social; los deciles del salario formal; y la fracción con educación superior por año y, en 2025–2026, por edad y área | `m2_series_niveles.csv`, `m2_series_cambios.csv`, `m2_series_jerarquia.csv`, `m2_salto_educativo.csv` |
+| `01_series.py` | Los indicadores de `funciones.py` en niveles desde 2010, con formalidad por protección social; los deciles del salario formal; y la fracción con educación superior por año y, en 2025–2026, por edad y área | `m2_series_niveles.csv`, `m2_series_cambios.csv`, `m2_series_jerarquia*.csv`, `m2_salto_educativo.csv` |
 | `02_tramos_final.py` | Empleos por tramo de salario real y especificación principal: empleo asalariado total, efecto salarial con W̄ = 0,75, tabla por W̄, perfil de derrames, robustez de la tabla 7 y asalariados sin salario | `m2_tramos_final*.csv`, `m2_tramos_sin_salario.csv` |
 | `03_figuras_articulo.py` | Figuras 1 (alzas), 2 (en el mínimo) y 3 (tramos) y redondeo del mínimo | `figuras/articulo_fig*.png`, `m2_alzas.csv`, `m2_redondeo_minimo.csv` |
 | `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área, reponderación solo por área × sexo × edad, por educación × estrato y simétrica (cada año a la composición del anterior), sin agosto, salarios faltantes repartidos por celdas y contrafactual con el crecimiento del PIB | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv`, `m2_rev4_robustez.csv` |

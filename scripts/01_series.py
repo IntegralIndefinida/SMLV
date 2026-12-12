@@ -14,7 +14,8 @@ Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022). 2020 (sin 
 solo entran en la figura 2; 2010, solo como año base.
 
 Uso: python scripts/01_series.py
-Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv, m2_salto_educativo.csv
+Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv (por año),
+m2_series_jerarquia_resumen.csv (las filas de las tablas 2 y A2), m2_salto_educativo.csv
 """
 from pathlib import Path
 
@@ -113,6 +114,17 @@ def main():
     inflacion = jer["anio"].map(lambda a: precios[a] / precios[a - 1])
     jer["crecimiento_real"] = (1 + jer["crecimiento"]) / inflacion - 1
     jer["alza_real"] = (1 + jer["alza"]) / inflacion - 1
+    j = jer.assign(grupo=pd.cut(jer["decil"], [0, 4, 7, 8, 9, 10], labels=["1-4", "5-7", "8", "9", "10"]))
+
+    # Tablas 2 y A2: promedios y rango de los 12 años normales, por grupo de deciles. En m2_series_jerarquia.csv 2020–2022
+    # no son años normales (2022 frente a 2021 cruza el cambio de marco)
+    t2 = j.pivot_table(index=["variante", "anio"], columns="grupo", values="crecimiento_real", observed=True)
+    t2["alza_real"] = jer.groupby(["variante", "anio"])["alza_real"].first()
+    o2 = t2.loc["original"]
+    resumen = pd.DataFrame({"2011–2019, promedio": o2.loc[2011:2019].mean(), "2023–2025, promedio": o2.loc[2023:2025].mean(),
+                            "mínimo de los 12 años normales": o2.loc[NORMALES].min(),
+                            "máximo de los 12 años normales": o2.loc[NORMALES].max(),
+                            "2026": t2.loc[("composicion_fija", 2026)], "2026 sin reponderar": o2.loc[2026]}).T
 
     # Autoverificación: bandas y estados suman 1
     t = niv.pivot_table(index=["variante", "anio"], columns="indicador", values="valor")
@@ -132,11 +144,11 @@ def main():
 
     niv.to_csv(SALIDA / "m2_series_niveles.csv", index=False)
     jer.to_csv(SALIDA / "m2_series_jerarquia.csv", index=False)
+    resumen.rename_axis("periodo").to_csv(SALIDA / "m2_series_jerarquia_resumen.csv")
 
     pd.set_option("display.width", 250, "display.max_rows", 400, "display.max_columns", 30)
     print((t.loc["original"].T * 100).round(1).to_string())
     print((t.loc["composicion_fija"].T * 100).round(1).to_string())
-    j = jer.assign(grupo=pd.cut(jer["decil"], [0, 4, 7, 8, 9, 10], labels=["1-4", "5-7", "8", "9", "10"]))
     for c, alza in (("crecimiento", "alza"), ("crecimiento_real", "alza_real")):
         print((j.pivot_table(index=["variante", "anio"], columns="grupo", values=c, observed=True) * 100).round(1)
               .join(jer.groupby(["variante", "anio"])[alza].first().mul(100).round(1)).to_string())
