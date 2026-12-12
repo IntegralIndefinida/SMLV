@@ -7,7 +7,8 @@ Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e inform
 
 Uso: python scripts/03_figuras_articulo.py
 Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png (y las tres en
-inglés, con sufijo _en, para la versión de ../../SSRN/), output/m2_alzas.csv, m2_redondeo_minimo.csv
+inglés, con sufijo _en, para la versión de ../../SSRN/), output/m2_alzas.csv, m2_fig_en_minimo.csv y m2_fig_tramos.csv
+(los datos de las figuras 1, 2 y 3, que también lee el Excel de ../../andes/) y m2_redondeo_minimo.csv
 """
 import importlib
 from pathlib import Path
@@ -59,17 +60,22 @@ plt.rcParams.update({"figure.facecolor": FONDO, "axes.facecolor": FONDO, "savefi
 FIG = SALIDA / "figuras"
 
 
-def figura_tramos(tx: dict):
-    """Figura 3 (el archivo conserva el nombre articulo_fig1_tramos.png, que cita el artículo)."""
+def datos_tramos() -> pd.DataFrame:
+    """Datos de la figura 3, por tramo de 0,05: cambio de 2026 frente al contrafactual y rango de los 12 años normales."""
     p = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv")
     p = p[(p["grupo"] == "todos") & p["tramo"].between(0.4, 2.5 - 1e-9)]
-    nor = p[p["evento"] != "2026_cf"].groupby("tramo")["cambio"].agg(["min", "max"])
-    e = p[p["evento"] == "2026_cf"].set_index("tramo")["cambio"]
-    x = e.index.to_numpy() + 0.025                                        # centro del tramo de 0,05
+    t = p[p["evento"] != "2026_cf"].groupby("tramo")["cambio"].agg(["min", "max"])
+    t.insert(0, "cambio", p[p["evento"] == "2026_cf"].set_index("tramo")["cambio"])
+    return t
+
+
+def figura_tramos(tx: dict, t: pd.DataFrame):
+    """Figura 3 (el archivo conserva el nombre articulo_fig1_tramos.png, que cita el artículo)."""
+    x = t.index.to_numpy() + 0.025                                        # centro del tramo de 0,05
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
-    ax.fill_between(x, nor["min"] * 100, nor["max"] * 100, color=GRIS_CLARO, step="mid", linewidth=0,
+    ax.fill_between(x, t["min"] * 100, t["max"] * 100, color=GRIS_CLARO, step="mid", linewidth=0,
                     label=tx["rango"])
-    ax.bar(x, e * 100, width=0.04, color=ROJO, label=tx["efecto"])
+    ax.bar(x, t["cambio"] * 100, width=0.04, color=ROJO, label=tx["efecto"])
     ax.axhline(0, color=GRIS, linewidth=0.8)
     for v, t in ((1.0, tx["nuevo"]), (1 + WBAR, tx["ventana"].format(numero(1 + WBAR, "g", tx)))):
         ax.axvline(v, color=TINTA2, linewidth=0.8, linestyle=(0, (3, 3)))
@@ -109,15 +115,21 @@ def figura_alzas(tx: dict):
     plt.close(fig)
 
 
-def figura_en_minimo(tx: dict):
-    """Figura 2: asalariados de tiempo completo que ganan el mínimo (±5 %), formales e informales, febrero–septiembre, de
-    la serie en niveles de 01; 2026 con la composición educativa de 2025, como el apéndice."""
+def datos_en_minimo() -> pd.DataFrame:
+    """Datos de la figura 2: asalariados de tiempo completo que ganan el mínimo (±5 %), formales e informales,
+    febrero–septiembre, de la serie en niveles de 01; 2026 con la composición educativa de 2025, como el apéndice."""
     s = pd.read_csv(SALIDA / "m2_series_niveles.csv")
     s = s[s["indicador"].isin(["en_min_formal", "en_min_informal"])]
     s = s[(s["variante"] == "original") & (s["anio"].between(2011, 2025))
           | (s["variante"] == "composicion_fija") & (s["anio"] == 2026)]
-    t = s.pivot(index="anio", columns="indicador", values="valor") * 100
+    t = s.pivot(index="anio", columns="indicador", values="valor")
     assert list(t.index) == list(range(2011, 2027)), t.index
+    return t
+
+
+def figura_en_minimo(tx: dict, t: pd.DataFrame):
+    """Figura 2, con los datos de `datos_en_minimo`."""
+    t = t * 100
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     for col, nombre, color, m in (("en_min_formal", tx["formales"], ROJO, "o"), ("en_min_informal", tx["informales"], PIZARRA, "s")):
         ax.plot(t.index, t[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
@@ -148,9 +160,12 @@ def redondeo():
 
 if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
+    tramos, en_minimo = datos_tramos(), datos_en_minimo()
+    tramos.to_csv(SALIDA / "m2_fig_tramos.csv")
+    en_minimo.to_csv(SALIDA / "m2_fig_en_minimo.csv")
     for tx in TEXTOS.values():
-        figura_tramos(tx)
+        figura_tramos(tx, tramos)
         figura_alzas(tx)
-        figura_en_minimo(tx)
+        figura_en_minimo(tx, en_minimo)
     redondeo()
     print("figuras listas")
