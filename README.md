@@ -44,7 +44,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
 
 ```bash
 python scripts/ejecutar.py       # prueba_estimador.py y, si pasa, 01 a 10, en ese orden
-python scripts/prueba_estimador.py   # prueba del estimador con datos inventados: segundos, sin la GEIH
+python scripts/prueba_estimador.py   # prueba del estimador y de las reglas de carga con datos inventados: segundos, sin la GEIH
 ```
 
 Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. Algunos leen salidas de otros: 03 y 07 las de 01 y 02; 04 y 05 las de 02; 08 las de 02 y 07; y 10 las de 02 a 09. Si cambia uno, hay que volver a correr los que lo leen. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` su salida de consola de 01 (`m2_series_log.txt`) y 02 (`m2_tramos_final_log.txt`).
