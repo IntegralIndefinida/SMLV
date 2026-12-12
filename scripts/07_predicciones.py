@@ -12,7 +12,7 @@ formal, especificación principal). Aproximación de primer orden, como las elas
 Mordida: mínimo de 2026 sobre la mediana del salario de 2025 llevado a precios de 2026 (la r de 02), como el «nuevo
 mínimo sobre la mediana al momento del alza» de Cengiz et al. (2019).
 
-Uso: python scripts/07_predicciones.py   (después de 02)
+Uso: python scripts/07_predicciones.py   (después de 01 y 02)
 Salidas: output/m2_predicciones.csv (una fila por fuente y horizonte) y output/m2_predicciones_insumos.csv (d, E/b₋₁,
 banda y mordida)
 """

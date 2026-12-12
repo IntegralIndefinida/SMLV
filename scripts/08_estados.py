@@ -13,7 +13,7 @@ Efecto faro: el estimador de 02 con los cuenta propia en lugar de los asalariado
 lugar del salario; formales son los que cotizan a pensión o están pensionados. Los que no reportan ingreso o reportan
 cero (de 2 % a 13 % según el año) se reparten entre los tramos como los asalariados sin salario.
 
-Uso: python scripts/08_estados.py   (después de 02)
+Uso: python scripts/08_estados.py   (después de 02 y 07)
 Salidas: output/m2_estados.csv (efecto por zona y estado, con banda y p), m2_estados_diferencia.csv (Bogotá menos las
 otras 22 ciudades), m2_faro_cuenta_propia.csv (resumen de 02 para los cuenta propia, en cada W̄ de la rejilla) y
 m2_faro_cuenta_propia_perfil.csv (cambio de los cuenta propia por bandas de 0,25 mínimos, en fracción de la población)
