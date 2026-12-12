@@ -1,4 +1,5 @@
-"""Corre en orden todos los scripts del artículo (01 a 10) y guarda la salida de consola de 01 y 02 en output/.
+"""Corre la prueba con datos inventados (prueba_estimador.py) y, si pasa, en orden todos los scripts del artículo (01 a
+10); guarda la salida de consola de 01 y 02 en output/.
 
 Requiere la GEIH en data/GEIH/ y el entorno de requirements.lock (ver README). Cada script corre en su propio
 proceso, así que la memoria se libera entre uno y otro.
@@ -19,6 +20,8 @@ LOGS = {"01_series": "m2_series_log.txt", "02_tramos_final": "m2_tramos_final_lo
 
 def main():
     assert sorted(ORDEN) == sorted(p.stem for p in AQUI.glob("[0-9][0-9]_*.py")), "ORDEN no cubre todos los scripts numerados"
+    # segundos y sin la GEIH: si el estimador o la carga se rompen, para antes de reescribir output/
+    subprocess.run([sys.executable, str(AQUI / "prueba_estimador.py")], check=True)
     for s in ORDEN:
         print(f"== scripts/{s}", flush=True)
         p = subprocess.Popen([sys.executable, str(AQUI / f"{s}.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
