@@ -7,8 +7,8 @@ El análisis compara la distribución de los empleos asalariados por tramo de sa
 ## Contenido
 
 ```
-scripts/              01–06, funciones.py (carga de la GEIH 2010–2026, reponderación educativa, IPC e indicadores
-                      en niveles) y ejecutar.py (corre todo en orden)
+scripts/              01–10, funciones.py (carga de la GEIH 2010–2026, reponderación educativa, IPC e indicadores
+                      en niveles), ejecutar.py (corre todo en orden) y prueba_estimador.py (prueba sin la GEIH)
 output/               salidas: CSV, logs de consola de 01 y 02, y figuras (output/figuras/)
 data/                 anexo del IPC del DANE (ver «Datos») y, sin versionar, la GEIH cruda (data/GEIH/)
 requirements.in/.lock entorno fijado
@@ -44,6 +44,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
 
 ```bash
 python scripts/ejecutar.py       # 01 a 10, en ese orden
+python scripts/prueba_estimador.py   # prueba del estimador con datos inventados: segundos, sin la GEIH
 ```
 
 Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. Algunos leen salidas de otros: 03 y 07 las de 01 y 02; 04 y 05 las de 02; 08 las de 02 y 07; y 10 las de 02 a 09. Si cambia uno, hay que volver a correr los que lo leen. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` su salida de consola de 01 (`m2_series_log.txt`) y 02 (`m2_tramos_final_log.txt`).
