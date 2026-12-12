@@ -80,10 +80,8 @@ def main():
              "Bogotá": efectos({k: v[v["area"] == BOGOTA] for k, v in datos.items()}),
              "otras 22 ciudades": efectos({k: v[v["area"] != BOGOTA] for k, v in datos.items()})}
     tabla = pd.concat([resumen(e, z) for z, e in zonas.items()], ignore_index=True)
-    dif = zonas["Bogotá"] - zonas["otras 22 ciudades"]
-    dif = pd.DataFrame({"estado": dif.index, "diferencia": dif["2026_cf"], "min_normales": dif[NOR].min(axis=1),
-                        "max_normales": dif[NOR].max(axis=1),
-                        "p": [m02.p_rango(dif.loc[k, NOR], dif.loc[k, "2026_cf"]) for k in dif.index]})
+    dif = pd.DataFrame([{"estado": k, **m02.frente_a_placebos(s)}
+                        for k, s in (zonas["Bogotá"] - zonas["otras 22 ciudades"]).iterrows()])
 
     # Autoverificación: los asalariados coinciden con el empleo asalariado total de la tabla 1, y los efectos suman 0
     t1 = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante == 'principal'").set_index("grupo")

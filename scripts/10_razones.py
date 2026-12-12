@@ -21,7 +21,6 @@ REGLAS = [
     ("empleo_pct", ("empleo_pct_bajo", "empleo_pct_alto", "banda"), "p_empleo"),
     ("ventana_pct", ("ventana_pct_bajo", "ventana_pct_alto", "banda"), "p_ventana"),
     ("diferencia", ("min_normales", "max_normales"), "p_rango"),
-    ("diferencia", ("min_normales", "max_normales"), "p"),
     ("efecto", ("banda_baja", "banda_alta", "banda"), "p"),
     ("efecto_pp", ("min_placebos", "max_placebos"), "p"),
     ("efecto_composicion_fija", ("min_placebos", "max_placebos"), "p_composicion_fija"),
