@@ -20,7 +20,7 @@ import pandas as pd
 from matplotlib.ticker import FuncFormatter
 
 SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, b, cargar, inflacion_dic
+from funciones import MESES, SMLV, b, cargar, inflacion_dic
 
 WBAR = importlib.import_module("02_tramos_final").WBAR
 
@@ -140,7 +140,7 @@ def redondeo():
     filas = []
     for a, valores in ((2025, (SMLV[2025], 1_400_000)), (2026, (SMLV[2026], 1_750_000))):
         d = cargar(a)
-        d = d[d["mes"].between(2, 9) & d["salario"].notna() & b(d["asalariado"])]
+        d = d[d["mes"].isin(MESES) & d["salario"].notna() & b(d["asalariado"])]
         for v in valores:
             filas.append({"anio": a, "salario_reportado": v, "pct_asalariados": d.loc[d["salario"] == v, "fex"].sum() / d["fex"].sum()})
     pd.DataFrame(filas).to_csv(SALIDA / "m2_redondeo_minimo.csv", index=False)

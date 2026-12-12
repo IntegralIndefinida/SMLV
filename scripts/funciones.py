@@ -141,9 +141,10 @@ def ipc() -> pd.Series:
 
 
 def ipc_ene_ago(anios) -> dict:
-    """IPC medio de enero a agosto de cada año: los meses a los que se refieren los salarios de febrero–septiembre."""
+    """IPC medio de enero a agosto de cada año: los meses a los que se refieren los salarios de febrero–septiembre (MESES
+    corridos un mes atrás)."""
     p = ipc()
-    return {a: p.loc[(a, slice(1, 8))].mean() for a in anios}
+    return {a: p.loc[(a, slice(MESES[0] - 1, MESES[-1] - 1))].mean() for a in anios}
 
 
 def inflacion_dic() -> dict:
@@ -169,8 +170,8 @@ def indicadores(d: pd.DataFrame, smlmv: dict) -> dict:
     ocupado = b(d["estado"].isin(["formal", "informal"]))
     ind = {}
 
-    # Incumplimiento y concentración en el mínimo: asalariados de tiempo completo, febrero–septiembre
-    tc = b(horas.ge(40)) & b(d["mes"] >= 2)
+    # Incumplimiento y concentración en el mínimo: asalariados de tiempo completo (la ventana la pone `niveles`)
+    tc = b(horas.ge(40))
     bandas = {"bajo_ant": b(w < (1 - TOL) * m0), "entre": b(w >= (1 - TOL) * m0) & b(w < (1 - TOL) * m),
               "en_min": b(w >= (1 - TOL) * m) & b(w < (1 + TOL) * m), "sobre": b(w >= (1 + TOL) * m)}
     for g, u in (("asalariados", asal & tc), ("formal", af & tc), ("informal", asal & b(d["estado"].eq("informal")) & tc)):
@@ -184,7 +185,7 @@ def indicadores(d: pd.DataFrame, smlmv: dict) -> dict:
 
     # Asalariados formales: horas y contrataciones del año
     ind["horas_formal"] = (af & b(horas.notna()), horas.fillna(0).to_numpy(dtype=float))
-    ind["contratado_en_el_anio"] = (af & b(d["P6426"].notna()) & b(d["mes"] >= 2), b(d["P6426"] < d["mes"]))
+    ind["contratado_en_el_anio"] = (af & b(d["P6426"].notna()), b(d["P6426"] < d["mes"]))
 
     # Estados laborales de toda la población en edad de trabajar
     todos = np.ones(len(d), dtype=bool)

@@ -39,7 +39,7 @@ def indicadores(d: pd.DataFrame) -> dict:
 
 def deciles(d: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     """Media del log del salario y salario mínimo y máximo por decil, asalariados formales, febrero–septiembre."""
-    m = b(d["asal_formal"]) & b(d["salario"].notna()) & b(d["mes"].between(2, 9)) & b(d["fex"] > 0)
+    m = b(d["asal_formal"]) & b(d["salario"].notna()) & b(d["mes"].isin(funciones.MESES)) & b(d["fex"] > 0)
     s, w = d.loc[m, "salario"].to_numpy(), d.loc[m, "fex"].to_numpy()
     return funciones.medias_decil(np.log(s), w), funciones.limites_decil(s, w)
 
