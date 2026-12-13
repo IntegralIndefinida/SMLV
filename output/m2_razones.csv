@@ -190,9 +190,9 @@ m2_rev4_robustez.csv,empleo_pct,sin agosto,,informal,0.75,,,,,,,,0.0465108864237
 m2_rev4_robustez.csv,empleo_pct,sin salario repartido por celdas,,todos,0.75,,,,,,,,-0.010959082286866,0.05463230443987835,0.20059710823522425
 m2_rev4_robustez.csv,empleo_pct,sin salario repartido por celdas,,formal,0.75,,,,,,,,-0.0446326947255098,0.07144145979534755,0.6247449989595032
 m2_rev4_robustez.csv,empleo_pct,sin salario repartido por celdas,,informal,0.75,,,,,,,,0.0519076220173128,0.06162236437510955,0.8423503795040892
-m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,todos,0.75,,,,,,,,-0.008306850335621,0.07009342233581185,0.11851112499292102
-m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,formal,0.75,,,,,,,,-0.0377456913394437,0.07737422827776205,0.48783286346898663
-m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,informal,0.75,,,,,,,,0.0470536707253753,0.06951744727803155,0.6768613142134879
+m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,todos,0.75,,,,,,,,-0.0083068503356208,0.0700934223358101,0.11851112499292112
+m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,formal,0.75,,,,,,,,-0.0377456913394433,0.07737422827776119,0.48783286346898685
+m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,informal,0.75,,,,,,,,0.0470536707253743,0.0695174472780301,0.6768613142134878
 m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,todos,0.75,,,,,,,,-0.0304018595000938,0.0837644170716492,0.36294479879313307
 m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,formal,0.75,,,,,,,,-0.06342021954615,0.0906700124086834,0.6994619043426566
 m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,informal,0.75,,,,,,,,0.0330247096640548,0.0755276294843893,0.43725335866499854

@@ -94,7 +94,7 @@ def main():
     # febrero–septiembre de 2025 (promedio mensual). Fracción de b₋₁ × b₋₁ (fracción de la población) × población.
     d25 = datos[2025][b(datos[2025]["mes"].isin(m02.MESES))]
     pob = d25["fex"].sum() / d25["mes"].nunique()
-    b1 = t1["total_asalariados_pp"] / t1["empleo_pct"]
+    b1 = t1["b1"]
     pred = pd.read_csv(SALIDA / "m2_predicciones.csv")
     fl = pred[pred["fuente"].eq("Flórez et al. (2022)") & pred["horizonte"].eq("febrero–septiembre")].squeeze()
     filas_emp = [(g, c, t1.loc[g, c]) for g in m02.GRUPOS for c in ("empleo_pct", "empleo_pct_bajo", "empleo_pct_alto")]

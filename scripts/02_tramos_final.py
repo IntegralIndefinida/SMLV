@@ -164,7 +164,8 @@ def frente_a_placebos(s: pd.Series) -> dict:
 
 def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str) -> list[dict]:
     """Por grupo: empleo asalariado total (estimación principal), empleo y salario de la ventana 1 + W̄ y elasticidad de
-    la ventana. Empleo en fracción de b₋₁; banda simétrica de `banda`; p de rango."""
+    la ventana. Empleo en fracción de b₋₁ (columna b1, en fracción de la población de 15+); banda simétrica de `banda`;
+    p de rango."""
     filas = []
     for g in GRUPOS:
         x = res[(res["grupo"] == g) & (res["wbar"] == wbar)]
@@ -182,7 +183,7 @@ def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str
                       "salarial_min_normales": nor["efecto_salarial"].min(), "salarial_max_normales": nor["efecto_salarial"].max(),
                       "arriba_min_normales": nor["arriba"].min(), "arriba_max_normales": nor["arriba"].max(),
                       "elasticidad": pct(v["neto"]) / v["efecto_salarial"],
-                      "total_asalariados_pp": v["total"], "arriba_pp": v["arriba"]})
+                      "total_asalariados_pp": v["total"], "arriba_pp": v["arriba"], "b1": v["bajo_minimo_antes"]})
     return filas
 
 

@@ -203,7 +203,7 @@ def main():
         return pd.Series({ev: resid(ev) for ev in [*nor, "2026_cf"]})
     for g in m02.GRUPOS:
         c = perfil[perfil["grupo"] == g].groupby("evento")["cambio_bruto"].sum()
-        b1 = t1.loc[g, "total_asalariados_pp"] / t1.loc[g, "empleo_pct"]   # b₋₁ de la especificación principal
+        b1 = t1.loc[g, "b1"]   # b₋₁ de la especificación principal
         assert np.isclose(con_recta(c, 0)["2026_cf"] / b1, t1.loc[g, "empleo_pct"])
         e = con_recta(c, 1)
         lo, hi = m02.banda(e[nor], e["2026_cf"])
