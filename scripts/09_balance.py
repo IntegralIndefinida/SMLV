@@ -49,9 +49,8 @@ def main():
                         "p_composicion_fija": [m02.p_rango(placebo.loc[k], cf[k]) for k in cf.index]})
     # Autoverificación, como en 02: en enero–septiembre, la ventana con la que repondera `reponderar`, la composición fija
     # lleva la educación superior de 2026 a la de 2025 (en febrero–septiembre queda un residuo: la fila educacion_superior)
-    sup = lambda d: np.average(m02.b(d["educ"].eq("superior")), weights=d["fex"])
-    s25 = sup(datos[2025][datos[2025]["mes"].isin(m02.MESES_2026)])
-    assert abs(sup(datos["2026_cf"]) - s25) < 0.005, f"la composición fija no lleva 2026 a la educación de 2025"
+    s25 = m02.superior(datos[2025][datos[2025]["mes"].isin(m02.MESES_2026)])
+    assert abs(m02.superior(datos["2026_cf"]) - s25) < 0.005, "la composición fija no lleva 2026 a la educación de 2025"
     out.rename_axis("indicador").to_csv(SALIDA / "m2_balance.csv")
     pd.set_option("display.width", 250)
     print(out.round(4).to_string())

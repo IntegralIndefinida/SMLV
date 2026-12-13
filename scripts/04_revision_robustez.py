@@ -117,12 +117,8 @@ def main():
     pd.DataFrame(filas).to_csv(SALIDA / "m2_rev_bogota.csv", index=False)
 
     # RR-05: sin comercio ni alojamiento y comida
-    def sin_ramas(v):
-        v = v.copy()
-        fuera = m02.b(v["RAMA2D_R4"].isin([45, 46, 47, 55, 56]))
-        v["asalariado"], v["asal_formal"] = m02.b(v["asalariado"]) & ~fuera, m02.b(v["asal_formal"]) & ~fuera
-        return v
-    datos = m02.con_composicion_fija({a: sin_ramas(v) for a, v in base.items()})
+    datos = m02.con_composicion_fija({a: m02.solo(v, ~m02.b(v["RAMA2D_R4"].isin([45, 46, 47, 55, 56])))
+                                      for a, v in base.items()})
     res, _ = m02.estimar(datos, precios)
     pd.DataFrame(m02.resumir(res, NOR, WBAR, "2026_cf", "sin comercio ni alojamiento")).to_csv(SALIDA / "m2_rev_sin_comercio.csv", index=False)
 
@@ -154,7 +150,6 @@ def main():
     # RF-12: reponderación simétrica. Cada año t (los normales y 2026) va a la composición educativa de t − 1, así el
     # contrafactual también pierde la deriva educativa normal. En 3 niveles (`educ`) porque P3042 empieza en 2022: se
     # compara con la variante «educación en 3 niveles» de arriba, que solo repondera 2026.
-    sup = lambda d: np.average(m02.b(d["educ"].eq("superior")), weights=d["fex"])
     post = {}
     for t in [*NOR, 2026]:
         par = pd.concat([base[t - 1], base[t]], ignore_index=True)
@@ -162,7 +157,8 @@ def main():
         post[t] = rep[rep["anio"] == t].reset_index(drop=True)
         assert np.allclose(post[t].groupby("mes")["fex"].sum(), base[t].groupby("mes")["fex"].sum())
         ene_sep = lambda d: d[d["mes"].isin(m02.MESES_2026)]
-        assert abs(sup(ene_sep(post[t])) - sup(ene_sep(base[t - 1]))) < 0.005, f"{t} no quedó con la educación de {t - 1}"
+        assert abs(m02.superior(ene_sep(post[t])) - m02.superior(ene_sep(base[t - 1]))) < 0.005, \
+            f"{t} no quedó con la educación de {t - 1}"
     res_s, _ = m02.estimar({**base, "2026_cf": post[2026]}, precios,
                            post={**base, **{t: post[t] for t in NOR}, "2026_cf": post[2026]})
     filas_4 = m02.resumir(res_s, NOR, WBAR, "2026_cf", "reponderación simétrica (educación en 3 niveles)")

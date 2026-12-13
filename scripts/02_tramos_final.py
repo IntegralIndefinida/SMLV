@@ -198,12 +198,22 @@ def derrames(perfil: pd.DataFrame, normales, grupo="todos", evento="2026_cf", an
     return out.reset_index()
 
 
+def solo(d: pd.DataFrame, quedan) -> pd.DataFrame:
+    """d con los asalariados (y los formales) reducidos a los de `quedan`: las variantes de robustez que dejan fuera a
+    algunos (salarios redondos, tiempo parcial y, en 04, comercio y alojamiento)."""
+    d = d.copy()
+    d["asalariado"], d["asal_formal"] = b(d["asalariado"]) & quedan, b(d["asal_formal"]) & quedan
+    return d
+
+
 def sin_redondos(d: pd.DataFrame) -> pd.DataFrame:
     """Sin los asalariados con salario múltiplo de 500.000 pesos, que se apilan y cambian de tramo con el mínimo."""
-    d = d.copy()
-    r = (d["salario"] % 500_000 == 0).to_numpy()
-    d["asalariado"], d["asal_formal"] = b(d["asalariado"]) & ~r, b(d["asal_formal"]) & ~r
-    return d
+    return solo(d, ~(d["salario"] % 500_000 == 0).to_numpy())
+
+
+def superior(d: pd.DataFrame) -> float:
+    """Fracción ponderada con educación superior: la autoverificación de la composición fija (02, 04 y 09)."""
+    return np.average(b(d["educ"].eq("superior")), weights=d["fex"])
 
 
 def con_composicion_fija(datos: dict) -> dict:
@@ -217,8 +227,7 @@ def main():
     datos = con_composicion_fija(base)
     # Autoverificación: con la composición fija, 2026 tiene la fracción con educación superior de 2025 (41,4 % sin
     # reponderar). Si P3042 llegara vacío, reponderar dejaría los pesos igual sin fallar.
-    sup = lambda d: np.average(b(d["educ"].eq("superior")), weights=d["fex"])
-    s25, s26 = sup(datos[2025][datos[2025]["mes"].isin(MESES_2026)]), sup(datos["2026_cf"])
+    s25, s26 = superior(datos[2025][datos[2025]["mes"].isin(MESES_2026)]), superior(datos["2026_cf"])
     assert abs(s26 - s25) < 0.005, f"la composición fija no lleva 2026 a la educación de 2025: {s26:.4f} frente a {s25:.4f}"
 
     # § 4.2: fracción de los asalariados sin salario reportado (tramos() los reparte entre los tramos)
@@ -248,12 +257,7 @@ def main():
     r, _ = estimar(datos, p90)
     filas += resumir(r, NORMALES, wbar, "2026_cf", "deflactor: percentil 90 del salario formal (desvío del plan)")
 
-    def tiempo_completo(d):
-        d = d.copy()
-        tc = b(d["P6800"] >= 40)
-        d["asalariado"], d["asal_formal"] = b(d["asalariado"]) & tc, b(d["asal_formal"]) & tc
-        return d
-    r, _ = estimar({k: tiempo_completo(v) for k, v in datos.items()}, precios)
+    r, _ = estimar({k: solo(v, b(v["P6800"] >= 40)) for k, v in datos.items()}, precios)
     filas += resumir(r, NORMALES, wbar, "2026_cf", "solo tiempo completo")
 
     # «Sin Bogotá» de la tabla 7 es la variante «resto» de m2_rev_bogota_resumen.csv (04)
