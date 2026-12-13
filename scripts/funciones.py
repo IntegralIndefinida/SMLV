@@ -9,6 +9,9 @@ import dane_data as dd
 import numpy as np
 import pandas as pd
 
+# las salidas se generan con la versión que fija requirements.lock (un dane-data editable puede ir por delante)
+assert dd.__version__ == "0.6.1", f"dane-data {dd.__version__}: las salidas usan la 0.6.1 (commit 202cdb1)"
+
 RAIZ = Path(__file__).resolve().parents[1]   # raíz del repositorio
 GEIH = RAIZ / "data" / "GEIH"           # data/ (GEIH 2007–2026) y empalme/ (series de empalme 2010–2020)
 INSUMOS = RAIZ / "data"                 # anexo del IPC; versionado por una excepción en .gitignore
