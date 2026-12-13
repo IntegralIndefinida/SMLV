@@ -142,15 +142,15 @@ m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.25,,0.0025546827415725,0
 m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.5,,-0.0017085645112798,0.0043007390057142,0.39727230808698377
 m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.75,,0.0013070826314704,0.003481016748442,0.3754887511114135
 m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,4.0,,0.0002393942313581,0.0033691224047309,0.07105536771888851
-m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,todos,0.75,,,,,,,,0.1203878120001877,0.0213368437923656,5.642250239618987
-m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,formal,0.75,,,,,,,,0.1248221674518259,0.0250869612232772,4.97557939923024
-m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,informal,0.75,,,,,,,,0.1250758078581952,0.0329894186002681,3.791391699676051
-m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,0.009844432089709,0.054275125687487755,0.1813801804235798
-m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,0.0053556173729277,0.0708844626908275,0.07555417886550081
-m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,0.0183293446028736,0.0616267278308045,0.2974252446632671
-m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,-0.0336705270985304,0.08148204940982945,0.4132263160095309
-m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,-0.0603969245914578,0.09201966241975025,0.6563480347923419
-m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,0.0180072416138972,0.07828246299091435,0.23002906303532075
+m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,todos,0.75,,,,,,,,0.1203363475501244,0.0213368437923656,5.639838240423411
+m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,formal,0.75,,,,,,,,0.1247790099626842,0.0250869612232772,4.973859083694309
+m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,informal,0.75,,,,,,,,0.125037056476988,0.0329894186002681,3.790217038743807
+m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,0.0098195009585264,0.0542751256874877,0.18092083314677862
+m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,0.0053341150429091,0.07088446269082754,0.07525083552053694
+m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,0.0182978639460173,0.0616267278308045,0.29691441668384344
+m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,-0.033769547366,0.08148204940982945,0.41444155627639706
+m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,-0.0605542960102242,0.09201966241975025,0.6580582281861033
+m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,0.0180169429993456,0.07828246299091435,0.23015299098901232
 m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,todos,0.75,,,,,,,,0.1155729124281437,0.0213368437923656,5.416588955368184
 m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,formal,0.75,,,,,,,,0.1218068104037564,0.0250869612232772,4.855383213600883
 m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,informal,0.75,,,,,,,,0.1239001787080659,0.0329894186002681,3.7557551471082604

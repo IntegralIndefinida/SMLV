@@ -7,7 +7,7 @@ RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área
 RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) y alojamiento y comida (55–56), las ramas
        con más trabajo nocturno y dominical, que la reforma laboral de 2025 encareció.
 RR-06: la especificación principal reponderando 2026 solo por área × sexo × edad: lleva la estructura de 2026 a la de
-       febrero–septiembre de 2025 dentro de cada mes, sin tocar la educación. La composición fija de 02 hace lo contrario:
+       enero–septiembre de 2025 dentro de cada mes, sin tocar la educación. La composición fija de 02 hace lo contrario:
        conserva área × sexo × edad y fija la educación dentro de cada celda.
 
 Uso: python scripts/04_revision_robustez.py
@@ -69,8 +69,9 @@ def pib_ene_sep() -> pd.Series:
 
 
 def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
-    """2026 con la participación de cada área × sexo × edad de 2025 y el total mensual de 2026."""
-    ref = d25[d25["mes"].isin(m02.MESES)]
+    """2026 con la participación de cada área × sexo × edad de 2025 y el total mensual de 2026. 2025 en enero–septiembre
+    (MESES_2026), la misma ventana con la que `reponderar` fija la composición de la especificación principal."""
+    ref = d25[d25["mes"].isin(m02.MESES_2026)]
     p25 = ref.groupby(celda(ref))["fex"].sum()
     p25 /= p25.sum()
     d = d26.copy()
