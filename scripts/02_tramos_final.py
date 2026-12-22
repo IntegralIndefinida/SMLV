@@ -209,23 +209,25 @@ def sin_redondos(d: pd.DataFrame) -> pd.DataFrame:
 
 
 def superior(d: pd.DataFrame) -> float:
-    """Fracción ponderada con educación superior: la autoverificación de la composición fija (02, 04 y 09)."""
+    """Fracción ponderada con educación superior: la autoverificación de `con_composicion_fija` y la de 04."""
     return np.average(b(d["educ"].eq("superior")), weights=d["fex"])
 
 
 def con_composicion_fija(datos: dict) -> dict:
+    """datos con el evento «2026_cf»: 2026 con la composición educativa de 2025."""
     rep = reponderar(pd.concat([datos[2025], datos[2026]], ignore_index=True))
-    return {**datos, "2026_cf": rep[rep["anio"] == 2026].reset_index(drop=True)}
+    cf = rep[rep["anio"] == 2026].reset_index(drop=True)
+    # Autoverificación: en enero–septiembre, la ventana de `reponderar`, 2026 queda con la fracción con educación superior
+    # de 2025 (41,4 % sin reponderar). Si P3042 llegara vacío, reponderar dejaría los pesos igual sin fallar.
+    s25, s26 = superior(datos[2025][datos[2025]["mes"].isin(MESES_2026)]), superior(cf)
+    assert abs(s26 - s25) < 0.005, f"la composición fija no lleva 2026 a la educación de 2025: {s26:.4f} frente a {s25:.4f}"
+    return {**datos, "2026_cf": cf}
 
 
 def main():
     precios = ipc_ene_ago(ANIOS)
     base = {a: cargar(a) for a in ANIOS}
     datos = con_composicion_fija(base)
-    # Autoverificación: con la composición fija, 2026 tiene la fracción con educación superior de 2025 (41,4 % sin
-    # reponderar). Si P3042 llegara vacío, reponderar dejaría los pesos igual sin fallar.
-    s25, s26 = superior(datos[2025][datos[2025]["mes"].isin(MESES_2026)]), superior(datos["2026_cf"])
-    assert abs(s26 - s25) < 0.005, f"la composición fija no lleva 2026 a la educación de 2025: {s26:.4f} frente a {s25:.4f}"
 
     # § 4.2: fracción de los asalariados sin salario reportado (tramos() los reparte entre los tramos)
     sin = pd.Series({str(a): tramos(d, 1.0, 1.0).attrs["sin_salario"] for a, d in datos.items()}, name="sin_salario")

@@ -47,10 +47,7 @@ def main():
                         "min_placebos": placebo.min(axis=1), "max_placebos": placebo.max(axis=1),
                         "p_sin_reponderar": [m02.p_rango(placebo.loc[k], sin[k]) for k in sin.index],
                         "p_composicion_fija": [m02.p_rango(placebo.loc[k], cf[k]) for k in cf.index]})
-    # Autoverificación, como en 02: en enero–septiembre, la ventana con la que repondera `reponderar`, la composición fija
-    # lleva la educación superior de 2026 a la de 2025 (en febrero–septiembre queda un residuo: la fila educacion_superior)
-    s25 = m02.superior(datos[2025][datos[2025]["mes"].isin(m02.MESES_2026)])
-    assert abs(m02.superior(datos["2026_cf"]) - s25) < 0.005, "la composición fija no lleva 2026 a la educación de 2025"
+    # la composición se fija con enero–septiembre: en febrero–septiembre queda un residuo (la fila educacion_superior)
     out.rename_axis("indicador").to_csv(SALIDA / "m2_balance.csv")
     pd.set_option("display.width", 250)
     print(out.round(4).to_string())
