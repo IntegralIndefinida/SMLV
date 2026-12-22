@@ -17,12 +17,12 @@ Salidas: output/m2_predicciones.csv (una fila por fuente y horizonte) y output/m
 banda y mordida)
 """
 import importlib
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-SALIDA = Path(__file__).resolve().parents[1] / "output"
+from funciones import SALIDA
+
 m02 = importlib.import_module("02_tramos_final")
 
 # Flórez et al. (2022, tabla 1) dan el efecto por 1 % de costo de cumplimiento; Arango et al. (2022, p. 21) lo llevan a

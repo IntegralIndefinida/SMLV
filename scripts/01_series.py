@@ -17,15 +17,11 @@ Uso: python scripts/01_series.py
 Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv (por año),
 m2_series_jerarquia_resumen.csv (las filas de las tablas 2 y A2), m2_salto_educativo.csv
 """
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
 import funciones
-from funciones import NORMALES, SMLV, b, cargar, reponderar
-
-SALIDA = Path(__file__).resolve().parents[1] / "output"
+from funciones import NORMALES, SALIDA, SMLV, b, cargar, reponderar
 
 ANIOS = range(2010, 2027)
 EDADES = ([14, 24, 34, 44, 54, 200], ["15–24", "25–34", "35–44", "45–54", "55 o más"])
@@ -138,7 +134,7 @@ def main():
     dif = o.diff().loc[NORMALES]
     c26 = t.loc[("composicion_fija", 2026)] - o.loc[2025]
     cam = pd.DataFrame({"nivel_2025": o.loc[2025], "cambio_2026": c26, "cambio_2026_original": o.loc[2026] - o.loc[2025],
-                        "minimo": dif.min(), "maximo": dif.max(), "desviacion": dif.std(), "z": (c26 - dif.mean()) / dif.std()})
+                        "minimo": dif.min(), "maximo": dif.max()})
     cam["fuera_del_rango"] = (cam["cambio_2026"] < cam["minimo"]) | (cam["cambio_2026"] > cam["maximo"])
     cam.to_csv(SALIDA / "m2_series_cambios.csv")
 

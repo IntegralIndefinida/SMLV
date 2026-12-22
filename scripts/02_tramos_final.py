@@ -21,13 +21,10 @@ m2_tramos_final_perfil.csv (cambio por tramo de la especificación principal, pa
 m2_tramos_final_deflactor.csv (crecimiento de los salarios altos frente al IPC, para leer esa prueba)
 y m2_tramos_sin_salario.csv (asalariados sin salario reportado, por año)
 """
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
-SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import MESES, MESES_2026, NORMALES, SMLV, b, cargar, cuantil, ipc_ene_ago, reponderar  # 04, 07, 08 y 09 los usan como m02.*
+from funciones import MESES, MESES_2026, NORMALES, SALIDA, SMLV, b, cargar, cuantil, ipc_ene_ago, reponderar  # 04, 07, 08 y 09 los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 ANCHO, TOPE = 0.05, 4.0
@@ -102,7 +99,6 @@ def estimar(datos: dict, precios: dict, normales=NORMALES, post: dict | None = N
     """Estadísticos por evento, grupo y W̄ de la rejilla GRID, con el contrafactual dado.
     precios: índice con el que el salario de t − 1 pasa a precios de t (el IPC de `ipc_ene_ago` o `indice_p90`).
     post: datos del año t de cada evento, si difieren de los del año t como base del evento t + 1 (04 los repondera)."""
-    bordes = BORDES
     eventos = {t: (t - 1, t) for t in [*normales, 2026]}
     eventos["2026_cf"] = (2025, "2026_cf")
     niveles = {}
@@ -121,7 +117,7 @@ def estimar(datos: dict, precios: dict, normales=NORMALES, post: dict | None = N
             otros = [n for n in normales if n != ev]
             cf = np.mean([cambios[n] for n in otros], axis=0)
             cf_crec = {w: np.mean([crec[n][w] for n in otros]) for w in GRID}
-            e = pd.DataFrame({"tramo": bordes[:-1], "cambio": cambios[ev] - cf})
+            e = pd.DataFrame({"tramo": BORDES[:-1], "cambio": cambios[ev] - cf})
             pre = niveles[(ev, "pre")].query("grupo == @g")
             for fila in estadisticos(e, pre, cf_crec, crec[ev]):
                 resumen.append({"evento": str(ev), "grupo": g, **fila})
@@ -249,23 +245,22 @@ def main():
     # que cambian de tramo. Sin salarios redondos ninguna banda sale del rango: el fin del exceso es aproximado.
     fuera = der.query("muestra == 'completa' and fuera and banda < 2.5")["banda"]
     assert np.isclose(fuera.max() + 0.25 - 1 + 0.25, WBAR), f"el perfil de derrames ya no da W̄ = {WBAR}: {fuera.tolist()}"
-    wbar = WBAR
     estab = pd.DataFrame([f for w in GRID for f in resumir(res, NORMALES, w, "2026_cf", "estabilidad")])
-    filas = resumir(res, NORMALES, wbar, "2026_cf", "principal")
-    filas += resumir(res, NORMALES, wbar, "2026", "sin composición fija")
+    filas = resumir(res, NORMALES, WBAR, "2026_cf", "principal")
+    filas += resumir(res, NORMALES, WBAR, "2026", "sin composición fija")
     # El percentil 90 del salario formal no depende del mínimo para escoger a quién mide
     p90 = indice_p90(datos)
     r, _ = estimar(datos, p90)
-    filas += resumir(r, NORMALES, wbar, "2026_cf", "deflactor: percentil 90 del salario formal (desvío del plan)")
+    filas += resumir(r, NORMALES, WBAR, "2026_cf", "deflactor: percentil 90 del salario formal (desvío del plan)")
 
     r, _ = estimar({k: solo(v, b(v["P6800"] >= 40)) for k, v in datos.items()}, precios)
-    filas += resumir(r, NORMALES, wbar, "2026_cf", "solo tiempo completo")
+    filas += resumir(r, NORMALES, WBAR, "2026_cf", "solo tiempo completo")
 
     # «Sin Bogotá» de la tabla 7 es la variante «resto» de m2_rev_bogota_resumen.csv (04)
 
     for nombre, nor in (("contrafactual 2011–2019", [*range(2011, 2020)]), ("contrafactual 2023–2025", [2023, 2024, 2025])):
         r, _ = estimar(datos, precios, normales=nor)
-        filas += resumir(r, nor, wbar, "2026_cf", nombre)
+        filas += resumir(r, nor, WBAR, "2026_cf", nombre)
 
     # Para leer la prueba del deflactor: crecimiento de los salarios altos frente al IPC y al alza, por año. 2026 con la
     # composición educativa de 2025, la misma base del deflactor de la tabla 7 y del resto del artículo
@@ -283,7 +278,7 @@ def main():
     perfil[perfil["evento"].isin(["2026_cf", *map(str, NORMALES)])].to_csv(SALIDA / "m2_tramos_final_perfil.csv", index=False)
 
     pd.set_option("display.width", 250, "display.max_rows", 200, "display.max_columns", 30)
-    print(f"W̄ = {wbar}")
+    print(f"W̄ = {WBAR}")
     print(cob.round(3).to_string(index=False))
     print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
     cols = ["efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto", "p_empleo",

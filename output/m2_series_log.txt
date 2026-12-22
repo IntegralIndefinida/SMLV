@@ -8,7 +8,6 @@
 2017 318610 personas-mes; 18.01 millones
 2018 320085 personas-mes; 18.4 millones
 2019 318079 personas-mes; 18.93 millones
-Meses sin módulos, o sin una de sus partes, que sí traen los demás meses de su año; sus variables quedan vacías en esos meses: no_ocupados, otras, otros_ingresos, vivienda en Marzo 2020, Abril 2020; otras, otros_ingresos, vivienda en Mayo 2020, Junio 2020, Julio 2020. De marzo a julio de 2020 es el formulario reducido del operativo telefónico del DANE (la condición de actividad sale igual, de las marcas de Características); en otro mes, vuelva a descargarlo con dane_data.geih.download(...).
 2020 264604 personas-mes; 25.8 millones
 2021 300815 personas-mes; 20.08 millones
 2022 326484 personas-mes; 19.99 millones
@@ -104,31 +103,31 @@ original         2026  17.5  16.2  13.9  12.9  11.0       16.3
                  2023   2.6  -1.7  -1.1  -2.3  -1.0        3.1
                  2024   3.9   0.4  -2.9  -2.6  -2.3        4.5
                  2025   5.2   3.5   0.7  -0.9  -1.8        4.2
-                       nivel_2025  cambio_2026  cambio_2026_original  minimo  maximo  desviacion       z  fuera_del_rango
-indicador                                                                                                                
-bajo_ant_asalariados       0.0865      -0.0223               -0.0258 -0.0178  0.0096      0.0098 -1.8704             True
-bajo_ant_formal            0.0062      -0.0016               -0.0018 -0.0049  0.0010      0.0020 -0.1722            False
-bajo_ant_informal          0.4527      -0.1186               -0.1224 -0.0520  0.0462      0.0361 -3.2459             True
-bajo_min_asalariados       0.1003       0.0017               -0.0035 -0.0237  0.0191      0.0114  0.5524            False
-bajo_min_formal            0.0110      -0.0020               -0.0024 -0.0147  0.0108      0.0060 -0.1224            False
-bajo_min_informal          0.5079       0.0157                0.0114 -0.0621  0.0691      0.0358  0.5427            False
-contratado_en_el_anio      0.1354      -0.0067               -0.0093 -0.0103  0.0197      0.0092 -0.7612            False
-cotiza_indep               0.2388       0.0094                0.0268 -0.0037  0.0184      0.0070  0.2389            False
-desempleo                  0.0586       0.0003               -0.0000 -0.0109  0.0049      0.0047  0.5637            False
-en_min_asalariados         0.2874       0.0038               -0.0054 -0.0305  0.0568      0.0297 -0.0124            False
-en_min_formal              0.3094       0.0002               -0.0124 -0.0237  0.0438      0.0231 -0.1914            False
-en_min_informal            0.1871       0.0207                0.0229 -0.0825  0.1077      0.0639  0.3317            False
-entre_asalariados          0.0139       0.0240                0.0223 -0.0246  0.0302      0.0162  1.5174            False
-entre_formal               0.0048      -0.0003               -0.0005 -0.0156  0.0156      0.0071 -0.0553            False
-entre_informal             0.0552       0.1342                0.1337 -0.0672  0.0990      0.0583  2.3412             True
-formal                     0.3481      -0.0008                0.0091 -0.0031  0.0153      0.0060 -1.1274            False
-horas_formal              46.3775      -1.6787               -1.7604 -0.9365  0.1740      0.3687 -3.7431             True
-inactividad                0.3407       0.0045                0.0023 -0.0090  0.0097      0.0065  0.4350            False
-informal                   0.2527      -0.0040               -0.0115 -0.0171  0.0054      0.0070  0.1816            False
-ocupados_cotizan           0.5702       0.0031                0.0172 -0.0009  0.0203      0.0072 -0.8652            False
-sobre_asalariados          0.6123      -0.0055                0.0089 -0.0521  0.0294      0.0273 -0.2177            False
-sobre_formal               0.6797       0.0018                0.0148 -0.0397  0.0249      0.0224  0.2311            False
-sobre_informal             0.3050      -0.0363               -0.0343 -0.0948  0.0547      0.0560 -0.7252            False
+                       nivel_2025  cambio_2026  cambio_2026_original  minimo  maximo  fuera_del_rango
+indicador                                                                                            
+bajo_ant_asalariados       0.0865      -0.0223               -0.0258 -0.0178  0.0096             True
+bajo_ant_formal            0.0062      -0.0016               -0.0018 -0.0049  0.0010            False
+bajo_ant_informal          0.4527      -0.1186               -0.1224 -0.0520  0.0462             True
+bajo_min_asalariados       0.1003       0.0017               -0.0035 -0.0237  0.0191            False
+bajo_min_formal            0.0110      -0.0020               -0.0024 -0.0147  0.0108            False
+bajo_min_informal          0.5079       0.0157                0.0114 -0.0621  0.0691            False
+contratado_en_el_anio      0.1354      -0.0067               -0.0093 -0.0103  0.0197            False
+cotiza_indep               0.2388       0.0094                0.0268 -0.0037  0.0184            False
+desempleo                  0.0586       0.0003               -0.0000 -0.0109  0.0049            False
+en_min_asalariados         0.2874       0.0038               -0.0054 -0.0305  0.0568            False
+en_min_formal              0.3094       0.0002               -0.0124 -0.0237  0.0438            False
+en_min_informal            0.1871       0.0207                0.0229 -0.0825  0.1077            False
+entre_asalariados          0.0139       0.0240                0.0223 -0.0246  0.0302            False
+entre_formal               0.0048      -0.0003               -0.0005 -0.0156  0.0156            False
+entre_informal             0.0552       0.1342                0.1337 -0.0672  0.0990             True
+formal                     0.3481      -0.0008                0.0091 -0.0031  0.0153            False
+horas_formal              46.3775      -1.6787               -1.7604 -0.9365  0.1740             True
+inactividad                0.3407       0.0045                0.0023 -0.0090  0.0097            False
+informal                   0.2527      -0.0040               -0.0115 -0.0171  0.0054            False
+ocupados_cotizan           0.5702       0.0031                0.0172 -0.0009  0.0203            False
+sobre_asalariados          0.6123      -0.0055                0.0089 -0.0521  0.0294            False
+sobre_formal               0.6797       0.0018                0.0148 -0.0397  0.0249            False
+sobre_informal             0.3050      -0.0363               -0.0343 -0.0948  0.0547            False
 anio
 2010    29.1
 2011    29.5

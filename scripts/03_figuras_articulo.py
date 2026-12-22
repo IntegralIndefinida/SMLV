@@ -11,7 +11,6 @@ inglés, con sufijo _en, para la versión de ../../SSRN/), output/m2_alzas.csv, 
 (los datos de las figuras 1, 2 y 3, que también lee el Excel de ../../andes/) y m2_redondeo_minimo.csv
 """
 import importlib
-from pathlib import Path
 
 import matplotlib
 
@@ -20,8 +19,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import FuncFormatter
 
-SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import MESES, SMLV, b, cargar, inflacion_dic
+from funciones import MESES, SALIDA, SMLV, b, cargar, inflacion_dic
 
 WBAR = importlib.import_module("02_tramos_final").WBAR
 

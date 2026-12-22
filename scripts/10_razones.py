@@ -7,12 +7,11 @@ que la banda de efectos compatibles excluya el cero, porque la banda es el efect
 No estima nada: lee las salidas de 02 a 09 y aplica la fórmula a cada fila. Salida: output/m2_razones.csv, una fila por
 archivo, fila de origen y medida.
 """
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
-SALIDA = Path(__file__).resolve().parents[1] / "output"
+from funciones import SALIDA
+
 IDS = ["variante", "zona", "grupo", "wbar", "estado", "quien", "desde", "hasta", "indicador", "banda", "medida"]
 
 # (columna del efecto, cómo sacar el mayor |falso 2026|, columna del p de rango) según las columnas de cada salida

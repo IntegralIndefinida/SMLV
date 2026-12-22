@@ -22,12 +22,12 @@ m2_estados_eventos.csv (efecto de cada estado en cada falso 2026, 23 ciudades) y
 y la predicción de Flórez et al. para febrero–septiembre en número de empleos)
 """
 import importlib
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-SALIDA = Path(__file__).resolve().parents[1] / "output"
+from funciones import SALIDA
+
 m02 = importlib.import_module("02_tramos_final")
 b, NOR = m02.b, [str(n) for n in m02.NORMALES]
 BOGOTA = 11

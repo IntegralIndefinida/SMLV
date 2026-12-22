@@ -18,13 +18,11 @@ m2_zonas_derrames.csv (perfil de derrames por zona), m2_zonas_muestra.csv (asala
 de 2025)
 """
 import importlib
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import SMLV, ZONAS, b, cargar, cuantil, ipc_ene_ago
+from funciones import SALIDA, SMLV, ZONAS, b, cargar, cuantil, ipc_ene_ago
 
 m02 = importlib.import_module("02_tramos_final")
 WBAR, NOR = m02.WBAR, m02.NORMALES

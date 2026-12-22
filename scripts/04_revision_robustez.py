@@ -19,13 +19,11 @@ m2_rev4_robustez.csv (RF-12: reponderación simétrica; RF-13: sin agosto y sala
 RF-11: contrafactual con el ciclo, con el PIB de `data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02)
 """
 import importlib
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-SALIDA = Path(__file__).resolve().parents[1] / "output"
-from funciones import INSUMOS, celda, reponderar   # las celdas de funciones.reponderar
+from funciones import INSUMOS, SALIDA, celda, reponderar   # las celdas de funciones.reponderar
 
 m02 = importlib.import_module("02_tramos_final")
 WBAR, NOR = m02.WBAR, m02.NORMALES

@@ -12,12 +12,12 @@ Uso: python scripts/09_balance.py   (después de 02)
 Salida: output/m2_balance.csv
 """
 import importlib
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-SALIDA = Path(__file__).resolve().parents[1] / "output"
+from funciones import SALIDA
+
 m02 = importlib.import_module("02_tramos_final")
 EXTRA = ("P4030S1A1", "P5090", "P5000")
 NOR = [str(n) for n in m02.NORMALES]
