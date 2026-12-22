@@ -70,6 +70,11 @@ nor = pd.Series(np.random.default_rng(0).normal(size=12))
 bajo, alto = m02.banda(nor, 0.3)
 assert all((bajo <= t <= alto) == (m02.p_rango(nor, 0.3 - t) > 1 / 13) for t in np.linspace(-4, 4, 81))
 
+# 4b. La diferencia entre zonas (04 y 05) mide todos los eventos con el b₋₁ de 2026, no cada uno con el suyo
+x = pd.DataFrame({"evento": ["2015", "2026_cf"], "grupo": "todos", "wbar": m02.WBAR, "total": 0.02,
+                  "bajo_minimo_antes": [0.01, 0.4], "efecto_salarial": 0.0})
+assert np.allclose(m02.efectos(x, "todos")["empleo"], 0.05)
+
 # 5. La reponderación conserva el total de cada área × sexo × edad × mes y lleva 2026 a la educación de 2025
 celdas = pd.MultiIndex.from_product([[11, 5], [0, 1], [20, 40], range(1, 10)],
                                     names=["area", "mujer", "edad", "mes"]).to_frame(index=False)

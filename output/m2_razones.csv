@@ -205,9 +205,9 @@ m2_rev4_robustez.csv,ventana_pct,sin salario repartido por celdas,,informal,0.75
 m2_rev4_robustez.csv,ventana_pct,contrafactual con el ciclo (PIB de enero–septiembre),,todos,0.75,,,,,,,,,,
 m2_rev4_robustez.csv,ventana_pct,contrafactual con el ciclo (PIB de enero–septiembre),,formal,0.75,,,,,,,,,,
 m2_rev4_robustez.csv,ventana_pct,contrafactual con el ciclo (PIB de enero–septiembre),,informal,0.75,,,,,,,,,,
-m2_rev_bogota.csv,diferencia,,,todos,,,,,,,,,0.0046878437555752,0.1129518475787096,0.041503028556558255
-m2_rev_bogota.csv,diferencia,,,formal,,,,,,,,,0.0693386807045827,0.5025812001162995,0.13796513018898723
-m2_rev_bogota.csv,diferencia,,,informal,,,,,,,,,-0.1137825818733532,0.199454421611108,0.5704690873948338
+m2_rev_bogota.csv,diferencia,,,todos,,,,,,,,,0.0046878437555752,0.0723182450137676,0.06482242143296967
+m2_rev_bogota.csv,diferencia,,,formal,,,,,,,,,0.0693386807045827,0.0844684240704197,0.8208828502207686
+m2_rev_bogota.csv,diferencia,,,informal,,,,,,,,,-0.1137825818733532,0.1974689419732728,0.5762049501878302
 m2_rev_bogota_resumen.csv,efecto_salarial,bogota,,todos,0.75,,,,,,,,0.1215950629841166,0.0224820050685668,5.408550643648979
 m2_rev_bogota_resumen.csv,efecto_salarial,bogota,,formal,0.75,,,,,,,,0.1140208448409726,0.0191970692998017,5.939492276675294
 m2_rev_bogota_resumen.csv,efecto_salarial,bogota,,informal,0.75,,,,,,,,0.1435620131420389,0.0690385372725982,2.0794474914088235
@@ -453,15 +453,15 @@ m2_zonas_derrames.csv,cambio_2026,,rural,,,,,,,,3.25,,0.0003482927588926,0.00088
 m2_zonas_derrames.csv,cambio_2026,,rural,,,,,,,,3.5,,-7.299874406447717e-05,0.0005481936738392,0.1331623248280856
 m2_zonas_derrames.csv,cambio_2026,,rural,,,,,,,,3.75,,0.0002129137167473,0.0004803695811761,0.44322897429520497
 m2_zonas_derrames.csv,cambio_2026,,rural,,,,,,,,4.0,,0.0001402095478161,0.0011463493165041,0.12230961871524659
-m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,todos,,,,,,,,empleo,-0.0047830141909244,0.0873340273726931,0.054766902830590346
+m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,todos,,,,,,,,empleo,-0.0047830141909244,0.0637182905187889,0.07506501119194356
 m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,todos,,,,,,,,salarial,0.0055394563737433,0.0275387096301012,0.20115163158147378
-m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,formal,,,,,,,,empleo,0.0278931977250898,0.6357517209674736,0.04387435661619998
+m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,formal,,,,,,,,empleo,0.0278931977250898,0.0457039847459091,0.6103012216585005
 m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,formal,,,,,,,,salarial,0.010532940864977,0.0165636997889776,0.6359050815438108
-m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,informal,,,,,,,,empleo,-0.0666512243055234,0.1183686662853416,0.5630816532548637
+m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,informal,,,,,,,,empleo,-0.0666512243055234,0.0963257673650977,0.6919355654121011
 m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,informal,,,,,,,,salarial,-0.0315793604373443,0.0404389008290621,0.7809154005157644
-m2_zonas_diferencias.csv,diferencia,,rural,todos,,,,,,,,empleo,-0.0152585288683757,0.123143393062858,0.12390862789193287
+m2_zonas_diferencias.csv,diferencia,,rural,todos,,,,,,,,empleo,-0.0152585288683757,0.0997073418174459,0.15303315272723378
 m2_zonas_diferencias.csv,diferencia,,rural,todos,,,,,,,,salarial,0.0017113319951948,0.0418992212976142,0.04084400478565089
-m2_zonas_diferencias.csv,diferencia,,rural,formal,,,,,,,,empleo,-0.0242735862828491,1.3460131942573694,0.018033691189960045
+m2_zonas_diferencias.csv,diferencia,,rural,formal,,,,,,,,empleo,-0.0242735862828491,0.145454179083853,0.16688132603502304
 m2_zonas_diferencias.csv,diferencia,,rural,formal,,,,,,,,salarial,0.0028266465393218,0.0234336811282049,0.12062323985110616
-m2_zonas_diferencias.csv,diferencia,,rural,informal,,,,,,,,empleo,-0.0585484730203544,0.1475320733327872,0.39685250601939936
+m2_zonas_diferencias.csv,diferencia,,rural,informal,,,,,,,,empleo,-0.0585484730203544,0.1207744656338822,0.4847752603421923
 m2_zonas_diferencias.csv,diferencia,,rural,informal,,,,,,,,salarial,-1.5503144517509115e-05,0.0491497919097371,0.00031542645279110073
