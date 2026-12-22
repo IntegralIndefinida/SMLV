@@ -82,6 +82,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 6.3, § 7 y § 9, efectos en número de empleos | `m2_empleos.csv` | 08 |
 | § 5.3, cuenta propia en 2014 y 2018 (años electorales) | `m2_estados_eventos.csv` | 08 |
 | Tabla 9, § 6.8, predicciones previas frente a la banda y mordida del alza | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` | 07 |
+| § 6.8, la elasticidad de Flórez et al. frente a la banda sin comercio ni alojamiento | `m2_predicciones_sin_comercio.csv` | 07 |
 | § 5.2 y todo el artículo, razón con el mayor año normal de cada efecto | `m2_razones.csv` (archivo de origen, fila y medida) | 10 |
 | § 6.7, § 7 y apéndice, otros márgenes | `m2_series_cambios.csv`; contratados de 2022–2026 en `m2_series_niveles.csv` | 01 |
 
@@ -97,7 +98,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área, reponderación solo por área × sexo × edad, por educación × estrato y simétrica (cada año a la composición del anterior), sin agosto, salarios faltantes repartidos por celdas, contrafactual con el crecimiento del PIB y resultados por edad, educación, tamaño de la empresa y mordida de la ciudad | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv`, `m2_rev4_robustez.csv`, `m2_grupos.csv` |
 | `05_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades | `m2_zonas*.csv` |
 | `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026 | `m2_ocupados_en_minimo.csv` |
-| `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` |
+| `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones*.csv` |
 | `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) y la ocupación total frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_faro_cuenta_propia*.csv` |
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |

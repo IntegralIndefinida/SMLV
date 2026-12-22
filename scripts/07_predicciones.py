@@ -12,9 +12,9 @@ formal, especificación principal). Aproximación de primer orden, como las elas
 Mordida: mínimo de 2026 sobre la mediana del salario de 2025 llevado a precios de 2026 (la r de 02), como el «nuevo
 mínimo sobre la mediana al momento del alza» de Cengiz et al. (2019).
 
-Uso: python scripts/07_predicciones.py   (después de 01 y 02)
-Salidas: output/m2_predicciones.csv (una fila por fuente y horizonte) y output/m2_predicciones_insumos.csv (d, E/b₋₁,
-banda y mordida)
+Uso: python scripts/07_predicciones.py   (después de 01, 02 y 04)
+Salidas: output/m2_predicciones.csv (una fila por fuente y horizonte), output/m2_predicciones_insumos.csv (d, E/b₋₁,
+banda y mordida) y output/m2_predicciones_sin_comercio.csv (Flórez et al. frente a la banda sin comercio ni alojamiento)
 """
 import importlib
 
@@ -53,9 +53,12 @@ def main():
 
     d25 = m02.cargar(2025)
     formales = lambda d_: m02.tramos(d_, precios[2026] / precios[2025], m02.SMLV[2026]).query("grupo == 'formal'")
-    n = formales(d25)
-    privado = formales(d25.assign(asal_formal=m02.b(d25["asal_formal"]) & m02.b(d25["P6430"].ne(2))))   # 2 = gobierno
-    e_sobre_b1 = privado["empleos"].sum() / n.loc[n["tramo"] < 1, "empleos"].sum()
+
+    def e_b1(x):
+        n = formales(x)
+        privado = formales(x.assign(asal_formal=m02.b(x["asal_formal"]) & m02.b(x["P6430"].ne(2))))   # 2 = gobierno
+        return privado["empleos"].sum() / n.loc[n["tramo"] < 1, "empleos"].sum()
+    e_sobre_b1 = e_b1(d25)
 
     x = d25[m02.b(d25["mes"].isin(m02.MESES)) & d25["salario"].notna().to_numpy()]
 
@@ -85,6 +88,16 @@ def main():
                              "banda_formal_baja": cota, "banda_formal_alta": f["empleo_pct_alto"],
                              "mordida_todos": kaitz["todos"], "mordida_formal": kaitz["formal"]}])
     pred.to_csv(SALIDA / "m2_predicciones.csv", index=False)
+
+    # la elasticidad de Flórez et al. para febrero–septiembre frente a la banda formal sin comercio ni alojamiento (04),
+    # con el E/b₋₁ de esa muestra
+    e_sc = e_b1(m02.solo(d25, ~m02.b(d25["RAMA2D_R4"].isin([45, 46, 47, 55, 56]))))
+    cota_sc = pd.read_csv(SALIDA / "m2_rev_sin_comercio.csv").query("grupo == 'formal'")["empleo_pct_bajo"].iloc[0]
+    fl = pred.query("fuente == 'Flórez et al. (2022)' and horizonte == 'febrero–septiembre'").iloc[0]
+    sc = pd.DataFrame([{"empleo_formal_sobre_b1": e_sc, "banda_formal_baja": cota_sc, "eps_max_compatible": -cota_sc / (d * e_sc),
+                        "florez_baja": -fl["eps_baja"] * d * e_sc, "florez_alta": -fl["eps_alta"] * d * e_sc}])
+    sc.to_csv(SALIDA / "m2_predicciones_sin_comercio.csv", index=False)
+    print(sc.round(3).to_string(index=False))
     insumos.to_csv(SALIDA / "m2_predicciones_insumos.csv", index=False)
 
     pd.set_option("display.width", 250, "display.max_columns", 20)
