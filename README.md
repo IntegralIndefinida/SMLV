@@ -37,7 +37,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
   uv pip sync requirements.lock
   ```
 
-- Disco: 24 GB para la GEIH, más la caché de dane-data en `~/.cache/dane_data`.
+- Disco: 24 GB para la GEIH, más la caché de dane-data en `~/.cache/dane_data` y la de los scripts en `data/cache/` (los años ya armados; se rehace sola si cambian los datos o el código, y se puede borrar).
 - Memoria: los scripts corren con 15 GB de RAM.
 
 ## Ejecución

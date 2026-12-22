@@ -3,6 +3,8 @@ reponderación por composición educativa, el IPC y los indicadores del mercado 
 
 Los scripts de esta carpeta lo importan con `import funciones`.
 """
+import hashlib
+import os
 from pathlib import Path
 
 import dane_data as dd
@@ -16,6 +18,7 @@ RAIZ = Path(__file__).resolve().parents[1]   # raíz del repositorio
 GEIH = RAIZ / "data" / "GEIH"           # data/ (GEIH 2007–2026) y empalme/ (series de empalme 2010–2020)
 INSUMOS = RAIZ / "data"                 # anexo del IPC; versionado por una excepción en .gitignore
 SALIDA = RAIZ / "output"
+CACHE = RAIZ / "data" / "cache"         # lo que devuelve cargar(); se puede borrar
 SMLV = dd.SMLV
 # 13 áreas principales + 10 ciudades (las 23 de la GEIH); se excluyen las otras 9 capitales
 AREAS_23 = [5, 8, 11, 13, 15, 17, 18, 19, 20, 23, 27, 41, 44, 47, 50, 52, 54, 63, 66, 68, 70, 73, 76]
@@ -41,7 +44,37 @@ EDUC = {"Ninguno": "primaria_o_menos", "Primaria": "primaria_o_menos", "Secundar
 ZONAS = ("23_ciudades", "otras_cabeceras", "rural")
 
 
+def origen(a: int) -> dict:
+    """De qué serie sale el año: el empalme (2010–2020) o los microdatos de su marco."""
+    empalme = a in dd.geih.ANIOS_EMPALME
+    return {"empalme": empalme, "raiz": GEIH / ("empalme" if empalme else "data")}
+
+
 def cargar(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
+    """`leer`, guardado en data/cache/. El nombre del archivo lleva un hash de lo que puede cambiar el resultado (este
+    archivo, el código de dane-data, la versión de pandas y la ruta, el tamaño y la fecha de los CSV del año): si algo
+    cambia, se lee de nuevo y se borra el anterior."""
+    dane = Path(dd.__file__).parent
+    csv = {f for m in dd.geih.find_months(a, **origen(a)) for archivos in m.archivos.values() for f in archivos}
+    llave = hashlib.sha1(pd.__version__.encode())
+    for f in [Path(__file__), *sorted(dane.glob("*.py")), *sorted((dane / "geih").glob("*.py"))]:
+        llave.update(f.read_bytes())
+    llave.update(repr([(str(f), f.stat().st_size, f.stat().st_mtime_ns) for f in sorted(csv)]).encode())
+    nombre = "_".join([str(a), zona, *extra])
+    ruta = CACHE / f"{nombre}-{llave.hexdigest()[:16]}.parquet"
+    if ruta.exists():
+        return pd.read_parquet(ruta)
+    d = leer(a, zona, extra)
+    CACHE.mkdir(exist_ok=True)
+    tmp = ruta.with_suffix(f".tmp{os.getpid()}")   # se renombra al terminar: nunca se lee un archivo a medias
+    d.to_parquet(tmp)
+    for viejo in set(CACHE.glob(f"{nombre}-*.parquet")) - {ruta}:
+        viejo.unlink(missing_ok=True)
+    tmp.replace(ruta)
+    return d
+
+
+def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
     """Un año de la GEIH (15 años o más) con los nombres de columna que espera `indicadores` y la formalidad por
     protección social. Hasta 2021 el jornalero es P6430 = 8 y desde 2022 es 7.
 
@@ -51,10 +84,8 @@ def cargar(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame
 
     extra: columnas crudas adicionales que se copian tal cual (09 las usa para la prueba de balance).
     """
-    empalme = a in dd.geih.ANIOS_EMPALME
     # 2026 queda en enero–septiembre aunque haya más meses descargados: las salidas del artículo usan esos meses
-    x = dd.geih.load(a, meses=MESES_2026 if a == 2026 else None, columnas=[*CRUDAS, *extra], empalme=empalme,
-                     raiz=GEIH / ("empalme" if empalme else "data"))
+    x = dd.geih.load(a, meses=MESES_2026 if a == 2026 else None, columnas=[*CRUDAS, *extra], **origen(a))
     en_23 = pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23)
     dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,
               "rural": x["zona"].eq("Rural (centros poblados y disperso)")}[zona]

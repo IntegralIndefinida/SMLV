@@ -1,9 +1,9 @@
-"""Prueba del estimador de 02, de `funciones.reponderar` y de las reglas por año de `funciones.cargar` con datos
+"""Prueba del estimador de 02, de `funciones.reponderar` y de las reglas por año de `funciones.leer` con datos
 inventados: corre en segundos y sin la GEIH. `ejecutar.py` la corre antes de 01–10.
 
 Comprueba lo que los `assert` de la corrida completa no ven: que sin cambios todo efecto sea cero, que un alza que solo
 sube salarios del mínimo no mueva el empleo, que cada año normal se compare con los otros once (no consigo mismo), que
-la banda y el p de rango digan lo mismo, que la reponderación conserve los totales y fije la composición, y que `cargar`
+la banda y el p de rango digan lo mismo, que la reponderación conserve los totales y fije la composición, y que `leer`
 deje vacíos los montos «no sabe» y «no informa», cuente como formal al pensionado, cambie el código del jornalero en
 2022 y quite marzo y abril de 2020.
 
@@ -79,7 +79,7 @@ r26 = rep[rep["anio"] == 2026]
 assert np.allclose(r26.groupby(["area", "mujer", "edad", "mes"])["fex"].sum(), 10)
 assert np.isclose(np.average(r26["P3042"].eq(10), weights=r26["fex"]), 0.4)
 
-# 6. Las reglas por año de funciones.cargar, con filas inventadas en lugar de la GEIH: ningún assert de la corrida
+# 6. Las reglas por año de funciones.leer, con filas inventadas en lugar de la GEIH: ningún assert de la corrida
 # completa falla si una se rompe (las bandas y los estados siguen sumando 1)
 FILAS = [  # (mes, P6430, P6920, P6500): ocupadas de Bogotá
     (5, 1, 1, 98), (5, 1, 1, 99), (5, 1, 1, 999_999_999), (5, 1, 1, 100_000_000),  # 0–2 «no sabe/no informa»; 3 salario alto
@@ -95,7 +95,7 @@ def geih_falsa(a, **_):
 
 
 with mock.patch.object(funciones.dd.geih, "load", geih_falsa):
-    c = {a: funciones.cargar(a) for a in (2020, 2021, 2022)}
+    c = {a: funciones.leer(a) for a in (2020, 2021, 2022)}   # leer y no cargar: sin tocar data/cache/
 for v in ("salario", "INGLABO"):
     assert c[2021][v].iloc[:4].isna().tolist() == [True, True, True, False], v
 assert c[2021]["estado"].iloc[4:6].tolist() == ["formal", "informal"] and c[2021]["asal_formal"].iloc[4]
