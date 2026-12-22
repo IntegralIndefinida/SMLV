@@ -43,7 +43,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
 ## Ejecución
 
 ```bash
-python scripts/ejecutar.py       # prueba_estimador.py y, si pasa, 01 a 10, en ese orden
+python scripts/ejecutar.py       # prueba_estimador.py y, si pasa, 01 a 11, en ese orden
 python scripts/prueba_estimador.py   # prueba del estimador y de las reglas de carga con datos inventados: segundos, sin la GEIH
 ```
 
@@ -75,6 +75,10 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Tabla 7, § 6.6, robustez | `m2_tramos_final.csv`, `m2_rev_bogota_resumen.csv` (variante `resto`: sin Bogotá), `m2_rev_sin_comercio.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv`, `m2_rev4_robustez.csv` (reponderación simétrica, sin agosto, salarios faltantes repartidos por celdas y contrafactual con el ciclo) | 02, 04 |
 | Tabla A4 del apéndice, § 6.6, formales e informales en las pruebas de robustez | las mismas salidas de la tabla 7; las razones, en `m2_razones.csv` | 02, 04, 10 |
 | Tabla A5 del apéndice, § 6.4, § 6.6 y § 7, resultados por edad, educación, tamaño de la empresa y mordida de la ciudad | `m2_grupos.csv` | 04 |
+| § 1, § 6.5, § 6.6, § 7 y § 9, efecto sobre el empleo por nivel educativo y por composición, con y sin la educación fija, en las 23 ciudades y sin Bogotá | `m2_educacion.csv`; formales bajo el nuevo mínimo por nivel en `m2_educacion_expuestos.csv` | 11 |
+| § 6.3, cambio del empleo asalariado en 2026 y promedio de los años normales | `m2_tramos_final_perfil.csv` (`cambio_bruto` y `contrafactual`, sumados sobre los tramos) | 02 |
+| § 7, efecto por bimestre | `m2_trayectoria.csv` | 11 |
+| § 6.8, elasticidad al salario propio con la definición de Cengiz et al. (2019) | `m2_elasticidad_cengiz.csv` | 11 |
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
 | § 7 y tabla A3 del apéndice, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
 | § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
@@ -89,7 +93,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 
 ## Scripts
 
-Los nombres de los scripts empiezan por dígito, así que no se pueden importar con `import`: 03, 04, 05, 07, 08 y 09 cargan 02 con `importlib.import_module("02_tramos_final")` para usar sus funciones. Lo común está en `funciones.py`, que los scripts importan con `import funciones` porque está en la misma carpeta.
+Los nombres de los scripts empiezan por dígito, así que no se pueden importar con `import`: 03, 04, 05, 07, 08, 09 y 11 cargan 02 con `importlib.import_module("02_tramos_final")` para usar sus funciones. Lo común está en `funciones.py`, que los scripts importan con `import funciones` porque está en la misma carpeta.
 
 | Script | Qué hace | Salidas |
 |---|---|---|
@@ -104,7 +108,8 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
 | `10_razones.py` | Razón con el mayor año normal de cada efecto (\|efecto de 2026\| / mayor \|falso 2026\|), que el artículo reporta en lugar del valor p de rango; comprueba que la razón pasa de 1 solo cuando el p es el mínimo | `m2_razones.csv` |
-| `ejecutar.py` | Corre `prueba_estimador.py` y, si pasa, 01 a 10 en orden; guarda los logs de 01 y 02 y lista las salidas que quedaron distintas de las de git | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
+| `11_educacion_trayectoria.py` | El efecto sobre el empleo por nivel educativo y por composición (comprueba que las partes suman el de las tablas 1 y 6), el efecto por bimestre y la elasticidad al salario propio con la definición de Cengiz et al. (2019) | `m2_educacion*.csv`, `m2_trayectoria.csv`, `m2_elasticidad_cengiz.csv` |
+| `ejecutar.py` | Corre `prueba_estimador.py` y, si pasa, 01 a 11 en orden; guarda los logs de 01 y 02 y lista las salidas que quedaron distintas de las de git | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
 
