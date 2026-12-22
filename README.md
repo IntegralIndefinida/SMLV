@@ -73,7 +73,8 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | Tabla 5, § 6.4, otras cabeceras y zona rural | `m2_zonas.csv`, `m2_zonas_diferencias.csv`, `m2_zonas_muestra.csv`, `m2_zonas_derrames.csv` | 05 |
 | Tabla 6, § 6.5 y § 7, Bogotá y las otras 22 ciudades (la diferencia y su rango en los años normales en `m2_rev_bogota.csv`) | `m2_rev_bogota_descriptivos.csv`, `m2_rev_bogota_resumen.csv`, `m2_rev_bogota.csv` | 04 |
 | Tabla 7, § 6.6, robustez | `m2_tramos_final.csv`, `m2_rev_bogota_resumen.csv` (variante `resto`: sin Bogotá), `m2_rev_sin_comercio.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv`, `m2_rev4_robustez.csv` (reponderación simétrica, sin agosto, salarios faltantes repartidos por celdas y contrafactual con el ciclo) | 02, 04 |
-| Tabla A5 del apéndice, § 6.6, resultados por edad, educación, tamaño de la empresa y mordida de la ciudad | `m2_grupos.csv` | 04 |
+| Tabla A4 del apéndice, § 6.6, formales e informales en las pruebas de robustez | las mismas salidas de la tabla 7; las razones, en `m2_razones.csv` | 02, 04, 10 |
+| Tabla A5 del apéndice, § 6.4, § 6.6 y § 7, resultados por edad, educación, tamaño de la empresa y mordida de la ciudad | `m2_grupos.csv` | 04 |
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
 | § 7 y tabla A3 del apéndice, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
 | § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
