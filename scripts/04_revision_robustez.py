@@ -9,6 +9,7 @@ RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) 
 RR-06: la especificación principal reponderando 2026 solo por área × sexo × edad: lleva la estructura de 2026 a la de
        enero–septiembre de 2025 dentro de cada mes, sin tocar la educación. La composición fija de 02 hace lo contrario:
        conserva área × sexo × edad y fija la educación dentro de cada celda.
+DS-12: la especificación principal por edad, educación, tamaño de la empresa y mordida del mínimo en la ciudad.
 
 Uso: python scripts/04_revision_robustez.py
 Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
@@ -16,7 +17,8 @@ parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
 m2_rev2_reponderar_ase.csv (solo área × sexo × edad; la principal y la sin reponderar están en m2_tramos_final.csv),
 m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrato),
 m2_rev4_robustez.csv (RF-12: reponderación simétrica; RF-13: sin agosto y salarios faltantes repartidos por celdas;
-RF-11: contrafactual con el ciclo, con el PIB de `data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02)
+RF-11: contrafactual con el ciclo, con el PIB de `data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02),
+m2_grupos.csv (DS-12)
 """
 import importlib
 
@@ -114,8 +116,10 @@ def con_recta(c: pd.Series, pib: pd.Series, grado: int) -> pd.Series:
 
 def main():
     precios = m02.ipc_ene_ago(m02.ANIOS)
-    # el estrato (P4030S1A1) solo lo usa RF-04, en 2025 y 2026
-    base = {a: m02.cargar(a, extra=("P4030S1A1",) if a >= 2025 else ()) for a in m02.ANIOS}
+    # el estrato (P4030S1A1) solo lo usa RF-04, en 2025 y 2026; el tamaño de la empresa (P6870 hasta 2021, P3069 desde
+    # 2022; en las dos, de 1 a 4 es hasta 10 trabajadores), DS-12
+    base = {a: m02.cargar(a, extra=("P3069" if a >= 2022 else "P6870", *(("P4030S1A1",) if a >= 2025 else ())))
+            for a in m02.ANIOS}
 
     # RR-04a: razón mínimo / mediana del salario formal por área, 2025
     d = base[2025]
@@ -147,6 +151,30 @@ def main():
                                       for a, v in base.items()})
     res, _ = m02.estimar(datos, precios)
     pd.DataFrame(m02.resumir(res, NOR, WBAR, "2026_cf", "sin comercio ni alojamiento")).to_csv(SALIDA / "m2_rev_sin_comercio.csv", index=False)
+
+    # DS-12: por edad, educación, tamaño de la empresa y mordida de la ciudad. Los cortes se fijaron antes de correrlo. La
+    # edad, la educación y la ciudad dividen a la población; el tamaño de la empresa, solo a los asalariados. La
+    # composición se fija en toda la población y después se separa cada grupo
+    fijo = m02.con_composicion_fija(base)
+    baja = set(k.loc[k["razon_minimo_mediana"] < 0.85, "area"]) - {11}
+    pequena = lambda v: m02.b(v["P3069" if "P3069" in v else "P6870"].between(1, 4))
+    de = lambda f: {a: v[f(v)].reset_index(drop=True) for a, v in fijo.items()}
+    grupos = {
+        "15 a 24 años": de(lambda v: v["edad"] <= 24), "25 años o más": de(lambda v: v["edad"] >= 25),
+        "secundaria o menos": de(lambda v: ~m02.b(v["educ"].eq("superior"))), "educación superior": de(lambda v: m02.b(v["educ"].eq("superior"))),
+        "hasta 10 trabajadores": {a: m02.solo(v, pequena(v)) for a, v in fijo.items()},
+        "más de 10 trabajadores": {a: m02.solo(v, ~pequena(v)) for a, v in fijo.items()},
+        "mordida baja sin Bogotá": de(lambda v: m02.b(v["area"].isin(baja))),
+        "mordida alta": de(lambda v: ~m02.b(v["area"].isin(baja | {11})))}
+    filas_g = []
+    for nombre, dd in grupos.items():
+        res, _ = m02.estimar(dd, precios)
+        filas_g += m02.resumir(res, NOR, WBAR, "2026_cf", nombre)
+    # autoverificación: los dos tamaños de empresa suman el efecto de la especificación principal
+    pp = lambda *n: sum(x["total_asalariados_pp"] for x in filas_g if x["variante"] in n and x["grupo"] == "todos")
+    ref = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante == 'principal' and grupo == 'todos'")["total_asalariados_pp"].iloc[0]
+    assert np.isclose(pp("hasta 10 trabajadores", "más de 10 trabajadores"), ref, atol=1e-6), "los tamaños de empresa no suman el total"
+    pd.DataFrame(filas_g).to_csv(SALIDA / "m2_grupos.csv", index=False)
 
     # RR-06: solo área × sexo × edad. El total de cada mes se conserva: la reponderación solo mueve peso entre celdas.
     ase = solo_area_sexo_edad(base[2025], base[2026])
