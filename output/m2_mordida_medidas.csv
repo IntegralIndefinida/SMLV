@@ -1,0 +1,37 @@
+medida,mordida,ciudades,grupo,composicion_2026,efecto_pct,razon
+minimo_mediana_formal,baja,7,todos,fija en 2025,-0.02024251381467188,0.26100018358570254
+minimo_mediana_formal,baja,7,todos,sin fijar,-0.009957814111853466,0.12839271520824116
+minimo_mediana_formal,baja,7,formal,fija en 2025,-0.07494099787352651,0.7323412391942131
+minimo_mediana_formal,baja,7,formal,sin fijar,-0.03951018107606208,0.38610287814505523
+minimo_mediana_formal,baja,7,informal,fija en 2025,0.08709274885634688,0.6838260339488949
+minimo_mediana_formal,baja,7,informal,sin fijar,0.04803407643655366,0.37714910156510506
+minimo_mediana_formal,alta,15,todos,fija en 2025,-0.007488752433635217,0.1835928211259088
+minimo_mediana_formal,alta,15,todos,sin fijar,0.017568498928198645,0.430705956667576
+minimo_mediana_formal,alta,15,formal,fija en 2025,-0.061145061852968335,1.1415842884299943
+minimo_mediana_formal,alta,15,formal,sin fijar,-0.0021946940185934363,0.04097515209915393
+minimo_mediana_formal,alta,15,informal,fija en 2025,0.08207154784878226,1.0498356638110304
+minimo_mediana_formal,alta,15,informal,sin fijar,0.050586591730437405,0.6470891496662485
+minimo_mediana_todos,baja,8,todos,fija en 2025,-0.03356720172665699,0.5005566783090949
+minimo_mediana_todos,baja,8,todos,sin fijar,-0.018662663409341664,0.27829906349215094
+minimo_mediana_todos,baja,8,formal,fija en 2025,-0.07488882046911065,0.8886885291061035
+minimo_mediana_todos,baja,8,formal,sin fijar,-0.03496079685901024,0.4148717918427653
+minimo_mediana_todos,baja,8,informal,fija en 2025,0.04471210089475184,0.6216356707063876
+minimo_mediana_todos,baja,8,informal,sin fijar,0.012204355560360779,0.1696780648299754
+minimo_mediana_todos,alta,14,todos,fija en 2025,0.032267890266645304,0.8333811890142007
+minimo_mediana_todos,alta,14,todos,sin fijar,0.06138312299024868,1.5853388492490585
+minimo_mediana_todos,alta,14,formal,fija en 2025,-0.049209986406379774,0.8011735991280232
+minimo_mediana_todos,alta,14,formal,sin fijar,0.02294070553088793,0.37349101186369854
+minimo_mediana_todos,alta,14,informal,fija en 2025,0.15813968972917858,1.205845546920541
+minimo_mediana_todos,alta,14,informal,sin fijar,0.12081020429771454,0.9212010414617662
+bajo_minimo,baja,11,todos,fija en 2025,-0.012465306243895956,0.21262962048439052
+bajo_minimo,baja,11,todos,sin fijar,0.006666176866302163,0.11370973399532337
+bajo_minimo,baja,11,formal,fija en 2025,-0.06787775236816243,0.887918390754424
+bajo_minimo,baja,11,formal,sin fijar,-0.02266678134638799,0.2965073431940462
+bajo_minimo,baja,11,informal,fija en 2025,0.10286784028773405,1.3230581882101846
+bajo_minimo,baja,11,informal,sin fijar,0.06773738347708283,0.8712198059822011
+bajo_minimo,alta,11,todos,fija en 2025,-0.011595697117810368,0.20536827584581008
+bajo_minimo,alta,11,todos,sin fijar,0.008895621529556474,0.1575479626227813
+bajo_minimo,alta,11,formal,fija en 2025,-0.06211798420364775,0.6166648820458647
+bajo_minimo,alta,11,formal,sin fijar,0.00794657340282915,0.07888814830273709
+bajo_minimo,alta,11,informal,fija en 2025,0.04192148133918299,0.38569907329776654
+bajo_minimo,alta,11,informal,sin fijar,0.009907472194041056,0.09115381236286005

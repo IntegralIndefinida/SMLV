@@ -1,5 +1,5 @@
 """Corre la prueba con datos inventados (prueba_estimador.py) y, si pasa, en orden todos los scripts del artículo (01 a
-11); guarda la salida de consola de 01 y 02 en output/.
+12); guarda la salida de consola de 01 y 02 en output/.
 
 Requiere la GEIH en data/GEIH/ y el entorno de requirements.lock (ver README). Cada script corre en su propio
 proceso, así que la memoria se libera entre uno y otro.
@@ -12,9 +12,10 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI.parent / "output"
-# leen salidas de otros: 03 de 01 y 02; 04 y 05 de 02; 07 de 01, 02 y 04; 08 de 02 y 07; 10 de 02 a 09; 11 de 02 y 04. 03, 04, 05, 07, 08, 09 y 11 importan 02
+# leen salidas de otros: 03 de 01 y 02; 04 y 05 de 02; 07 de 01, 02 y 04; 08 de 02 y 07; 10 de 02 a 09; 11 de 02 y 04; 12 de 01 y 04. 03, 04, 05, 07, 08, 09, 11 y 12 importan 02
 ORDEN = ["01_series", "02_tramos_final", "03_figuras_articulo", "04_revision_robustez", "05_tramos_zonas",
-         "06_ocupados_en_minimo", "07_predicciones", "08_estados", "09_balance", "10_razones", "11_educacion_trayectoria"]
+         "06_ocupados_en_minimo", "07_predicciones", "08_estados", "09_balance", "10_razones", "11_educacion_trayectoria",
+         "12_antecedentes_mordida"]
 LOGS = {"01_series": "m2_series_log.txt", "02_tramos_final": "m2_tramos_final_log.txt"}   # § 4.1 cita el de 01
 
 
