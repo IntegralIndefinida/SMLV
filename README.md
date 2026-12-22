@@ -101,7 +101,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
 | `10_razones.py` | Razón con el mayor año normal de cada efecto (\|efecto de 2026\| / mayor \|falso 2026\|), que el artículo reporta en lugar del valor p de rango; comprueba que la razón pasa de 1 solo cuando el p es el mínimo | `m2_razones.csv` |
-| `ejecutar.py` | Corre `prueba_estimador.py` y, si pasa, 01 a 10 en orden; guarda los logs de 01 y 02 | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
+| `ejecutar.py` | Corre `prueba_estimador.py` y, si pasa, 01 a 10 en orden; guarda los logs de 01 y 02 y lista las salidas que quedaron distintas de las de git | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
 
