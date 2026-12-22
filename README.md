@@ -24,7 +24,7 @@ dd.geih.download(range(2021, 2027), raiz="data/GEIH/data")                   # 2
 dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # empalme 2010–2020
 ```
 
-`borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a septiembre, descargada entre octubre y noviembre de 2026 (septiembre, el 30 de noviembre). Todas las comparaciones usan los mismos meses en cada año: febrero–septiembre para los salarios (la encuesta pregunta el del mes anterior) y enero–septiembre para los indicadores en niveles. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
+`borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a septiembre, descargada entre octubre y noviembre de 2026 (septiembre, el 30 de noviembre). Todas las comparaciones usan los mismos meses en cada año: febrero–septiembre, porque la encuesta pregunta el salario del mes anterior. Solo la reponderación por educación fija la composición con enero–septiembre. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
 
 **Insumo incluido.** `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `funciones.ipc` (deflactor de los tramos y de los deciles) y `funciones.inflacion_dic` (alza real de la figura 1). `data/anex-ProduccionConstantes-IIItrim2026.xlsx`: anexo del PIB trimestral del DANE (tercer trimestre de 2026, actualizado el 17 de noviembre de 2026; series encadenadas de volumen). Lo lee `04_revision_robustez.pib_ene_sep` (§ 5.3 y contrafactual con el ciclo de la tabla 7).
 
