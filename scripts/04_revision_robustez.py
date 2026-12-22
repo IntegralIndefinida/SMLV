@@ -85,6 +85,33 @@ def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
+def por_celdas(d: pd.DataFrame) -> pd.DataFrame:
+    """Los asalariados sin salario reportado pasan su peso a los que sí lo reportan en su celda (área × sexo × edad ×
+    educación × formalidad × mes), en lugar de repartirse en proporción dentro de cada grupo como en 02."""
+    d = d.copy()
+    asal = m02.b(d["asalariado"])
+    con = asal & d["salario"].notna().to_numpy()
+    c = celda(d) + "|" + d["educ"].astype(str) + "|" + d["asal_formal"].astype(str) + "|" + d["mes"].astype(str)
+    tot = d["fex"].where(asal, 0.0).groupby(c).transform("sum")
+    resp = d["fex"].where(con, 0.0).groupby(c).transform("sum")
+    hay = (resp > 0).to_numpy()   # en una celda sin nadie que reporte, 02 los sigue repartiendo en proporción
+    d["fex"] = np.where(con & hay, d["fex"] * tot / resp.where(resp > 0), np.where(asal & ~con & hay, 0.0, d["fex"]))
+    return d
+
+
+def con_recta(c: pd.Series, pib: pd.Series, grado: int) -> pd.Series:
+    """Efecto por evento con otro contrafactual: en lugar del cambio medio de los años normales, una recta del cambio c
+    sobre el crecimiento del PIB, ajustada con los años normales (para cada falso 2026, con los otros once). Con grado 0
+    la recta es la media y reproduce la especificación principal."""
+    nor = [str(n) for n in NOR]
+    x = lambda ev: pib[2026 if ev == "2026_cf" else int(ev)]
+
+    def resid(ev):
+        otros = [n for n in nor if n != ev]
+        return c[ev] - np.polyval(np.polyfit([x(n) for n in otros], c[otros], grado), x(ev))
+    return pd.Series({ev: resid(ev) for ev in [*nor, "2026_cf"]})
+
+
 def main():
     precios = m02.ipc_ene_ago(m02.ANIOS)
     # el estrato (P4030S1A1) solo lo usa RF-04, en 2025 y 2026
@@ -168,43 +195,23 @@ def main():
     res_a, _ = m02.estimar(m02.con_composicion_fija(sin_ago), precios)
     filas_4 += m02.resumir(res_a, NOR, WBAR, "2026_cf", "sin agosto")
 
-    # RF-13b: los asalariados sin salario reportado pasan su peso a los que sí lo reportan en su celda (área × sexo ×
-    # edad × educación × formalidad × mes), en lugar de repartirse en proporción dentro de cada grupo como en 02
-    def por_celdas(d):
-        d = d.copy()
-        asal = m02.b(d["asalariado"])
-        con = asal & d["salario"].notna().to_numpy()
-        c = celda(d) + "|" + d["educ"].astype(str) + "|" + d["asal_formal"].astype(str) + "|" + d["mes"].astype(str)
-        tot = d["fex"].where(asal, 0.0).groupby(c).transform("sum")
-        resp = d["fex"].where(con, 0.0).groupby(c).transform("sum")
-        hay = (resp > 0).to_numpy()   # en una celda sin nadie que reporte, 02 los sigue repartiendo en proporción
-        d["fex"] = np.where(con & hay, d["fex"] * tot / resp.where(resp > 0), np.where(asal & ~con & hay, 0.0, d["fex"]))
-        return d
+    # RF-13b: salarios faltantes repartidos por celdas
     rc = {a: por_celdas(v) for a, v in base.items()}
     assert all(np.allclose(rc[a].groupby("mes")["fex"].sum(), base[a].groupby("mes")["fex"].sum()) for a in rc)
     res_c, _ = m02.estimar(m02.con_composicion_fija(rc), precios)
     filas_4 += m02.resumir(res_c, NOR, WBAR, "2026_cf", "sin salario repartido por celdas")
     resto_sin = {a: m02.tramos(v, 1.0, 1.0).attrs["sin_salario"] for a, v in rc.items()}
 
-    # RF-11: contrafactual con el ciclo. En lugar del cambio medio de los años normales, una recta del cambio del empleo
-    # asalariado total sobre el crecimiento del PIB de enero–septiembre, ajustada con los años normales (para cada falso
-    # 2026, con los otros once). Con grado 0 la recta es la media y reproduce la especificación principal.
+    # RF-11: contrafactual con el ciclo
     pib = pib_ene_sep()
     perfil = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv").astype({"evento": str})
     t1 = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante == 'principal'").set_index("grupo")
     nor = [str(n) for n in NOR]
-    x = lambda ev: pib[2026 if ev == "2026_cf" else int(ev)]
-
-    def con_recta(c, grado):
-        def resid(ev):
-            otros = [n for n in nor if n != ev]
-            return c[ev] - np.polyval(np.polyfit([x(n) for n in otros], c[otros], grado), x(ev))
-        return pd.Series({ev: resid(ev) for ev in [*nor, "2026_cf"]})
     for g in m02.GRUPOS:
         c = perfil[perfil["grupo"] == g].groupby("evento")["cambio_bruto"].sum()
         b1 = t1.loc[g, "b1"]   # b₋₁ de la especificación principal
-        assert np.isclose(con_recta(c, 0)["2026_cf"] / b1, t1.loc[g, "empleo_pct"])
-        e = con_recta(c, 1)
+        assert np.isclose(con_recta(c, pib, 0)["2026_cf"] / b1, t1.loc[g, "empleo_pct"])
+        e = con_recta(c, pib, 1)
         lo, hi = m02.banda(e[nor], e["2026_cf"])
         filas_4.append({"variante": "contrafactual con el ciclo (PIB de enero–septiembre)", "grupo": g, "wbar": WBAR,
                         "normales": len(nor), "empleo_pct": e["2026_cf"] / b1, "empleo_pct_bajo": lo / b1,

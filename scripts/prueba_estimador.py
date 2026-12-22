@@ -1,5 +1,5 @@
-"""Prueba del estimador de 02, de `funciones.reponderar` y de las reglas por año de `funciones.leer` con datos
-inventados: corre en segundos y sin la GEIH. `ejecutar.py` la corre antes de 01–10.
+"""Prueba del estimador de 02, de las reponderaciones de `funciones` y de 04, y de las reglas por año de
+`funciones.leer`, con datos inventados: corre en segundos y sin la GEIH. `ejecutar.py` la corre antes de 01–10.
 
 Comprueba lo que los `assert` de la corrida completa no ven: que sin cambios todo efecto sea cero, que un alza que solo
 sube salarios del mínimo no mueva el empleo, que cada año normal se compare con los otros once (no consigo mismo), que
@@ -18,7 +18,7 @@ import pandas as pd
 import funciones
 from funciones import MESES, NORMALES, SMLV, reponderar
 
-m02 = importlib.import_module("02_tramos_final")
+m02, m04 = importlib.import_module("02_tramos_final"), importlib.import_module("04_revision_robustez")
 R = np.arange(0.525, 3.0, 0.05)   # salarios en múltiplos del mínimo, en el centro de cada tramo de 0,05
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 PRECIOS = {a: float(SMLV[a]) for a in ANIOS}   # el IPC sube como el mínimo: el salario real en mínimos no cambia
@@ -102,5 +102,25 @@ assert c[2021]["estado"].iloc[4:6].tolist() == ["formal", "informal"] and c[2021
 assert c[2021]["asalariado"].iloc[6:8].tolist() == [True, False]
 assert c[2022]["asalariado"].iloc[6:8].tolist() == [False, True]
 assert len(c[2021]) == len(FILAS) and len(c[2020]) == len(FILAS) - 1 and 3 not in c[2020]["mes"].to_numpy()
+
+# 7. Reponderar solo por área × sexo × edad (04): cada mes de 2026 queda con la participación de cada celda en
+# enero–septiembre de 2025 (40 % de mujeres; octubre, con 90 %, no cuenta) y conserva su total
+sexos = lambda a, muj: pd.DataFrame([{"anio": a, "mes": m, "area": 11, "edad": 30, "mujer": s, "fex": p}
+                                     for m, k in muj.items() for s, p in ((1, k), (0, 10 - k))])
+ase = m04.solo_area_sexo_edad(sexos(2025, {**dict.fromkeys(range(1, 10), 4), 10: 9}), sexos(2026, {2: 6, 3: 7}))
+assert np.allclose(ase.groupby(["mes", "mujer"])["fex"].sum(), [6, 4, 6, 4])
+
+# 8. Salarios faltantes por celdas (04): el peso de quien no reporta pasa a quien sí reporta en su celda (la formal) y,
+# si en la celda no reporta nadie (la informal), se queda donde está; el no asalariado no cambia
+faltan = pd.DataFrame({"area": 11, "mujer": 0, "edad": 30, "educ": "superior", "mes": 5, "fex": [1.0, 3.0, 2.0, 5.0],
+                       "asalariado": [True, True, True, False], "asal_formal": [True, True, False, False],
+                       "salario": [2e6, np.nan, np.nan, np.nan]})
+assert m04.por_celdas(faltan)["fex"].tolist() == [4, 0, 2, 5]
+
+# 9. Contrafactual con el ciclo (04): si el empleo sigue al PIB en línea recta, el único efecto es el que se añade a 2026
+pib = pd.Series(np.random.default_rng(1).normal(size=13), index=[*NORMALES, 2026])
+cambio = pd.Series({**{str(n): 1 + 2 * pib[n] for n in NORMALES}, "2026_cf": 1 + 2 * pib[2026] + 0.5})
+e = m04.con_recta(cambio, pib, 1)
+assert np.isclose(e["2026_cf"], 0.5) and np.allclose(e.drop("2026_cf"), 0)
 
 print("prueba_estimador: todo bien")
