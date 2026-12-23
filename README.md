@@ -91,7 +91,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
 | § 6.1, acumulación en el tramo del nuevo mínimo (asalariados informales y cuenta propia) | `m2_faro_acumulacion.csv` | 08 |
 | Tabla 8, § 6.7, § 6.3 y § 6.5, estados de la población (adónde fueron los empleos) y ocupación total (fila `ocupados`) | `m2_estados.csv`, `m2_estados_diferencia.csv` | 08 |
-| § 6.3, § 7 y § 9, efectos en número de empleos | `m2_empleos.csv` | 08 |
+| § 6.3, § 7 y § 9, efectos en número de empleos | `m2_empleos.csv`; los de la reponderación simétrica son `empleo_pct` de `m2_rev4_robustez.csv` × `b1_empleos` de `m2_empleos.csv` | 08, 04 |
 | § 5.3, cuenta propia en 2014 y 2018 (años electorales) | `m2_estados_eventos.csv` | 08 |
 | Tabla 9, § 6.8, predicciones previas frente a la banda y mordida del alza | `m2_predicciones.csv`, `m2_predicciones_insumos.csv` | 07 |
 | § 6.8, la elasticidad de Flórez et al. frente a la banda sin comercio ni alojamiento | `m2_predicciones_sin_comercio.csv` | 07 |
