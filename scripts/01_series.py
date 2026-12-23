@@ -1,9 +1,8 @@
-"""M2.6: series 2010–2026 de los indicadores de funciones.py, con formalidad por protección social.
+"""M2.6: series 2010–2026 de los indicadores del mercado laboral, con formalidad por protección social.
 
 Formal = ocupado que cotiza a pensión o ya es pensionado (P6920 = 1 o 3); informal = el resto de los ocupados.
 Es la definición de protección social (Gasparini y Tornarolli, 2009) y la única comparable entre marcos: la
-oficial del DANE usa preguntas que solo existen desde 2022. Los indicadores, las ventanas y las bandas son los
-de funciones.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apéndice del artículo.
+oficial del DANE usa preguntas que solo existen desde 2022. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apéndice del artículo.
 
 § 4.3: fracción ponderada de la población de 15 años o más con educación superior (educación armonizada de
 dane-data), febrero–septiembre de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
@@ -20,29 +19,95 @@ m2_series_jerarquia_resumen.csv (las filas de las tablas 2 y A2), m2_salto_educa
 import numpy as np
 import pandas as pd
 
-import funciones
-from funciones import NORMALES, SALIDA, SMLV, b, cargar, reponderar
+from funciones import MESES, NORMALES, SALIDA, SMLV, TOL, b, cargar, ipc_ene_ago, reponderar
 
 ANIOS = [*range(2010, 2020), *range(2021, 2027)]
 EDADES = ([14, 24, 34, 44, 54, 200], ["15–24", "25–34", "35–44", "45–54", "55 o más"])
+# Ventana febrero–septiembre (MESES), la de todo el artículo: P6500 es el salario del mes anterior. Tiempo completo es 40
+# horas o más a la semana
+ESTADOS = ["formal", "informal", "desempleo", "inactividad"]
+BANDAS = ["bajo_ant", "entre", "en_min", "sobre"]
 
 
 def indicadores(d: pd.DataFrame) -> dict:
-    ind = funciones.indicadores(d, SMLV)
+    """{nombre: (universo, valor)}, alineados con las filas de d. Valor 0/1, salvo las horas."""
+    w, horas = d["salario"], d["P6800"]
+    m, m0 = d["anio"].map(SMLV), (d["anio"] - 1).map(SMLV)
+    asal = b(d["asalariado"]) & b(w.notna())
+    af = b(d["asal_formal"]) & b(w.notna())
     ocupado = b(d["estado"].isin(["formal", "informal"]))
+    ind = {}
+
+    # Incumplimiento y concentración en el mínimo: asalariados de tiempo completo (la ventana la pone `niveles`)
+    tc = b(horas.ge(40))
+    bandas = {"bajo_ant": b(w < (1 - TOL) * m0), "entre": b(w >= (1 - TOL) * m0) & b(w < (1 - TOL) * m),
+              "en_min": b(w >= (1 - TOL) * m) & b(w < (1 + TOL) * m), "sobre": b(w >= (1 + TOL) * m)}
+    for g, u in (("asalariados", asal & tc), ("formal", af & tc), ("informal", asal & b(d["estado"].eq("informal")) & tc)):
+        ind[f"bajo_min_{g}"] = (u, bandas["bajo_ant"] | bandas["entre"])
+        for k in BANDAS:
+            ind[f"{k}_{g}"] = (u, bandas[k])
+
+    # Independientes que cotizan a pensión (sin los ya pensionados)
+    indep = ocupado & b(d["P6430"].isin([4, 5])) & b(d["P6920"].isin([1, 2]))
+    ind["cotiza_indep"] = (indep, b(d["P6920"].eq(1)))
+
+    # Asalariados formales: horas y contrataciones del año
+    ind["horas_formal"] = (af & b(horas.notna()), horas.fillna(0).to_numpy(dtype=float))
+    ind["contratado_en_el_anio"] = (af & b(d["P6426"].notna()), b(d["P6426"] < d["mes"]))
+
+    # Estados laborales de toda la población en edad de trabajar
+    todos = np.ones(len(d), dtype=bool)
+    for e in ESTADOS:
+        ind[e] = (todos, b(d["estado"].eq(e)))
     ind["ocupados_cotizan"] = (ocupado & b(d["P6920"].isin([1, 2])), b(d["P6920"].eq(1)))     # § 1: los que no cotizan
     return ind
 
 
+def sumas(d: pd.DataFrame, ind: dict) -> pd.DataFrame:
+    """Numerador y denominador ponderados de cada indicador por año × mes."""
+    x = d[["anio", "mes"]].copy()
+    f = d["fex"].to_numpy(dtype=float)
+    for k, (u, v) in ind.items():
+        x[f"d_{k}"] = f * u
+        x[f"n_{k}"] = f * u * v
+    return x.groupby(["anio", "mes"], as_index=False).sum()
+
+
+def niveles(sm: pd.DataFrame, ind: dict, variante: str) -> pd.DataFrame:
+    """Nivel de cada indicador por año, en la ventana febrero–septiembre (MESES)."""
+    x = sm[sm["mes"].isin(MESES)].groupby("anio").sum(numeric_only=True)
+    t = pd.DataFrame({k: x[f"n_{k}"] / x[f"d_{k}"].where(x[f"d_{k}"] > 0) for k in ind})
+    return t.reset_index().melt("anio", var_name="indicador", value_name="valor").assign(variante=variante)
+
+
+def _decil(x: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """x y w ordenados por x, y el decil ponderado (0–9) de cada observación, por el punto medio de su peso acumulado."""
+    o = np.argsort(x)
+    x, w = x[o], w[o]
+    return x, w, np.minimum((np.cumsum(w) - 0.5 * w) / w.sum() * 10, 9.999).astype(int)
+
+
+def medias_decil(x: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """Media ponderada de x por decil de x."""
+    x, w, d_ = _decil(x, w)
+    return np.bincount(d_, weights=w * x, minlength=10) / np.bincount(d_, weights=w, minlength=10)
+
+
+def limites_decil(x: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """Mínimo y máximo de x en cada decil de x (los mismos deciles de medias_decil), como arreglo 10 × 2."""
+    x, _, d_ = _decil(x, w)
+    return np.array([[x[d_ == k].min(), x[d_ == k].max()] for k in range(10)])
+
+
 def deciles(d: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     """Media del log del salario y salario mínimo y máximo por decil, asalariados formales, febrero–septiembre."""
-    m = b(d["asal_formal"]) & b(d["salario"].notna()) & b(d["mes"].isin(funciones.MESES)) & b(d["fex"] > 0)
+    m = b(d["asal_formal"]) & b(d["salario"].notna()) & b(d["mes"].isin(MESES)) & b(d["fex"] > 0)
     s, w = d.loc[m, "salario"].to_numpy(), d.loc[m, "fex"].to_numpy()
-    return funciones.medias_decil(np.log(s), w), funciones.limites_decil(s, w)
+    return medias_decil(np.log(s), w), limites_decil(s, w)
 
 
 def fracciones(d: pd.DataFrame, a: int) -> pd.DataFrame:
-    d = d[d["mes"].isin(funciones.MESES)]
+    d = d[d["mes"].isin(MESES)]
     x = pd.DataFrame({"total": "todas", "edad": pd.cut(d["edad"], EDADES[0], labels=EDADES[1]).astype(str),
                       "area": d["area"].astype(str), "fex": d["fex"], "sup": d["fex"] * b(d["educ"].eq("superior"))})
     dims = ["total"] + (["edad", "area"] if a >= 2025 else [])
@@ -83,21 +148,21 @@ def main():
     for a in ANIOS:
         d = cargar(a)
         ind = indicadores(d)
-        sm = funciones.sumas(d, ind)
-        niv.append(funciones.niveles(sm, ind, "original"))
+        sm = sumas(d, ind)
+        niv.append(niveles(sm, ind, "original"))
         dec[(a, "original")], lim[(a, "original")] = deciles(d)
         if a >= 2025:
             guardados[a] = d
         if a != 2021:                                 # § 4.3 compara con los años normales
             salto.append(fracciones(d, a))
-        v = d[d["mes"].isin(funciones.MESES)]       # § 4.1: registros y población de febrero–septiembre
+        v = d[d["mes"].isin(MESES)]       # § 4.1: registros y población de febrero–septiembre
         print(a, len(v), "personas-mes;", round(v["fex"].sum() / v["mes"].nunique() / 1e6, 2), "millones", flush=True)
 
     # 2026 con la composición educativa de 2025 (en 2026 salta la fracción con educación superior)
     rep = reponderar(pd.concat([guardados[2025], guardados[2026]], ignore_index=True))
     rep = rep[rep["anio"] == 2026].reset_index(drop=True)
     ind = indicadores(rep)
-    niv.append(funciones.niveles(funciones.sumas(rep, ind), ind, "composicion_fija"))
+    niv.append(niveles(sumas(rep, ind), ind, "composicion_fija"))
     dec[(2026, "composicion_fija")], lim[(2026, "composicion_fija")] = deciles(rep)
 
     niv = pd.concat(niv, ignore_index=True)
@@ -106,7 +171,7 @@ def main():
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
                          "alza": SMLV[a] / SMLV[a - 1] - 1} for (a, v), x in dec.items() for k in range(10)])
     # Real: deflactado por el IPC de enero a agosto, los meses de los salarios de febrero–septiembre (como en 02)
-    precios = funciones.ipc_ene_ago(range(ANIOS[0] - 1, ANIOS[-1] + 1))
+    precios = ipc_ene_ago(range(ANIOS[0] - 1, ANIOS[-1] + 1))
     inflacion = jer["anio"].map(lambda a: precios[a] / precios[a - 1])
     jer["crecimiento_real"] = (1 + jer["crecimiento"]) / inflacion - 1
     jer["alza_real"] = (1 + jer["alza"]) / inflacion - 1
@@ -125,8 +190,8 @@ def main():
     # Autoverificación: bandas y estados suman 1
     t = niv.pivot_table(index=["variante", "anio"], columns="indicador", values="valor")
     for g in ("asalariados", "formal", "informal"):
-        assert np.allclose(t[[f"{k}_{g}" for k in funciones.BANDAS]].sum(axis=1), 1.0), f"las bandas de {g} no suman 1"
-    assert np.allclose(t[funciones.ESTADOS].sum(axis=1), 1.0), "los estados no suman 1"
+        assert np.allclose(t[[f"{k}_{g}" for k in BANDAS]].sum(axis=1), 1.0), f"las bandas de {g} no suman 1"
+    assert np.allclose(t[ESTADOS].sum(axis=1), 1.0), "los estados no suman 1"
 
     # Vara del ruido: cambio de 2026 frente a los cambios anuales entre años comparables (mismo marco y sin
     # pandemia): 2011–2019 dentro del empalme y 2023–2025 dentro del marco 2018

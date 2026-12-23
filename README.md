@@ -7,8 +7,8 @@ El análisis compara la distribución de los empleos asalariados por tramo de sa
 ## Contenido
 
 ```
-scripts/              01–12, funciones.py (carga de la GEIH 2010–2026, reponderación educativa, IPC e indicadores
-                      en niveles), ejecutar.py (corre todo en orden) y prueba_estimador.py (prueba sin la GEIH)
+scripts/              01–12, funciones.py (carga de la GEIH 2010–2026, reponderación educativa e IPC),
+                      ejecutar.py (corre todo en orden) y prueba_estimador.py (prueba sin la GEIH)
 output/               salidas: CSV, log de consola de 01 y figuras (output/figuras/)
 data/                 anexos del IPC y del PIB del DANE (ver «Datos») y, sin versionar, la GEIH cruda (data/GEIH/)
 requirements.in/.lock entorno fijado
@@ -104,7 +104,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 
 | Script | Qué hace | Salidas |
 |---|---|---|
-| `01_series.py` | Los indicadores de `funciones.py` en niveles desde 2010, con formalidad por protección social; los deciles del salario formal; y la fracción con educación superior por año y, en 2025–2026, por edad y área | `m2_series_niveles.csv`, `m2_series_cambios.csv`, `m2_series_jerarquia*.csv`, `m2_salto_educativo.csv` |
+| `01_series.py` | Los indicadores del mercado laboral en niveles desde 2010, con formalidad por protección social; los deciles del salario formal; y la fracción con educación superior por año y, en 2025–2026, por edad y área | `m2_series_niveles.csv`, `m2_series_cambios.csv`, `m2_series_jerarquia*.csv`, `m2_salto_educativo.csv` |
 | `02_tramos_final.py` | Empleos por tramo de salario real y especificación principal: empleo asalariado total, efecto salarial con W̄ = 0,75, tabla por W̄, perfil de derrames, robustez de la tabla 7 y asalariados sin salario | `m2_tramos_final*.csv`, `m2_tramos_sin_salario.csv` |
 | `03_figuras_articulo.py` | Figuras 1 (alzas), 2 (en el mínimo) y 3 (tramos) y redondeo del mínimo | `figuras/articulo_fig*` (PNG y PDF), `m2_alzas.csv`, `m2_fig_*.csv` (datos de las figuras 2 y 3), `m2_redondeo_minimo.csv` |
 | `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área, reponderación solo por área × sexo × edad, por educación × estrato y simétrica (cada año a la composición del anterior, en tres niveles o con la educación detallada desde 2023), sin agosto, salarios faltantes repartidos por celdas, contrafactual con el crecimiento del PIB y resultados por edad, educación, tamaño de la empresa y mordida de la ciudad | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv`, `m2_rev4_robustez.csv`, `m2_pib.csv`, `m2_grupos.csv`, `m2_informales_tamano.csv` |
@@ -113,7 +113,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones*.csv` |
 | `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) y la ocupación total frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_empleos.csv`, `m2_faro_*.csv` |
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
-| `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
+| `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre) y cuantil ponderado | módulo |
 | `10_razones.py` | Razón con el mayor año normal de cada efecto (\|efecto de 2026\| / mayor \|falso 2026\|), que el artículo reporta en lugar del valor p de rango; comprueba que la razón pasa de 1 solo cuando el p es el mínimo | `m2_razones.csv` |
 | `11_educacion_trayectoria.py` | El efecto sobre el empleo por nivel educativo y por composición (comprueba que las partes suman el de las tablas 1 y 6), el efecto por bimestre y la elasticidad al salario propio con la definición de Cengiz et al. (2019), con su banda | `m2_educacion*.csv`, `m2_trayectoria.csv`, `m2_elasticidad_cengiz.csv` |
 | `12_antecedentes_mordida.py` | El efecto de cada año normal y la correlación entre años seguidos, la cobertura simulada con ella, 2023–2025 como contrafactual sin Bogotá, las 22 ciudades por tres medidas de la mordida (comprueba que reproduce la tabla 6) y la jornada legal frente a las horas observadas | `m2_falsos_2026*.csv`, `m2_contrafactual_reciente.csv`, `m2_mordida_*.csv`, `m2_jornada.csv`, `m2_cobertura.csv` |

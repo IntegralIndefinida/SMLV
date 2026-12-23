@@ -1,5 +1,5 @@
 """Funciones que comparten los scripts: rutas de la GEIH y los insumos, la GEIH 2010–2026 a nivel persona, la
-reponderación por composición educativa, el IPC y los indicadores del mercado laboral en niveles.
+reponderación por composición educativa y el IPC.
 
 Los scripts de esta carpeta lo importan con `import funciones`.
 """
@@ -75,7 +75,7 @@ def cargar(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame
 
 
 def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
-    """Un año de la GEIH (15 años o más) con los nombres de columna que espera `indicadores` y la formalidad por
+    """Un año de la GEIH (15 años o más) con los nombres de columna que usan los scripts y la formalidad por
     protección social. Hasta 2021 el jornalero es P6430 = 8 y desde 2022 es 7.
 
     zona: las 23 ciudades; las demás cabeceras municipales (incluidas las otras 9 capitales); o la zona rural (centros
@@ -191,81 +191,6 @@ def inflacion_dic() -> dict:
     return {a: p.loc[(a, 12)] / p.loc[(a - 1, 12)] - 1 for a in range(2004, 2026)}
 
 
-# ---------- indicadores del mercado laboral en niveles ----------
-# Ventana febrero–septiembre (MESES), la de todo el artículo: P6500 es el salario del mes anterior. "En el mínimo" es ±5 %; tiempo completo es 40 horas o más a la semana.
-
-TOL = 0.05
-ESTADOS = ["formal", "informal", "desempleo", "inactividad"]
-BANDAS = ["bajo_ant", "entre", "en_min", "sobre"]
-
-
-def indicadores(d: pd.DataFrame, smlmv: dict) -> dict:
-    """{nombre: (universo, valor)}, alineados con las filas de d. Valor 0/1, salvo las horas."""
-    w, horas = d["salario"], d["P6800"]
-    m, m0 = d["anio"].map(smlmv), (d["anio"] - 1).map(smlmv)
-    asal = b(d["asalariado"]) & b(w.notna())
-    af = b(d["asal_formal"]) & b(w.notna())
-    ocupado = b(d["estado"].isin(["formal", "informal"]))
-    ind = {}
-
-    # Incumplimiento y concentración en el mínimo: asalariados de tiempo completo (la ventana la pone `niveles`)
-    tc = b(horas.ge(40))
-    bandas = {"bajo_ant": b(w < (1 - TOL) * m0), "entre": b(w >= (1 - TOL) * m0) & b(w < (1 - TOL) * m),
-              "en_min": b(w >= (1 - TOL) * m) & b(w < (1 + TOL) * m), "sobre": b(w >= (1 + TOL) * m)}
-    for g, u in (("asalariados", asal & tc), ("formal", af & tc), ("informal", asal & b(d["estado"].eq("informal")) & tc)):
-        ind[f"bajo_min_{g}"] = (u, bandas["bajo_ant"] | bandas["entre"])
-        for k in BANDAS:
-            ind[f"{k}_{g}"] = (u, bandas[k])
-
-    # Independientes que cotizan a pensión (sin los ya pensionados)
-    indep = ocupado & b(d["P6430"].isin([4, 5])) & b(d["P6920"].isin([1, 2]))
-    ind["cotiza_indep"] = (indep, b(d["P6920"].eq(1)))
-
-    # Asalariados formales: horas y contrataciones del año
-    ind["horas_formal"] = (af & b(horas.notna()), horas.fillna(0).to_numpy(dtype=float))
-    ind["contratado_en_el_anio"] = (af & b(d["P6426"].notna()), b(d["P6426"] < d["mes"]))
-
-    # Estados laborales de toda la población en edad de trabajar
-    todos = np.ones(len(d), dtype=bool)
-    for e in ESTADOS:
-        ind[e] = (todos, b(d["estado"].eq(e)))
-    return ind
-
-
-def sumas(d: pd.DataFrame, ind: dict) -> pd.DataFrame:
-    """Numerador y denominador ponderados de cada indicador por año × mes."""
-    x = d[["anio", "mes"]].copy()
-    f = d["fex"].to_numpy(dtype=float)
-    for k, (u, v) in ind.items():
-        x[f"d_{k}"] = f * u
-        x[f"n_{k}"] = f * u * v
-    return x.groupby(["anio", "mes"], as_index=False).sum()
-
-
-def niveles(sm: pd.DataFrame, ind: dict, variante: str) -> pd.DataFrame:
-    """Nivel de cada indicador por año, en la ventana febrero–septiembre (MESES)."""
-    x = sm[sm["mes"].isin(MESES)].groupby("anio").sum(numeric_only=True)
-    t = pd.DataFrame({k: x[f"n_{k}"] / x[f"d_{k}"].where(x[f"d_{k}"] > 0) for k in ind})
-    return t.reset_index().melt("anio", var_name="indicador", value_name="valor").assign(variante=variante)
-
+TOL = 0.05   # «en el mínimo» es ±5 % (01 y 06)
 
 cuantil = dd.weighted_quantile   # cuantil(valores, pesos, q): el menor valor cuya masa acumulada alcanza q
-
-
-def _decil(x: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """x y w ordenados por x, y el decil ponderado (0–9) de cada observación, por el punto medio de su peso acumulado."""
-    o = np.argsort(x)
-    x, w = x[o], w[o]
-    return x, w, np.minimum((np.cumsum(w) - 0.5 * w) / w.sum() * 10, 9.999).astype(int)
-
-
-def medias_decil(x: np.ndarray, w: np.ndarray) -> np.ndarray:
-    """Media ponderada de x por decil de x."""
-    x, w, d_ = _decil(x, w)
-    return np.bincount(d_, weights=w * x, minlength=10) / np.bincount(d_, weights=w, minlength=10)
-
-
-def limites_decil(x: np.ndarray, w: np.ndarray) -> np.ndarray:
-    """Mínimo y máximo de x en cada decil de x (los mismos deciles de medias_decil), como arreglo 10 × 2."""
-    x, _, d_ = _decil(x, w)
-    return np.array([[x[d_ == k].min(), x[d_ == k].max()] for k in range(10)])
