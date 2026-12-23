@@ -137,6 +137,8 @@ def main():
     # 2022; en las dos, de 1 a 4 es hasta 10 trabajadores), DS-12
     base = {a: m02.cargar(a, extra=("P3069" if a >= 2022 else "P6870", *(("P4030S1A1",) if a >= 2025 else ())))
             for a in m02.ANIOS}
+    # la composición se fija por área y en toda la población: Bogotá, las ramas y los grupos se separan después
+    fijo = m02.con_composicion_fija(base)
 
     # RR-04a: razón mínimo / mediana del salario formal por área, 2025
     d = base[2025]
@@ -147,11 +149,11 @@ def main():
 
     # RR-04b: diferencia Bogotá − resto en el efecto sobre el empleo, con falsos 2026
     filas = []
-    sub = {"bogota": {a: v[v["area"] == 11].reset_index(drop=True) for a, v in base.items()},
-           "resto": {a: v[v["area"] != 11].reset_index(drop=True) for a, v in base.items()}}
+    sub = {"bogota": {a: v[v["area"] == 11].reset_index(drop=True) for a, v in fijo.items()},
+           "resto": {a: v[v["area"] != 11].reset_index(drop=True) for a, v in fijo.items()}}
     efectos, resumen = {}, []
     for nombre, dd in sub.items():
-        res, _ = m02.estimar(m02.con_composicion_fija(dd), precios)
+        res, _ = m02.estimar(dd, precios)
         resumen += m02.resumir(res, NOR, WBAR, "2026_cf", nombre)
         for g in m02.GRUPOS:
             efectos[(nombre, g)] = m02.efectos(res, g)["empleo"]
@@ -164,14 +166,12 @@ def main():
     pd.DataFrame(filas).to_csv(SALIDA / "m2_rev_bogota.csv", index=False)
 
     # RR-05: sin comercio ni alojamiento y comida
-    datos = m02.con_composicion_fija({a: m02.sin_comercio(v) for a, v in base.items()})
-    res, _ = m02.estimar(datos, precios)
+    res, _ = m02.estimar({a: m02.sin_comercio(v) for a, v in fijo.items()}, precios)
     pd.DataFrame(m02.resumir(res, NOR, WBAR, "2026_cf", "sin comercio ni alojamiento")).to_csv(SALIDA / "m2_rev_sin_comercio.csv", index=False)
 
     # DS-12: por edad, educación, tamaño de la empresa y mordida de la ciudad. Los cortes se fijaron antes de correrlo. La
-    # edad, la educación y la ciudad dividen a la población; el tamaño de la empresa, solo a los asalariados. La
-    # composición se fija en toda la población y después se separa cada grupo, uno a la vez: los ocho juntos son 5 GB
-    fijo = m02.con_composicion_fija(base)
+    # edad, la educación y la ciudad dividen a la población; el tamaño de la empresa, solo a los asalariados. Se
+    # arma un grupo a la vez: los ocho juntos son 5 GB
     baja = set(k.loc[k["razon_minimo_mediana"] < m02.MORDIDA_ALTA, "area"]) - {11}
     pequena = lambda v: m02.b(v["P3069" if "P3069" in v else "P6870"].between(1, 4))
     de = lambda f: lambda: {a: v[f(v)].reset_index(drop=True) for a, v in fijo.items()}
@@ -236,7 +236,7 @@ def main():
         filas_e += m02.resumir(res_e, NOR, WBAR, "2026_cf", nombre)
     pd.DataFrame(filas_e).to_csv(SALIDA / "m2_rev3_reponderar_estrato.csv", index=False)
 
-    del sub, dd, datos, fuera, ext, rep, v26   # copias que ya no se usan
+    del sub, dd, fuera, ext, rep, v26   # copias que ya no se usan
     # RF-12 y AN4-01: reponderación simétrica, en 3 niveles y con la clasificación más fina de cada año. Las áreas son
     # celdas de la reponderación, así que Bogotá se puede quitar después
     resto = lambda x: {a: v[v["area"] != 11] for a, v in x.items()}

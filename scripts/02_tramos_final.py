@@ -253,7 +253,7 @@ def main():
     cob = pd.DataFrame({"hasta_minimos": [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4]})
     cob["fraccion_asalariados_2025"] = [n.loc[n["tramo"] < k - 1e-9, "empleos"].sum() / n["empleos"].sum()
                                         for k in cob["hasta_minimos"]]
-    _, perfil_sr = estimar(con_composicion_fija({a: sin_redondos(v) for a, v in base.items()}), precios)
+    _, perfil_sr = estimar({a: sin_redondos(v) for a, v in datos.items()}, precios)
     der = pd.concat([derrames(perfil).assign(muestra="completa"),
                      derrames(perfil_sr).assign(muestra="sin salarios múltiplos de 500.000")], ignore_index=True)
     # W̄ = fin del exceso + una banda de margen. El fin es el borde superior de la última banda de 0,25 fuera del rango
