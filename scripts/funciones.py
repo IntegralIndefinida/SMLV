@@ -52,14 +52,14 @@ def origen(a: int) -> dict:
 
 def cargar(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
     """`leer`, guardado en data/cache/. El nombre del archivo lleva un hash de lo que puede cambiar el resultado (este
-    archivo, el código de dane-data, la versión de pandas y la ruta, el tamaño y la fecha de los CSV del año): si algo
-    cambia, se lee de nuevo y se borra el anterior."""
+    archivo, el código de dane-data, la versión de pandas y la ruta dentro de data/GEIH, el tamaño y la fecha de los
+    CSV del año): si algo cambia, se lee de nuevo y se borra el anterior."""
     dane = Path(dd.__file__).parent
     csv = {f for m in dd.geih.find_months(a, **origen(a)) for archivos in m.archivos.values() for f in archivos}
     llave = hashlib.sha1(pd.__version__.encode())
     for f in [Path(__file__), *sorted(dane.glob("*.py")), *sorted((dane / "geih").glob("*.py"))]:
         llave.update(f.read_bytes())
-    llave.update(repr([(str(f), f.stat().st_size, f.stat().st_mtime_ns) for f in sorted(csv)]).encode())
+    llave.update(repr([(str(f.relative_to(GEIH)), f.stat().st_size, f.stat().st_mtime_ns) for f in sorted(csv)]).encode())
     nombre = "_".join([str(a), zona, *extra])
     ruta = CACHE / f"{nombre}-{llave.hexdigest()[:16]}.parquet"
     if ruta.exists():
