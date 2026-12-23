@@ -1,13 +1,14 @@
 """Los antecedentes del resultado de los informales, la medida de la mordida y la jornada legal.
 
-1. El efecto de cada año normal frente a los otros once (los falsos 2026) y la correlación entre años seguidos.
+1. El efecto de cada año normal frente a los otros once (los falsos 2026), la correlación entre años seguidos y con qué
+   frecuencia, con esa correlación, 2026 saldría como el más extremo sin ningún efecto (1/13 con años intercambiables).
 2. Las 22 ciudades sin Bogotá con solo 2023–2025 como contrafactual.
 3. Las 22 ciudades separadas por mordida con tres medidas; la tabla A5 usa la primera.
 4. La jornada legal media de febrero–septiembre frente a las horas de los formales.
 
 Uso: python scripts/12_antecedentes_mordida.py   (después de 01, 02 y 04)
 Salidas: output/m2_falsos_2026.csv, output/m2_falsos_2026_autocorrelacion.csv, output/m2_contrafactual_reciente.csv,
-output/m2_mordida_area.csv, output/m2_mordida_medidas.csv, output/m2_jornada.csv
+output/m2_mordida_area.csv, output/m2_mordida_medidas.csv, output/m2_jornada.csv, output/m2_cobertura.csv
 """
 import importlib
 
@@ -32,6 +33,17 @@ def efecto(c: dict, ev, normales: list) -> float:
 
 def razon(c: dict, ev, normales: list) -> float:
     return abs(efecto(c, ev, normales)) / max(abs(efecto(c, n, normales)) for n in normales)
+
+
+def falso_extremo(rho: float, n: int = 200_000) -> float:
+    """Fracción de simulaciones sin efecto en que 2026 queda como el más extremo, con choques normales y correlación
+    rho^(años de distancia)."""
+    anios = np.array([*NOR, 2026])
+    corr = np.where(anios[:, None] == anios, 1.0, float(rho) ** np.abs(anios[:, None] - anios))
+    z = np.random.default_rng(0).standard_normal((n, len(anios))) @ np.linalg.cholesky(corr).T
+    nor, v = z[:, :-1], z[:, -1]
+    falsos = nor - (nor.sum(1, keepdims=True) - nor) / (len(NOR) - 1)
+    return float(np.mean(np.abs(v - nor.mean(1)) > np.abs(falsos).max(1)))
 
 
 def main():
@@ -62,6 +74,8 @@ def main():
                          for p, x in c.items() for ev, comp in ((CF, "fija en 2025"), (2026, "sin fijar"))
                          for k, v in (("12 años", NOR), ("2023-2025", RECIENTES))]
     falsos, auto, reciente = map(pd.DataFrame, (falsos, auto, reciente))
+    rho = auto.set_index(["zona", "grupo"]).loc[("23 ciudades", "todos"), "correlacion"]
+    cobertura = pd.DataFrame([{"correlacion": r, "falso_extremo": falso_extremo(r)} for r in (0.0, rho)])
     publicado = pd.read_csv(SALIDA / "m2_rev_bogota_resumen.csv").query("variante == 'resto'").set_index("grupo")["empleo_pct"]
     r = reciente.query("zona == 'sin Bogotá' and parte == 'total' and composicion_2026 == 'fija en 2025' and contrafactual == '12 años'")
     assert np.allclose(r["efecto_pct"], publicado[r["grupo"]]), "no reproduce la tabla 6"
@@ -95,7 +109,8 @@ def main():
     j = j.join(j.diff(), rsuffix="_cambio").rename_axis("anio").reset_index()
 
     for nombre, x in (("falsos_2026", falsos), ("falsos_2026_autocorrelacion", auto), ("contrafactual_reciente", reciente),
-                      ("mordida_area", area.reset_index()), ("mordida_medidas", medidas), ("jornada", j)):
+                      ("mordida_area", area.reset_index()), ("mordida_medidas", medidas), ("jornada", j),
+                      ("cobertura", cobertura)):
         x.to_csv(SALIDA / f"m2_{nombre}.csv", index=False)
         print(nombre, "\n", x.round(3).to_string(index=False), "\n")
 

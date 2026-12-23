@@ -78,6 +78,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 1, § 6.5, § 6.6, § 7 y § 9, efecto sobre el empleo por nivel educativo y por composición, con y sin la educación fija, en las 23 ciudades y sin Bogotá | `m2_educacion.csv`; formales bajo el nuevo mínimo por nivel en `m2_educacion_expuestos.csv` | 11 |
 | § 6.5 y § 9, el aumento de los informales sin Bogotá por tamaño de la empresa y educación | `m2_informales_tamano.csv` | 04 |
 | § 1, § 6.5, § 8 y § 9, los informales antes de 2026, 2023–2025 como contrafactual sin Bogotá y correlación entre años seguidos | `m2_falsos_2026*.csv`, `m2_contrafactual_reciente.csv` | 12 |
+| § 8, cobertura de la banda con la correlación entre años seguidos | `m2_cobertura.csv` | 12 |
 | § 6.6, § 7, § 9 y nota de la tabla A5, las 22 ciudades con tres medidas de la mordida | `m2_mordida_medidas.csv`, `m2_mordida_area.csv` | 12 |
 | § 6.7, jornada legal media de la ventana y horas de los formales | `m2_jornada.csv` | 12 |
 | § 6.3, cambio del empleo asalariado en 2026 y promedio de los años normales | `m2_tramos_final_perfil.csv` (`cambio_bruto` y `contrafactual`, sumados sobre los tramos) | 02 |
@@ -113,7 +114,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
 | `10_razones.py` | Razón con el mayor año normal de cada efecto (\|efecto de 2026\| / mayor \|falso 2026\|), que el artículo reporta en lugar del valor p de rango; comprueba que la razón pasa de 1 solo cuando el p es el mínimo | `m2_razones.csv` |
 | `11_educacion_trayectoria.py` | El efecto sobre el empleo por nivel educativo y por composición (comprueba que las partes suman el de las tablas 1 y 6), el efecto por bimestre y la elasticidad al salario propio con la definición de Cengiz et al. (2019), con su banda | `m2_educacion*.csv`, `m2_trayectoria.csv`, `m2_elasticidad_cengiz.csv` |
-| `12_antecedentes_mordida.py` | El efecto de cada año normal y la correlación entre años seguidos, 2023–2025 como contrafactual sin Bogotá, las 22 ciudades por tres medidas de la mordida (comprueba que reproduce la tabla 6) y la jornada legal frente a las horas observadas | `m2_falsos_2026*.csv`, `m2_contrafactual_reciente.csv`, `m2_mordida_*.csv`, `m2_jornada.csv` |
+| `12_antecedentes_mordida.py` | El efecto de cada año normal y la correlación entre años seguidos, la cobertura simulada con ella, 2023–2025 como contrafactual sin Bogotá, las 22 ciudades por tres medidas de la mordida (comprueba que reproduce la tabla 6) y la jornada legal frente a las horas observadas | `m2_falsos_2026*.csv`, `m2_contrafactual_reciente.csv`, `m2_mordida_*.csv`, `m2_jornada.csv`, `m2_cobertura.csv` |
 | `ejecutar.py` | Corre `prueba_estimador.py` y, si pasa, 01 a 12 en orden; guarda los logs de 01 y 02 y lista las salidas que quedaron distintas de las de git | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
