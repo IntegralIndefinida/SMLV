@@ -152,4 +152,8 @@ sal = {**dict.fromkeys(NORMALES, 0.0), "2026_cf": 0.1}
 assert np.allclose(m11.banda_elasticidad(emp, sal), (-0.7, 0.3), atol=0.002)
 assert np.isnan(m11.banda_elasticidad(emp, {**sal, 2015: 0.2})).all()
 
+# 12. «Sin salarios redondos» (02) deja a quien gana el mínimo aunque sea múltiplo de 500.000, como en 2022
+d = pd.DataFrame({"anio": 2022, "asalariado": True, "asal_formal": True, "salario": [SMLV[2022], 1_500_000, 1_100_000, np.nan]})
+assert SMLV[2022] == 1_000_000 and m02.sin_redondos(d)["asalariado"].tolist() == [True, False, True, True]
+
 print("prueba_estimador: todo bien")

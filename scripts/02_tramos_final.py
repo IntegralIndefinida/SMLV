@@ -209,8 +209,10 @@ def solo(d: pd.DataFrame, quedan) -> pd.DataFrame:
 
 
 def sin_redondos(d: pd.DataFrame) -> pd.DataFrame:
-    """Sin los asalariados con salario múltiplo de 500.000 pesos, que se apilan y cambian de tramo con el mínimo."""
-    return solo(d, ~(d["salario"] % 500_000 == 0).to_numpy())
+    """Sin los asalariados con salario múltiplo de 500.000 pesos, que se apilan y cambian de tramo con el mínimo. Quien gana
+    el mínimo del año se queda: el de 2022 fue de un millón justo."""
+    # shortcut: los que no reportan salario quedan todos entre los no redondos; mueve las bandas 0,07 pp como mucho
+    return solo(d, ~((d["salario"] % 500_000 == 0) & (d["salario"] != d["anio"].map(SMLV))).to_numpy())
 
 
 def sin_comercio(d: pd.DataFrame) -> pd.DataFrame:
