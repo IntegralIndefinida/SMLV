@@ -45,7 +45,7 @@ def main():
             muestra.append(fila)
         res, perfil = m02.estimar(m02.con_composicion_fija(base), precios)
         filas += m02.resumir(res, NOR, WBAR, "2026_cf", zona)
-        der.append(m02.derrames(perfil, NOR).assign(zona=zona))
+        der.append(m02.derrames(perfil).assign(zona=zona))
         for g in m02.GRUPOS:
             ef[(zona, g)] = m02.efectos(res, g)
         print(zona, "listo", flush=True)

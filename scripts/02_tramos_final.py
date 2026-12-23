@@ -188,14 +188,14 @@ def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str
     return filas
 
 
-def derrames(perfil: pd.DataFrame, normales, grupo="todos", evento="2026_cf", ancho=0.25, desde=1.0) -> pd.DataFrame:
-    """Cambio del empleo por bandas de `ancho` mínimos desde `desde` (el nuevo mínimo; 08 empieza en 0) hasta el tope (la
-    última banda incluye el tramo abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+."""
-    p = perfil[(perfil["grupo"] == grupo) & (perfil["tramo"] >= desde - 1e-9)]
-    banda = np.minimum(np.floor((p["tramo"] + 1e-9 - desde) / ancho) * ancho + desde, TOPE).round(3)
+def derrames(perfil: pd.DataFrame, desde=1.0) -> pd.DataFrame:
+    """Cambio del empleo por bandas de 0,25 mínimos desde `desde` (el nuevo mínimo; 08 empieza en 0) hasta el tope (la última
+    banda incluye el tramo abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+."""
+    p = perfil[(perfil["grupo"] == "todos") & (perfil["tramo"] >= desde - 1e-9)]
+    banda = np.minimum(np.floor((p["tramo"] + 1e-9 - desde) / 0.25) * 0.25 + desde, TOPE).round(3)
     t = p.assign(banda=banda).pivot_table(index="banda", columns="evento", values="cambio", aggfunc="sum")
-    nor = t[[str(n) for n in normales]]
-    out = pd.DataFrame({"cambio_2026": t[evento], "min_normales": nor.min(axis=1), "max_normales": nor.max(axis=1)})
+    nor = t[[str(n) for n in NORMALES]]
+    out = pd.DataFrame({"cambio_2026": t["2026_cf"], "min_normales": nor.min(axis=1), "max_normales": nor.max(axis=1)})
     out["fuera"] = ~out["cambio_2026"].between(out["min_normales"], out["max_normales"])
     return out.reset_index()
 
@@ -253,8 +253,8 @@ def main():
     cob["fraccion_asalariados_2025"] = [n.loc[n["tramo"] < k - 1e-9, "empleos"].sum() / n["empleos"].sum()
                                         for k in cob["hasta_minimos"]]
     _, perfil_sr = estimar(con_composicion_fija({a: sin_redondos(v) for a, v in base.items()}), precios)
-    der = pd.concat([derrames(perfil, NORMALES).assign(muestra="completa"),
-                     derrames(perfil_sr, NORMALES).assign(muestra="sin salarios múltiplos de 500.000")], ignore_index=True)
+    der = pd.concat([derrames(perfil).assign(muestra="completa"),
+                     derrames(perfil_sr).assign(muestra="sin salarios múltiplos de 500.000")], ignore_index=True)
     # W̄ = fin del exceso + una banda de margen. El fin es el borde superior de la última banda de 0,25 fuera del rango
     # normal antes de 2,5 mínimos; por encima, las bandas fuera alternan de signo y son los salarios de 5 y 6 millones,
     # que cambian de tramo. Sin salarios redondos ninguna banda sale del rango: el fin del exceso es aproximado.
