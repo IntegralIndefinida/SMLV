@@ -123,7 +123,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 
 - Los CSV vienen en `latin-1` y separados por `;`, salvo enero de 2022, que viene con comas. Los nombres de archivos y carpetas cambian entre meses. dane-data maneja las dos cosas.
 - La GEIH son cortes transversales repetidos, no un panel.
-- En los montos, 98 y 99 son «no sabe» y «no informa», y 999.999.999 también es «no informa»: `funciones.cargar` deja vacíos el salario (P6500) y el ingreso laboral (INGLABO) con esos valores, como dane-data. En enero de 2022 hay 1.355 asalariados con salario de 98 o 99 pesos; los 100.000.000 que aparecen cada año son salarios altos, no códigos.
+- En los montos, 98 y 99 son «no sabe» y «no informa», y 999.999.999 también es «no informa»: `funciones.cargar` deja vacíos el salario (P6500) y el ingreso laboral (INGLABO) con esos valores, como dane-data. En enero de 2022 hay 1.355 asalariados con salario de 98 o 99 pesos; los de 100.000.000 (uno o dos en algunos años) son salarios altos, no códigos.
 - En 2026 la fracción con educación superior sube 2,1 pp ponderada, sin causa identificada (está en consulta con el DANE). Por eso 2026 se pondera con la composición educativa de 2025 (`funciones.reponderar`).
 - En agosto de 2026 el DANE ajustó los factores de expansión por el sismo del 10 de agosto.
 - 2020 no entra en ninguna salida: la encuesta fue telefónica de marzo a julio y, de marzo a noviembre, `AREA` trae el departamento también fuera de las ciudades, así que las 23 no se pueden separar (`funciones.cargar` se detiene).
