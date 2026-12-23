@@ -47,7 +47,7 @@ python scripts/ejecutar.py       # prueba_estimador.py y, si pasa, 01 a 12, en e
 python scripts/prueba_estimador.py   # prueba del estimador y de las reglas de carga con datos inventados: segundos, sin la GEIH
 ```
 
-Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. Algunos leen salidas de otros: 03 las de 01 y 02; 04 y 05 las de 02; 07 las de 01, 02 y 04; 08 las de 02 y 07; 10 las de 02 a 09; 11 las de 02 y 04; y 12 las de 01 y 04. Si cambia uno, hay que volver a correr los que lo leen. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` la salida de consola de 01 (`m2_series_log.txt`).
+Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. Algunos leen salidas de otros: 03 las de 01 y 02; 04 y 05 las de 02; 07 las de 01, 02 y 04; 08 las de 02 y 07; 10 las de 02 a 09; 11 las de 02 y 04; y 12 las de 01 y 04, además de usar funciones de 11. Si cambia uno, hay que volver a correr los que lo leen. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` la salida de consola de 01 (`m2_series_log.txt`).
 
 ## Correspondencia con el artículo
 
@@ -100,7 +100,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 
 ## Scripts
 
-Los nombres de los scripts empiezan por dígito, así que no se pueden importar con `import`: 03, 04, 05, 07, 08, 09, 11 y 12 cargan 02 con `importlib.import_module("02_tramos_final")` para usar sus funciones. Lo común está en `funciones.py`, que los scripts importan con `import funciones` porque está en la misma carpeta.
+Los nombres de los scripts empiezan por dígito, así que no se pueden importar con `import`: 03, 04, 05, 07, 08, 09, 11 y 12 cargan 02 con `importlib.import_module("02_tramos_final")` para usar sus funciones, y 12 carga también 11. Lo común está en `funciones.py`, que los scripts importan con `import funciones` porque está en la misma carpeta.
 
 | Script | Qué hace | Salidas |
 |---|---|---|
