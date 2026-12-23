@@ -43,7 +43,7 @@ def grupos(d: pd.DataFrame) -> dict:
 
 def tramos(d: pd.DataFrame, factor: float, minimo: float) -> pd.DataFrame:
     """Empleos (y suma de r) por tramo de r = salario × factor / mínimo, por persona en edad de trabajar."""
-    d = d[d["mes"].isin(MESES)]
+    d = d.loc[d["mes"].isin(MESES), ["fex", "salario", "asalariado", "asal_formal", "estado"]]   # copiar todas cuesta un tercio más
     pet = d["fex"].sum()
     con_salario = d["salario"].notna().to_numpy()
     filas, sin = [], {}
@@ -193,7 +193,7 @@ def derrames(perfil: pd.DataFrame, desde=1.0) -> pd.DataFrame:
     """Cambio del empleo por bandas de 0,25 mínimos desde `desde` (el nuevo mínimo; 08 empieza en 0) hasta el tope (la última
     banda incluye el tramo abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+."""
     p = perfil[(perfil["grupo"] == "todos") & (perfil["tramo"] >= desde - 1e-9)]
-    banda = np.minimum(np.floor((p["tramo"] + 1e-9 - desde) / 0.25) * 0.25 + desde, TOPE).round(3)
+    banda = (np.floor((p["tramo"] + 1e-9 - desde) / 0.25) * 0.25 + desde).round(3)
     t = p.assign(banda=banda).pivot_table(index="banda", columns="evento", values="cambio", aggfunc="sum")
     nor = t[[str(n) for n in NORMALES]]
     out = pd.DataFrame({"cambio_2026": t["2026_cf"], "min_normales": nor.min(axis=1), "max_normales": nor.max(axis=1)})
