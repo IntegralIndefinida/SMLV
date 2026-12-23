@@ -19,7 +19,7 @@ m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrat
 m2_rev4_robustez.csv (RF-12 y AN4-01: reponderación simétrica, también sin Bogotá; RF-13: sin agosto y salarios
 faltantes repartidos por celdas; RF-11: contrafactual con el ciclo, con el PIB de
 `data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02),
-m2_grupos.csv (DS-12), m2_informales_tamano.csv (AN4-05: el aumento de los informales sin Bogotá, por tamaño y educación)
+m2_pib.csv (crecimiento del PIB de enero–septiembre por año, § 5.3), m2_grupos.csv (DS-12), m2_informales_tamano.csv (AN4-05: el aumento de los informales sin Bogotá, por tamaño y educación)
 """
 import importlib
 
@@ -265,6 +265,7 @@ def main():
 
     # RF-11: contrafactual con el ciclo
     pib = pib_ene_sep()
+    pib.loc[[*NOR, 2026]].rename_axis("anio").rename("crecimiento").to_csv(SALIDA / "m2_pib.csv")   # § 5.3
     perfil = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv").astype({"evento": str})
     t1 = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante == 'principal'").set_index("grupo")
     nor = [str(n) for n in NOR]
