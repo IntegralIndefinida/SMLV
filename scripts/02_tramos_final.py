@@ -28,7 +28,7 @@ from funciones import MESES, MESES_2026, NORMALES, SALIDA, SMLV, b, cargar, cuan
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 ANCHO, TOPE = 0.05, 4.0
-BORDES = np.append(np.arange(0, TOPE + 1e-9, ANCHO), np.inf)
+BORDES = np.append(np.arange(0, TOPE + 1e-9, ANCHO).round(2), np.inf)   # sin round, 0,6 mínimos justos caen en el tramo de abajo
 GRUPOS = ("todos", "formal", "informal")
 GRID = (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)   # rejilla de W̄ de la tabla 4
 MORDIDA_ALTA = 0.85   # mínimo / mediana formal de 2025 desde la que la mordida de una ciudad es alta (tabla A5): 04 y 12

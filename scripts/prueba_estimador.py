@@ -77,6 +77,10 @@ assert np.isclose(m02.efectos(res, "todos")["salarial"]["2015"], g - (1 / (1 + g
 uno = pd.DataFrame(0.0, index=[0], columns=[*map(str, NORMALES), "2026_cf"]).assign(**{"2015": 1.0})
 assert np.allclose(m02.contra_normales(uno)[["2015", "2016", "2026_cf"]], [[1, -1 / 11, -1 / 12]])
 
+# 3d. Un salario justo en el borde de un tramo cae en el que empieza ahí (780.000 en 2024 son 0,6 mínimos)
+borde = m02.tramos(anio(2024, np.array([0.6])), 1.0, SMLV[2024]).query("grupo == 'todos' and empleos > 0")["tramo"]
+assert borde.tolist() == [0.6]
+
 # 4. La banda es el conjunto de θ con los que el p de rango no da el mínimo
 nor = pd.Series(np.random.default_rng(0).normal(size=12))
 bajo, alto = m02.banda(nor, 0.3)
