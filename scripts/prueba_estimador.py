@@ -18,7 +18,7 @@ import pandas as pd
 import funciones
 from funciones import MESES, NORMALES, SMLV, reponderar
 
-m02, m04, m06, m11 = (importlib.import_module(m) for m in ("02_tramos_final", "04_revision_robustez", "06_ocupados_en_minimo",
+m01, m02, m04, m06, m11 = (importlib.import_module(m) for m in ("01_series", "02_tramos_final", "04_revision_robustez", "06_ocupados_en_minimo",
                                                            "11_educacion_trayectoria"))
 R = np.arange(0.525, 3.0, 0.05)   # salarios en múltiplos del mínimo, en el centro de cada tramo de 0,05
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
@@ -185,5 +185,10 @@ assert SMLV[2022] == 1_000_000 and m02.sin_redondos(d)["asalariado"].tolist() ==
 # 13. Quien no reporta ingreso se reparte como los que sí, y el familiar sin remuneración no gana el mínimo (06)
 d = pd.DataFrame({"estado": "informal", "mes": 5, "fex": 1.0, "P6430": [4, 4, 4, 6], "INGLABO": [SMLV[2026], 3e6, np.nan, np.nan]})
 assert np.isclose(m06.fila(d, 2026)["gana_minimo"], 1 / 3)
+
+# 14. Los deciles de 01 (tablas 2, 3 y A2): con pesos, el decil sale de la masa acumulada y no del número de personas
+x, w = np.arange(1.0, 12), np.array([1.0] * 9 + [0.5, 0.5])   # las dos últimas personas suman el décimo decil
+assert np.allclose(m01.medias_decil(x, w), [*range(1, 10), 10.5])
+assert m01.limites_decil(x, w)[[0, 9]].tolist() == [[1, 1], [10, 11]]
 
 print("prueba_estimador: todo bien")
