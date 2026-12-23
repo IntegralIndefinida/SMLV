@@ -24,7 +24,7 @@ y m2_tramos_sin_salario.csv (asalariados sin salario reportado, por año)
 import numpy as np
 import pandas as pd
 
-from funciones import MESES, MESES_2026, NORMALES, SALIDA, SMLV, b, cargar, cuantil, ipc_ene_ago, reponderar  # 04, 07, 08 y 09 los usan como m02.*
+from funciones import MESES, MESES_2026, NORMALES, SALIDA, SMLV, b, cargar, cuantil, ipc_ene_ago, reponderar  # los demás scripts los usan como m02.*
 
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 ANCHO, TOPE = 0.05, 4.0
