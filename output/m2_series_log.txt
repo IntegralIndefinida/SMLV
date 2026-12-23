@@ -8,7 +8,6 @@
 2017 318610 personas-mes; 18.01 millones
 2018 320085 personas-mes; 18.4 millones
 2019 318079 personas-mes; 18.93 millones
-Meses sin módulos, o sin una de sus partes, que sí traen los demás meses de su año; sus variables quedan vacías en esos meses: no_ocupados, otras, otros_ingresos, vivienda en Marzo 2020, Abril 2020; otras, otros_ingresos, vivienda en Mayo 2020, Junio 2020, Julio 2020. De marzo a julio de 2020 es el formulario reducido del operativo telefónico del DANE (la condición de actividad sale igual, de las marcas de Características); en otro mes, vuelva a descargarlo con dane_data.geih.download(...).
 2020 264604 personas-mes; 25.8 millones
 2021 300815 personas-mes; 20.08 millones
 2022 326484 personas-mes; 19.99 millones

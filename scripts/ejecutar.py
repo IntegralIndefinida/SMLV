@@ -25,8 +25,8 @@ def main():
     try:
         for s in ORDEN:
             print(f"== scripts/{s}", flush=True)
-            p = subprocess.Popen([sys.executable, str(AQUI / f"{s}.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                 text=True)
+            # stderr va directo a la consola: con la caché vacía, dane-data avisa ahí de 2020 y cambiaría el log de 01
+            p = subprocess.Popen([sys.executable, str(AQUI / f"{s}.py")], stdout=subprocess.PIPE, text=True)
             lineas = []
             for linea in p.stdout:
                 print(linea, end="", flush=True)
