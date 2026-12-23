@@ -1,13 +1,13 @@
-# Subieron los salarios, no cayó el empleo: el mínimo de 2026 en Colombia. Código y salidas
+# Subieron los salarios, sin una caída distinguible del empleo: el mínimo de 2026 en Colombia. Código y salidas
 
-Este repositorio tiene el código y las salidas del artículo *Subieron los salarios, no cayó el empleo: el mínimo de 2026 en Colombia frente a doce años de alzas normales*. Todas las cifras salen de la Gran Encuesta Integrada de Hogares (GEIH) del DANE.
+Este repositorio tiene el código y las salidas del artículo *Subieron los salarios, sin una caída distinguible del empleo: el mínimo de 2026 en Colombia*. Todas las cifras salen de la Gran Encuesta Integrada de Hogares (GEIH) del DANE.
 
 El análisis compara la distribución de los empleos asalariados por tramo de salario real, en múltiplos del mínimo, en 2026 y en doce años de alzas normales (2011–2019 y 2023–2025), que sirven también de falsos 2026 para la inferencia. Las salidas de `output/` ya están calculadas y versionadas, así que cada cifra se puede revisar sin volver a correr nada. El repositorio tiene solo lo que usa el artículo.
 
 ## Contenido
 
 ```
-scripts/              01–10, funciones.py (carga de la GEIH 2010–2026, reponderación educativa, IPC e indicadores
+scripts/              01–12, funciones.py (carga de la GEIH 2010–2026, reponderación educativa, IPC e indicadores
                       en niveles), ejecutar.py (corre todo en orden) y prueba_estimador.py (prueba sin la GEIH)
 output/               salidas: CSV, logs de consola de 01 y 02, y figuras (output/figuras/)
 data/                 anexo del IPC del DANE (ver «Datos») y, sin versionar, la GEIH cruda (data/GEIH/)
