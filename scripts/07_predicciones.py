@@ -91,7 +91,7 @@ def main():
 
     # la elasticidad de Flórez et al. para febrero–septiembre frente a la banda formal sin comercio ni alojamiento (04),
     # con el E/b₋₁ de esa muestra
-    e_sc = e_b1(m02.solo(d25, ~m02.b(d25["RAMA2D_R4"].isin([45, 46, 47, 55, 56]))))
+    e_sc = e_b1(m02.sin_comercio(d25))
     cota_sc = pd.read_csv(SALIDA / "m2_rev_sin_comercio.csv").query("grupo == 'formal'")["empleo_pct_bajo"].iloc[0]
     fl = pred.query("fuente == 'Flórez et al. (2022)' and horizonte == 'febrero–septiembre'").iloc[0]
     sc = pd.DataFrame([{"empleo_formal_sobre_b1": e_sc, "banda_formal_baja": cota_sc, "eps_max_compatible": -cota_sc / (d * e_sc),

@@ -164,8 +164,7 @@ def main():
     pd.DataFrame(filas).to_csv(SALIDA / "m2_rev_bogota.csv", index=False)
 
     # RR-05: sin comercio ni alojamiento y comida
-    datos = m02.con_composicion_fija({a: m02.solo(v, ~m02.b(v["RAMA2D_R4"].isin([45, 46, 47, 55, 56])))
-                                      for a, v in base.items()})
+    datos = m02.con_composicion_fija({a: m02.sin_comercio(v) for a, v in base.items()})
     res, _ = m02.estimar(datos, precios)
     pd.DataFrame(m02.resumir(res, NOR, WBAR, "2026_cf", "sin comercio ni alojamiento")).to_csv(SALIDA / "m2_rev_sin_comercio.csv", index=False)
 

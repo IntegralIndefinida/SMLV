@@ -209,6 +209,12 @@ def sin_redondos(d: pd.DataFrame) -> pd.DataFrame:
     return solo(d, ~(d["salario"] % 500_000 == 0).to_numpy())
 
 
+def sin_comercio(d: pd.DataFrame) -> pd.DataFrame:
+    """Sin los asalariados de comercio (CIIU 45–47) ni de alojamiento y comida (55–56): 04 estima y 07 compara con la misma
+    muestra."""
+    return solo(d, ~b(d["RAMA2D_R4"].isin([45, 46, 47, 55, 56])))
+
+
 def superior(d: pd.DataFrame) -> float:
     """Fracción ponderada con educación superior: la autoverificación de `con_composicion_fija` y la de 04."""
     return np.average(b(d["educ"].eq("superior")), weights=d["fex"])
