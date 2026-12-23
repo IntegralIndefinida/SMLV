@@ -64,7 +64,7 @@ def main():
     precios = f.ipc_ene_ago(m02.ANIOS)
     nacional = m02.con_composicion_fija({a: f.cargar(a) for a in m02.ANIOS})
     # Bogotá es el área 11; la composición ya está fija dentro de cada área, así que se puede separar después
-    zonas = {"23 ciudades": nacional, "sin Bogotá": {a: d[d["area"].astype(int) != 11] for a, d in nacional.items()}}
+    zonas = {"23 ciudades": nacional, "sin Bogotá": {a: d[d["area"] != 11] for a, d in nacional.items()}}
     t1 = pd.read_csv(SALIDA / "m2_tramos_final.csv").query("variante == 'principal'").set_index("grupo")
     resto = pd.read_csv(SALIDA / "m2_rev_bogota_resumen.csv").query("variante == 'resto'").set_index("grupo")
     publicado = {"23 ciudades": t1, "sin Bogotá": resto}

@@ -32,7 +32,7 @@ def falso_extremo(rho: float, n: int = 200_000) -> float:
     """Fracción de simulaciones sin efecto en que 2026 queda como el más extremo, con choques normales y correlación
     rho^(años de distancia)."""
     anios = np.array([*NOR, 2026])
-    corr = np.where(anios[:, None] == anios, 1.0, float(rho) ** np.abs(anios[:, None] - anios))
+    corr = float(rho) ** np.abs(anios[:, None] - anios)
     z = np.random.default_rng(0).standard_normal((n, len(anios))) @ np.linalg.cholesky(corr).T
     nor, v = z[:, :-1], z[:, -1]
     falsos = nor - (nor.sum(1, keepdims=True) - nor) / (len(NOR) - 1)
@@ -45,7 +45,7 @@ def main():
     resto = [a for a in f.AREAS_23 if a != 11]   # sin Bogotá
 
     def en(areas):
-        return {a: d[d["area"].astype(int).isin(areas)] for a, d in nacional.items()}
+        return {a: d[d["area"].isin(areas)] for a, d in nacional.items()}
 
     def cambios(datos, g):
         """Cambio de cada evento por parte, como fracción de b₋₁ de 2026."""
@@ -80,7 +80,7 @@ def main():
         return f.SMLV[2025] / m02.cuantil(x["salario"].to_numpy(), x["fex"].to_numpy(), 0.5)
     area = pd.DataFrame([{"area": a, "minimo_mediana_formal": kaitz(x[b(x["asal_formal"])]), "minimo_mediana_todos": kaitz(x),
                           "bajo_minimo": np.average(x["salario"] < f.SMLV[2025], weights=x["fex"])}
-                         for a, x in d.groupby(d["area"].astype(int))]).set_index("area")
+                         for a, x in d.groupby("area")]).set_index("area")
     k = area.loc[resto]
     # 0,995: las medianas son salarios redondos, a unos pesos del mínimo
     alta = {"minimo_mediana_formal": k["minimo_mediana_formal"] >= m02.MORDIDA_ALTA, "minimo_mediana_todos": k["minimo_mediana_todos"] >= 0.995,
