@@ -16,8 +16,9 @@ Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_b
 parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
 m2_rev2_reponderar_ase.csv (solo área × sexo × edad; la principal y la sin reponderar están en m2_tramos_final.csv),
 m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrato),
-m2_rev4_robustez.csv (RF-12: reponderación simétrica; RF-13: sin agosto y salarios faltantes repartidos por celdas;
-RF-11: contrafactual con el ciclo, con el PIB de `data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02),
+m2_rev4_robustez.csv (RF-12 y AN4-01: reponderación simétrica, también sin Bogotá; RF-13: sin agosto y salarios
+faltantes repartidos por celdas; RF-11: contrafactual con el ciclo, con el PIB de
+`data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02),
 m2_grupos.csv (DS-12)
 """
 import importlib
@@ -85,6 +86,22 @@ def solo_area_sexo_edad(d25: pd.DataFrame, d26: pd.DataFrame) -> pd.DataFrame:
         d.loc[m, "fex"] = d.loc[m, "fex"].to_numpy() * np.nan_to_num(factor, nan=1.0)
         d.loc[m, "fex"] *= tot / d.loc[m, "fex"].sum()
     return d
+
+
+def a_la_anterior(base: dict, detallada: bool) -> dict:
+    """Cada año t, los normales y 2026, con la composición educativa de t − 1: así el contrafactual también pierde la
+    subida normal de la educación. En 3 niveles (`educ`), porque P3042 empieza en 2022; con `detallada`, P3042 desde 2023,
+    la clasificación más fina de cada año."""
+    ene_sep = lambda d: d[d["mes"].isin(m02.MESES_2026)]
+    post = {}
+    for t in [*NOR, 2026]:
+        par = pd.concat([base[t - 1], base[t]], ignore_index=True)
+        rep = reponderar(par, nivel=None if detallada and t >= 2023 else par["educ"].astype(str), anio=t)
+        post[t] = rep[rep["anio"] == t].reset_index(drop=True)
+        assert np.allclose(post[t].groupby("mes")["fex"].sum(), base[t].groupby("mes")["fex"].sum())
+        assert abs(m02.superior(ene_sep(post[t])) - m02.superior(ene_sep(base[t - 1]))) < 0.005, \
+            f"{t} no quedó con la educación de {t - 1}"
+    return {**post, "2026_cf": post[2026]}
 
 
 def por_celdas(d: pd.DataFrame) -> pd.DataFrame:
@@ -201,21 +218,16 @@ def main():
     rr_e = pd.DataFrame(filas_e)
     rr_e.to_csv(SALIDA / "m2_rev3_reponderar_estrato.csv", index=False)
 
-    # RF-12: reponderación simétrica. Cada año t (los normales y 2026) va a la composición educativa de t − 1, así el
-    # contrafactual también pierde la deriva educativa normal. En 3 niveles (`educ`) porque P3042 empieza en 2022: se
-    # compara con la variante «educación en 3 niveles» de arriba, que solo repondera 2026.
-    post = {}
-    for t in [*NOR, 2026]:
-        par = pd.concat([base[t - 1], base[t]], ignore_index=True)
-        rep = reponderar(par, nivel=par["educ"].astype(str), anio=t)
-        post[t] = rep[rep["anio"] == t].reset_index(drop=True)
-        assert np.allclose(post[t].groupby("mes")["fex"].sum(), base[t].groupby("mes")["fex"].sum())
-        ene_sep = lambda d: d[d["mes"].isin(m02.MESES_2026)]
-        assert abs(m02.superior(ene_sep(post[t])) - m02.superior(ene_sep(base[t - 1]))) < 0.005, \
-            f"{t} no quedó con la educación de {t - 1}"
-    res_s, _ = m02.estimar({**base, "2026_cf": post[2026]}, precios,
-                           post={**base, **{t: post[t] for t in NOR}, "2026_cf": post[2026]})
-    filas_4 = m02.resumir(res_s, NOR, WBAR, "2026_cf", "reponderación simétrica (educación en 3 niveles)")
+    # RF-12 y AN4-01: reponderación simétrica, en 3 niveles y con la clasificación más fina de cada año. Las áreas son
+    # celdas de la reponderación, así que Bogotá se puede quitar después
+    resto = lambda x: {a: v[v["area"] != 11] for a, v in x.items()}
+    filas_4 = []
+    for nombre, detallada in (("educación en 3 niveles", False), ("educación detallada desde 2023", True)):
+        post = a_la_anterior(base, detallada)
+        for donde, quita in (("", dict), (", sin Bogotá", resto)):
+            pre = quita(base)
+            res_s, _ = m02.estimar({**pre, "2026_cf": quita(post)["2026_cf"]}, precios, post={**pre, **quita(post)})
+            filas_4 += m02.resumir(res_s, NOR, WBAR, "2026_cf", f"reponderación simétrica ({nombre}){donde}")
 
     # RF-13a: sin agosto en ningún año (en 2026 el DANE ajustó los factores de agosto por el sismo). El deflactor sigue
     # siendo el IPC de enero–agosto aunque falten los salarios de julio: cambia en centésimas

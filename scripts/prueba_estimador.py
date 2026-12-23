@@ -128,4 +128,21 @@ cambio = pd.Series({**{str(n): 1 + 2 * pib[n] for n in NORMALES}, "2026_cf": 1 +
 e = m04.con_recta(cambio, pib, 1)
 assert np.isclose(e["2026_cf"], 0.5) and np.allclose(e.drop("2026_cf"), 0)
 
+# 10. Reponderación simétrica (04): si la educación sube lo mismo todos los años y solo trabajan los que tienen superior,
+# fijar solo la de 2026 da una caída igual a esa subida, y fijar la de todos los años da cero
+def escalera(a):
+    d = pd.concat([celdas.assign(sup=s, fex=x) for s, x in ((True, 0.2 + (a - 2010) / 100), (False, 0.8 - (a - 2010) / 100))])
+    return d.assign(anio=a, P3042=np.where(d["sup"], 10, 3), educ=np.where(d["sup"], "superior", "secundaria"), asalariado=d["sup"],
+                    asal_formal=d["sup"], estado=np.where(d["sup"], "formal", "inactivo"), salario=np.where(d["sup"], 0.9 * SMLV[a], np.nan))
+
+
+sube = {a: escalera(a) for a in ANIOS}
+total = lambda res: m02.efectos(res, "formal")["empleo"]["2026_cf"] * res.query("evento == '2026_cf' and grupo == 'formal'")["bajo_minimo_antes"].iloc[0]
+with np.errstate(invalid="ignore", divide="ignore"):   # no hay informales: su salario medio es 0 / 0
+    solo_2026 = m02.estimar(m02.con_composicion_fija(sube), PRECIOS)[0]
+    assert np.isclose(total(solo_2026), -0.01)
+    for detallada in (False, True):
+        post = m04.a_la_anterior(sube, detallada)
+        assert np.isclose(total(m02.estimar({**sube, "2026_cf": post["2026_cf"]}, PRECIOS, post={**sube, **post})[0]), 0)
+
 print("prueba_estimador: todo bien")
