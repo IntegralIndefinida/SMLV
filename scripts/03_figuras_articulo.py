@@ -6,7 +6,7 @@ Figura 1: alza nominal y real del mínimo, 2011–2026, en CSV y en líneas.
 Figura 2: asalariados de tiempo completo que ganan el mínimo, formales e informales, de la salida de 01.
 
 Uso: python scripts/03_figuras_articulo.py
-Salidas: output/figuras/articulo_fig1_tramos.png, articulo_fig_alzas.png, articulo_fig_en_minimo.png (y las tres en
+Salidas: output/figuras/articulo_fig1_tramos, articulo_fig_alzas y articulo_fig_en_minimo, en PNG y PDF (y las tres en
 inglés, con sufijo _en, para la versión de ../../SSRN/), output/m2_alzas.csv, m2_fig_en_minimo.csv y m2_fig_tramos.csv
 (los datos de las figuras 1, 2 y 3, que también lee el Excel de ../../andes/) y m2_redondeo_minimo.csv
 """

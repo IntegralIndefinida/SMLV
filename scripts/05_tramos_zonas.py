@@ -12,7 +12,7 @@ Las otras cabeceras usan solo los departamentos que la encuesta cubre todos los 
 Putumayo y la Amazonía entran en 2014 y moverían el año normal 2014. La zona rural tiene los mismos 24 departamentos
 todos los años.
 
-Uso: python scripts/05_tramos_zonas.py
+Uso: python scripts/05_tramos_zonas.py   (después de 02)
 Salidas: output/m2_zonas.csv (estadísticos por zona y grupo), m2_zonas_diferencias.csv (zona − 23 ciudades),
 m2_zonas_derrames.csv (perfil de derrames por zona), m2_zonas_muestra.csv (asalariados con salario por año y mordida
 de 2025)
