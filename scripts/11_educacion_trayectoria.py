@@ -9,7 +9,7 @@ La banda de la elasticidad aplica al cociente la regla de los falsos 2026: los �
 no supera al del mayor año normal. Con el percentil 90 como deflactor algún año normal tiene un efecto salarial parecido al
 de 2026: la banda es más ancha y, en los informales, no tiene fin (queda vacía).
 
-Uso: python scripts/11_educacion_trayectoria.py   (después de 02)
+Uso: python scripts/11_educacion_trayectoria.py   (después de 02 y 04)
 Salidas: output/m2_educacion.csv, output/m2_educacion_expuestos.csv, output/m2_trayectoria.csv, output/m2_elasticidad_cengiz.csv
 """
 import importlib

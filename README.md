@@ -38,7 +38,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
   ```
 
 - Disco: 24 GB para la GEIH, más la caché de dane-data en `~/.cache/dane_data` y la de los scripts en `data/cache/` (los años ya armados; se rehace sola si cambian los datos o el código, y se puede borrar).
-- Memoria: los scripts corren con 15 GB de RAM.
+- Memoria: unos 6 GB libres; el máximo es el de 04.
 
 ## Ejecución
 
@@ -47,7 +47,7 @@ python scripts/ejecutar.py       # prueba_estimador.py y, si pasa, 01 a 12, en e
 python scripts/prueba_estimador.py   # prueba del estimador y de las reglas de carga con datos inventados: segundos, sin la GEIH
 ```
 
-Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. Algunos leen salidas de otros: 03 y 07 las de 01 y 02; 04 y 05 las de 02; 08 las de 02 y 07; y 10 las de 02 a 09. Si cambia uno, hay que volver a correr los que lo leen. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` su salida de consola de 01 (`m2_series_log.txt`) y 02 (`m2_tramos_final_log.txt`).
+Cada script resuelve sus rutas desde su propia ubicación, así que también se puede correr uno solo, por ejemplo `python scripts/02_tramos_final.py`. Algunos leen salidas de otros: 03 las de 01 y 02; 04 y 05 las de 02; 07 las de 01, 02 y 04; 08 las de 02 y 07; 10 las de 02 a 09; 11 las de 02 y 04; y 12 las de 01 y 04. Si cambia uno, hay que volver a correr los que lo leen. `ejecutar.py` corre cada script en su propio proceso y guarda en `output/` su salida de consola de 01 (`m2_series_log.txt`) y 02 (`m2_tramos_final_log.txt`).
 
 ## Correspondencia con el artículo
 
@@ -117,7 +117,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `10_razones.py` | Razón con el mayor año normal de cada efecto (\|efecto de 2026\| / mayor \|falso 2026\|), que el artículo reporta en lugar del valor p de rango; comprueba que la razón pasa de 1 solo cuando el p es el mínimo | `m2_razones.csv` |
 | `11_educacion_trayectoria.py` | El efecto sobre el empleo por nivel educativo y por composición (comprueba que las partes suman el de las tablas 1 y 6), el efecto por bimestre y la elasticidad al salario propio con la definición de Cengiz et al. (2019), con su banda | `m2_educacion*.csv`, `m2_trayectoria.csv`, `m2_elasticidad_cengiz.csv` |
 | `12_antecedentes_mordida.py` | El efecto de cada año normal y la correlación entre años seguidos, la cobertura simulada con ella, 2023–2025 como contrafactual sin Bogotá, las 22 ciudades por tres medidas de la mordida (comprueba que reproduce la tabla 6) y la jornada legal frente a las horas observadas | `m2_falsos_2026*.csv`, `m2_contrafactual_reciente.csv`, `m2_mordida_*.csv`, `m2_jornada.csv`, `m2_cobertura.csv` |
-| `ejecutar.py` | Corre `prueba_estimador.py` y, si pasa, 01 a 12 en orden; guarda los logs de 01 y 02 y lista las salidas que quedaron distintas de las de git | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
+| `ejecutar.py` | Corre `prueba_estimador.py` y, si pasa, 01 a 12 en orden; guarda los logs de 01 y 02 y lista las salidas que quedaron distintas de las de git, también si un script falla | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 
 ## Cuidados con los datos crudos
 

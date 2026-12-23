@@ -1,5 +1,5 @@
 """Prueba del estimador de 02, de las reponderaciones de `funciones` y de 04, y de las reglas por año de
-`funciones.leer`, con datos inventados: corre en segundos y sin la GEIH. `ejecutar.py` la corre antes de 01–10.
+`funciones.leer`, con datos inventados: corre en segundos y sin la GEIH. `ejecutar.py` la corre antes de 01–12.
 
 Comprueba lo que los `assert` de la corrida completa no ven: que sin cambios todo efecto sea cero, que un alza que solo
 sube salarios del mínimo no mueva el empleo, que cada año normal se compare con los otros once (no consigo mismo), que
