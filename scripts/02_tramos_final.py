@@ -292,17 +292,6 @@ def main():
     cob.to_csv(SALIDA / "m2_tramos_final_cobertura.csv", index=False)
     perfil[perfil["evento"].isin(["2026_cf", *map(str, NORMALES)])].to_csv(SALIDA / "m2_tramos_final_perfil.csv", index=False)
 
-    pd.set_option("display.width", 250, "display.max_rows", 200, "display.max_columns", 30)
-    print(f"W̄ = {WBAR}")
-    print(cob.round(3).to_string(index=False))
-    print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
-    cols = ["efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto", "p_empleo",
-            "ventana_pct", "ventana_pct_bajo", "ventana_pct_alto", "p_ventana", "elasticidad", "total_asalariados_pp",
-            "arriba_pp", "arriba_min_normales", "arriba_max_normales"]
-    print(estab.set_index(["grupo", "wbar"])[cols].round(3).to_string())
-    print(final.set_index(["variante", "grupo"])[cols].round(3).to_string())
-    print((defl.set_index("anio") * 100).round(1).to_string())
-
 
 if __name__ == "__main__":
     main()

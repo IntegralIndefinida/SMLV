@@ -1,5 +1,5 @@
 """Corre la prueba con datos inventados (prueba_estimador.py) y, si pasa, en orden todos los scripts del artículo (01 a
-12); guarda la salida de consola de 01 y 02 en output/.
+12); guarda la salida de consola de 01 en output/.
 
 Requiere la GEIH en data/GEIH/ y el entorno de requirements.lock (ver README). Cada script corre en su propio
 proceso, así que la memoria se libera entre uno y otro.
@@ -16,7 +16,6 @@ SALIDA = AQUI.parent / "output"
 ORDEN = ["01_series", "02_tramos_final", "03_figuras_articulo", "04_revision_robustez", "05_tramos_zonas",
          "06_ocupados_en_minimo", "07_predicciones", "08_estados", "09_balance", "10_razones", "11_educacion_trayectoria",
          "12_antecedentes_mordida"]
-LOGS = {"01_series": "m2_series_log.txt", "02_tramos_final": "m2_tramos_final_log.txt"}   # § 4.1 cita el de 01
 
 
 def main():
@@ -34,8 +33,8 @@ def main():
                 lineas.append(linea)
             if p.wait():
                 sys.exit(f"{s}.py falló con código {p.returncode}")
-            if s in LOGS:
-                (SALIDA / LOGS[s]).write_text("".join(lineas))
+            if s == "01_series":   # § 4.1 la cita
+                (SALIDA / "m2_series_log.txt").write_text("".join(lineas))
     finally:   # también si un script falla: output/ queda con salidas nuevas y viejas
         # si una salida cambia sin que cambie el código, cambió la GEIH, una dependencia o dane-data (editable, puede ir por
         # delante del lock con el mismo número de versión)
