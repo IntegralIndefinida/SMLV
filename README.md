@@ -55,6 +55,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 |---|---|---|
 | § 1, ocupados que no cotizan a pensión | `m2_series_niveles.csv` (`ocupados_cotizan`, 2025) | 01 |
 | § 1, ocupados del país que ganan el mínimo | `m2_ocupados_en_minimo.csv` | 06 |
+| § 6.1, informales del país que ganan el mínimo, enero–marzo y febrero–septiembre | `m2_informales_en_minimo.csv` | 06 |
 | Figura 1, § 2.1, alzas nominal y real | `figuras/articulo_fig_alzas.png`, `m2_alzas.csv` | 03 |
 | Figura 2, § 2.4, asalariados que ganan el mínimo | `figuras/articulo_fig_en_minimo.png`, `m2_fig_en_minimo.csv` (de `m2_series_niveles.csv`) | 03, 01 |
 | Figuras 1 a 3 de la versión en inglés (SSRN) | `figuras/articulo_fig_alzas_en.pdf`, `figuras/articulo_fig_en_minimo_en.pdf`, `figuras/articulo_fig1_tramos_en.pdf` (y sus `.png`) | 03 |
@@ -107,7 +108,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `03_figuras_articulo.py` | Figuras 1 (alzas), 2 (en el mínimo) y 3 (tramos) y redondeo del mínimo | `figuras/articulo_fig*.png`, `m2_alzas.csv`, `m2_fig_*.csv` (datos de las figuras 2 y 3), `m2_redondeo_minimo.csv` |
 | `04_revision_robustez.py` | Bogotá y las otras 22 ciudades, sin comercio ni alojamiento, Kaitz por área, reponderación solo por área × sexo × edad, por educación × estrato y simétrica (cada año a la composición del anterior, en tres niveles o con la educación detallada desde 2023), sin agosto, salarios faltantes repartidos por celdas, contrafactual con el crecimiento del PIB y resultados por edad, educación, tamaño de la empresa y mordida de la ciudad | `m2_rev_*.csv`, `m2_rev2_reponderar_ase.csv`, `m2_rev3_reponderar_estrato.csv`, `m2_rev4_robustez.csv`, `m2_grupos.csv`, `m2_informales_tamano.csv` |
 | `05_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades | `m2_zonas*.csv` |
-| `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026 | `m2_ocupados_en_minimo.csv` |
+| `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026, y número de informales que lo ganan | `m2_ocupados_en_minimo.csv`, `m2_informales_en_minimo.csv` |
 | `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones*.csv` |
 | `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) y la ocupación total frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_faro_cuenta_propia*.csv` |
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
