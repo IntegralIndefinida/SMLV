@@ -31,6 +31,7 @@ ANCHO, TOPE = 0.05, 4.0
 BORDES = np.append(np.arange(0, TOPE + 1e-9, ANCHO), np.inf)
 GRUPOS = ("todos", "formal", "informal")
 GRID = (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)   # rejilla de W̄ de la tabla 4
+MORDIDA_ALTA = 0.85   # mínimo / mediana formal de 2025 desde la que la mordida de una ciudad es alta (tabla A5): 04 y 12
 WBAR = 0.75   # límite del efecto salarial y la elasticidad; main() comprueba que sale del perfil de derrames
 
 

@@ -83,7 +83,7 @@ def main():
                          for a, x in d.groupby(d["area"].astype(int))]).set_index("area")
     k = area.loc[resto]
     # 0,995: las medianas son salarios redondos, a unos pesos del mínimo
-    alta = {"minimo_mediana_formal": k["minimo_mediana_formal"] >= 0.85, "minimo_mediana_todos": k["minimo_mediana_todos"] >= 0.995,
+    alta = {"minimo_mediana_formal": k["minimo_mediana_formal"] >= m02.MORDIDA_ALTA, "minimo_mediana_todos": k["minimo_mediana_todos"] >= 0.995,
             "bajo_minimo": k["bajo_minimo"].rank() > 11}
     filas = []
     for medida, m in alta.items():
