@@ -49,8 +49,6 @@ def main():
                         "p_composicion_fija": [m02.p_rango(placebo.loc[k], cf[k]) for k in cf.index]})
     # la composición se fija con enero–septiembre: en febrero–septiembre queda un residuo (la fila educacion_superior)
     out.rename_axis("indicador").to_csv(SALIDA / "m2_balance.csv")
-    pd.set_option("display.width", 250)
-    print(out.round(4).to_string())
 
 
 if __name__ == "__main__":

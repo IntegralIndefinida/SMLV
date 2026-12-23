@@ -71,15 +71,6 @@ def main():
     der.to_csv(SALIDA / "m2_zonas_derrames.csv", index=False)
     muestra.to_csv(SALIDA / "m2_zonas_muestra.csv", index=False)
 
-    pd.set_option("display.width", 250, "display.max_columns", 30)
-    print(muestra.pivot(index="anio", columns="zona", values="asalariados_con_salario").to_string())
-    print(muestra.dropna(subset=["razon_minimo_mediana"])[["zona", "razon_minimo_mediana", "bajo_minimo"]].round(3).to_string(index=False))
-    print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
-    cols = ["efecto_salarial", "p_salarial", "salarial_min_normales", "salarial_max_normales", "empleo_pct", "empleo_pct_bajo",
-            "empleo_pct_alto", "p_empleo", "ventana_pct", "ventana_pct_bajo", "ventana_pct_alto", "elasticidad"]
-    print(final.set_index(["variante", "grupo"])[cols].round(3).to_string())
-    print(dif.round(3).to_string(index=False))
-
 
 if __name__ == "__main__":
     main()

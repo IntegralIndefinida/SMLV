@@ -95,12 +95,7 @@ def main():
     sc = pd.DataFrame([{"empleo_formal_sobre_b1": e_sc, "banda_formal_baja": cota_sc, "eps_max_compatible": -cota_sc / (d * e_sc),
                         "florez_baja": -fl["eps_baja"] * d * e_sc, "florez_alta": -fl["eps_alta"] * d * e_sc}])
     sc.to_csv(SALIDA / "m2_predicciones_sin_comercio.csv", index=False)
-    print(sc.round(3).to_string(index=False))
     insumos.to_csv(SALIDA / "m2_predicciones_insumos.csv", index=False)
-
-    pd.set_option("display.width", 250, "display.max_columns", 20)
-    print(insumos.T.round(4).to_string(header=False))
-    print(pred.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

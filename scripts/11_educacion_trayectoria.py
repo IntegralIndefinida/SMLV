@@ -130,9 +130,6 @@ def main():
     ela = pd.DataFrame(filas)
     ela.to_csv(SALIDA / "m2_elasticidad_cengiz.csv", index=False)
 
-    for x in (educ, exp, tray, ela):
-        print(x.round(3).to_string(index=False), "\n")
-
 
 if __name__ == "__main__":
     main()

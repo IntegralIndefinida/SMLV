@@ -218,8 +218,7 @@ def main():
     assert np.allclose(ase.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())
     # estimar() tiene fijo el evento "2026_cf": la versión nueva entra en ese lugar
     res_ase, _ = m02.estimar({**base, "2026_cf": ase}, precios)
-    rr06 = pd.DataFrame(m02.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad"))
-    rr06.to_csv(SALIDA / "m2_rev2_reponderar_ase.csv", index=False)
+    pd.DataFrame(m02.resumir(res_ase, NOR, WBAR, "2026_cf", "solo área × sexo × edad")).to_csv(SALIDA / "m2_rev2_reponderar_ase.csv", index=False)
 
     # RF-04 (revisión de diciembre): la prueba de balance (09) muestra más estratos 4–6 en 2026 aun con la composición
     # fija. Se repondera 2026 por educación en 3 niveles × estrato (1–2, 3, 4–6, sin estrato) dentro de área × sexo ×
@@ -235,8 +234,7 @@ def main():
         assert np.allclose(v26.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())
         res_e, _ = m02.estimar({**base, "2026_cf": v26}, precios)
         filas_e += m02.resumir(res_e, NOR, WBAR, "2026_cf", nombre)
-    rr_e = pd.DataFrame(filas_e)
-    rr_e.to_csv(SALIDA / "m2_rev3_reponderar_estrato.csv", index=False)
+    pd.DataFrame(filas_e).to_csv(SALIDA / "m2_rev3_reponderar_estrato.csv", index=False)
 
     del sub, dd, datos, fuera, ext, rep, v26   # copias que ya no se usan
     # RF-12 y AN4-01: reponderación simétrica, en 3 niveles y con la clasificación más fina de cada año. Las áreas son
@@ -261,7 +259,6 @@ def main():
     assert all(np.allclose(rc[a].groupby("mes")["fex"].sum(), base[a].groupby("mes")["fex"].sum()) for a in rc)
     res_c, _ = m02.estimar(m02.con_composicion_fija(rc), precios)
     filas_4 += m02.resumir(res_c, NOR, WBAR, "2026_cf", "sin salario repartido por celdas")
-    resto_sin = {a: m02.tramos(v, 1.0, 1.0).attrs["sin_salario"] for a, v in rc.items()}
 
     # RF-11: contrafactual con el ciclo
     pib = pib_ene_sep()
@@ -279,26 +276,7 @@ def main():
                         "normales": len(nor), "empleo_pct": e["2026_cf"] / b1, "empleo_pct_bajo": lo / b1,
                         "empleo_pct_alto": hi / b1, "p_empleo": m02.p_rango(e[nor], e["2026_cf"]),
                         "total_asalariados_pp": e["2026_cf"]})
-    rr4 = pd.DataFrame(filas_4)
-    rr4.to_csv(SALIDA / "m2_rev4_robustez.csv", index=False)
-
-    pd.set_option("display.width", 220)
-    print(k.round(3).to_string(index=False))
-    print(pd.DataFrame(filas).round(3).to_string(index=False))
-    print(desc.set_index("zona").T.round(3).to_string())
-    print(pd.DataFrame(resumen)[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo",
-                                 "empleo_pct_alto", "p_empleo", "total_asalariados_pp"]].round(3).to_string(index=False))
-    print(pd.read_csv(SALIDA / "m2_rev_sin_comercio.csv")[["grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo",
-                                                          "empleo_pct_alto", "p_empleo", "ventana_pct", "elasticidad"]].round(3).to_string(index=False))
-    print(rr06[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
-                "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
-    print(rr_e[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
-                "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
-    print(rr4[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
-               "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
-    print(tam.round(3).to_string(index=False))
-    print("sin salario después del reparto por celdas:", {a: round(s, 4) for a, s in resto_sin.items()})
-    print("PIB, enero–septiembre (%):", (pib.loc[[*NOR, 2026]] * 100).round(2).to_dict())
+    pd.DataFrame(filas_4).to_csv(SALIDA / "m2_rev4_robustez.csv", index=False)
 
 
 if __name__ == "__main__":

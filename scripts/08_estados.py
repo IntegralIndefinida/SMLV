@@ -145,18 +145,6 @@ def main():
     der.to_csv(SALIDA / "m2_faro_cuenta_propia_perfil.csv", index=False)
     acum.to_csv(SALIDA / "m2_faro_acumulacion.csv", index=False)
 
-    pd.set_option("display.width", 250, "display.max_columns", 30, "display.max_rows", 100)
-    pp = ["nivel_2025", "efecto", "banda_baja", "banda_alta"]
-    print(tabla.assign(**{c: tabla[c] * 100 for c in pp}).round(3).to_string(index=False))
-    print(dif.assign(**{c: dif[c] * 100 for c in ("diferencia", "min_normales", "max_normales")}).round(3).to_string(index=False))
-    cols = ["variante", "grupo", "wbar", "efecto_salarial", "p_salarial", "salarial_min_normales", "salarial_max_normales",
-            "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto", "p_empleo", "elasticidad", "bajo_nuevo_minimo_2025"]
-    print(faro[cols].round(3).to_string(index=False))
-    print(der.assign(**{c: der[c] * 100 for c in ("cambio_2026", "min_normales", "max_normales")}).round(2).to_string(index=False))
-    print(acum.assign(**{c: acum[c] * 100 for c in ("efecto_pp", "min_placebos", "max_placebos")}).round(2).to_string(index=False))
-    print(empleos.round(4).to_string(index=False))
-    print(zonas["23 ciudades"].loc[["cuenta_propia", "ocupados"], [*NOR, "2026_cf"]].mul(100).round(2).to_string())
-
 
 if __name__ == "__main__":
     main()

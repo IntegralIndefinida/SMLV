@@ -105,7 +105,6 @@ def main():
                       ("mordida_area", area.reset_index()), ("mordida_medidas", medidas), ("jornada", j),
                       ("cobertura", cobertura)):
         x.to_csv(SALIDA / f"m2_{nombre}.csv", index=False)
-        print(nombre, "\n", x.round(3).to_string(index=False), "\n")
 
 
 if __name__ == "__main__":
