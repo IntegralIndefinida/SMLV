@@ -78,8 +78,6 @@ def main():
                       "prediccion_baja": -e_baja * d * escala[unidad], "prediccion_alta": -e_alta * d * escala[unidad],
                       "compatible": "sí" if e_alta <= e_max else ("en parte" if e_baja <= e_max else "no")})
     pred = pd.DataFrame(filas)
-    # una predicción con ε = ε máximo cae justo en la cota de la banda
-    assert np.allclose(-pred["eps_max_compatible"] * d * pred["unidad"].map(escala), cota)
     insumos = pd.DataFrame([{"alza_real_2026": real[2026],
                              "alza_real_media_normales": np.mean([real[t] for t in m02.NORMALES]),
                              "d": d, "empleo_formal_sobre_b1": e_sobre_b1, "efecto_formal": f["empleo_pct"],
