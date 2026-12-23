@@ -79,8 +79,8 @@ def figura_tramos(tx: dict, t: pd.DataFrame):
     """Figura 3 (el archivo conserva el nombre articulo_fig1_tramos.png, que cita el artículo)."""
     x = t.index.to_numpy() + 0.025                                        # centro del tramo de 0,05
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
-    ax.fill_between(x, t["min"] * 100, t["max"] * 100, color=GRIS_CLARO, step="mid", linewidth=0,
-                    label=tx["rango"])
+    r = pd.concat([t, t.iloc[[-1]]]) * 100                                # de borde a borde: el último tramo cierra en 2,5
+    ax.fill_between([*t.index, 2.5], r["min"], r["max"], color=GRIS_CLARO, step="post", linewidth=0, label=tx["rango"])
     ax.bar(x, t["cambio"] * 100, width=0.04, color=ROJO, label=tx["efecto"])
     ax.axhline(0, color=GRIS, linewidth=0.8)
     for v, t in ((1.0, tx["nuevo"]), (1 + WBAR, tx["ventana"].format(numero(1 + WBAR, "g", tx)))):
