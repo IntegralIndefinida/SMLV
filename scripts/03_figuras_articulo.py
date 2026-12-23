@@ -103,7 +103,7 @@ def figura_alzas(tx: dict):
         ax.annotate(numero(b.at[2026, col], ".1f", tx) + tx["pct"], (2026, b.at[2026, col]), xytext=(6, 0),
                     textcoords="offset points", va="center", fontsize=8.5, color=TINTA)
     ax.set_xlim(2010.5, 2027.2)
-    ax.set_xticks(range(2011, 2027, 2))
+    ax.set_xticks(range(2011, 2027, 3))  # de 2011 a 2026, los dos extremos rotulados
     ax.set_ylabel(tx["y_alzas"])
     ax.yaxis.set_major_formatter(ejes(tx))
     ax.legend(frameon=False, loc="upper left", fontsize=8.5)
@@ -135,7 +135,7 @@ def figura_en_minimo(tx: dict, t: pd.DataFrame):
                     textcoords="offset points", va="center", fontsize=8.5, color=TINTA)
     ax.set_xlim(2010.5, 2027.2)
     ax.set_ylim(0, 40)
-    ax.set_xticks(range(2011, 2027, 2))
+    ax.set_xticks(range(2011, 2027, 3))  # de 2011 a 2026, los dos extremos rotulados
     ax.set_ylabel(tx["y_en_minimo"])
     ax.yaxis.set_major_formatter(ejes(tx))
     ax.legend(frameon=False, loc="lower left", fontsize=8.5)
