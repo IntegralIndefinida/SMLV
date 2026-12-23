@@ -5,7 +5,7 @@ Comprueba lo que los `assert` de la corrida completa no ven: que sin cambios tod
 sube salarios del mínimo no mueva el empleo, que cada año normal se compare con los otros once (no consigo mismo), que
 la banda y el p de rango digan lo mismo, que la reponderación conserve los totales y fije la composición, y que `leer`
 deje vacíos los montos «no sabe» y «no informa», cuente como formal al pensionado, cambie el código del jornalero en
-2022 y se detenga si falta un mes o si AREA no separa las ciudades, como en 2020.
+2022, use la CIIU rev. 3 hasta 2019 y se detenga si falta un mes o si AREA no separa las ciudades, como en 2020.
 
 Uso: python scripts/prueba_estimador.py
 """
@@ -109,17 +109,19 @@ RURAL = "Rural (centros poblados y disperso)"
 def geih_falsa(a, **_):
     x = pd.DataFrame(FILAS, columns=["mes", "P6430", "P6920", "P6500"])
     return x.assign(AREA=11, zona="Urbano (cabecera)", dpto=11, edad=30, sexo="Mujer", nivel_educativo="Superior",
-                    ocupado=1, desocupado=0, fex=1.0, P6800=48, P6426=12, INGLABO=x["P6500"])
+                    ocupado=1, desocupado=0, fex=1.0, P6800=48, P6426=12, INGLABO=x["P6500"],
+                    RAMA2D=52, RAMA2D_R4=10)
 
 
 with mock.patch.object(funciones.dd.geih, "load", geih_falsa):
-    c = {a: funciones.leer(a) for a in (2021, 2022)}   # leer y no cargar: sin tocar data/cache/
+    c = {a: funciones.leer(a) for a in (2015, 2021, 2022)}   # leer y no cargar: sin tocar data/cache/
 for v in ("salario", "INGLABO"):
     assert c[2021][v].iloc[:4].isna().tolist() == [True, True, True, False], v
 assert c[2021]["estado"].iloc[4:6].tolist() == ["formal", "informal"] and c[2021]["asal_formal"].iloc[4]
 assert c[2021]["asalariado"].iloc[6:8].tolist() == [True, False]
 assert c[2022]["asalariado"].iloc[6:8].tolist() == [False, True]
 assert len(c[2021]) == len(FILAS)
+assert (c[2015]["RAMA2D_R4"] == 47).all() and (c[2021]["RAMA2D_R4"] == 10).all()   # 2015 trae las dos CIIU
 for malo in (lambda x: x.assign(zona=RURAL), lambda x: x[x["mes"] != 7]):   # AREA de ciudad en la zona rural; falta julio
     with mock.patch.object(funciones.dd.geih, "load", lambda a, **_: malo(geih_falsa(a))):
         try:

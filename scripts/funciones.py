@@ -93,9 +93,11 @@ def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
     dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,
               "rural": x["zona"].eq("Rural (centros poblados y disperso)")}[zona]
     x = x[b(dentro) & (x["edad"] >= 15)]
-    # col() deja vacía una columna que falta (P3042 antes de 2022, la CIIU según el año); sin estas, el año sale mal en
-    # silencio: sin asalariados, sin salarios o con todos los ocupados como informales
-    assert {"P6430", "P6920", "P6500", "P6800"} <= set(x.columns), f"a {a} le faltan columnas de la GEIH"
+    # CIIU rev. 3 en todo el empalme: la rev. 4 empieza en 2015, no clasifica igual el comercio y 2015 se compara con 2014
+    rama = "RAMA2D" if origen(a)["empalme"] else "RAMA2D_R4"
+    # col() deja vacía una columna que falta (P3042 antes de 2022); sin estas, el año sale mal en silencio: sin asalariados,
+    # sin salarios, con todos los ocupados como informales o sin comercio que quitar
+    assert {"P6430", "P6920", "P6500", "P6800", rama} <= set(x.columns), f"a {a} le faltan columnas de la GEIH"
     col = lambda v: pd.to_numeric(x[v], errors="coerce").astype(float) if v in x else pd.Series(np.nan, index=x.index)
     # En los montos, 98 y 99 son «no sabe» y «no informa», y 999.999.999 también es «no informa» (como en dane-data):
     # en enero de 2022 hay 1.355 asalariados con salario de 98 o 99 pesos
@@ -106,9 +108,9 @@ def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
     asal = ocupado & b(col("P6430").isin([1, 2, 3, 8 if a <= 2021 else 7]))
     protegido = b(col("P6920").isin([1, 3]))
     salario = monto("P6500")
-    r4, r3 = col("RAMA2D_R4"), col("RAMA2D")
-    # CIIU rev. 3 (hasta 2014): comercio 50–52, hoteles y restaurantes 55; se llevan a divisiones de la rev. 4
-    sector = r4 if r4.notna().any() else pd.Series(np.select([r3.isin([50, 51, 52]), r3 == 55, r3.notna()], [47, 55, 0], np.nan), index=x.index)
+    sector = col(rama)
+    if rama == "RAMA2D":   # comercio 50–52, hoteles y restaurantes 55; se llevan a divisiones de la rev. 4
+        sector = pd.Series(np.select([sector.isin([50, 51, 52]), sector == 55, sector.notna()], [47, 55, 0], np.nan), index=x.index)
     d = pd.DataFrame({
         "anio": a, "mes": x["mes"].astype(int),
         "area": (pd.to_numeric(x["AREA"]) if zona == "23_ciudades" else 100 + x["dpto"]).astype(int), "fex": x["fex"].astype(float), "edad": x["edad"].astype(int),
