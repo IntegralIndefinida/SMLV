@@ -82,7 +82,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 6.7, jornada legal media de la ventana y horas de los formales | `m2_jornada.csv` | 12 |
 | § 6.3, cambio del empleo asalariado en 2026 y promedio de los años normales | `m2_tramos_final_perfil.csv` (`cambio_bruto` y `contrafactual`, sumados sobre los tramos) | 02 |
 | § 7, efecto por bimestre | `m2_trayectoria.csv` | 11 |
-| § 6.8, elasticidad al salario propio con la definición de Cengiz et al. (2019) | `m2_elasticidad_cengiz.csv` | 11 |
+| § 6.8, elasticidad al salario propio con la definición de Cengiz et al. (2019) y su banda, con el IPC y con el percentil 90 | `m2_elasticidad_cengiz.csv` | 11 |
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
 | § 7 y tabla A3 del apéndice, mínimo frente al salario mediano formal por área | `m2_rev_kaitz_area.csv` | 04 |
 | § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
@@ -112,7 +112,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
 | `10_razones.py` | Razón con el mayor año normal de cada efecto (\|efecto de 2026\| / mayor \|falso 2026\|), que el artículo reporta en lugar del valor p de rango; comprueba que la razón pasa de 1 solo cuando el p es el mínimo | `m2_razones.csv` |
-| `11_educacion_trayectoria.py` | El efecto sobre el empleo por nivel educativo y por composición (comprueba que las partes suman el de las tablas 1 y 6), el efecto por bimestre y la elasticidad al salario propio con la definición de Cengiz et al. (2019) | `m2_educacion*.csv`, `m2_trayectoria.csv`, `m2_elasticidad_cengiz.csv` |
+| `11_educacion_trayectoria.py` | El efecto sobre el empleo por nivel educativo y por composición (comprueba que las partes suman el de las tablas 1 y 6), el efecto por bimestre y la elasticidad al salario propio con la definición de Cengiz et al. (2019), con su banda | `m2_educacion*.csv`, `m2_trayectoria.csv`, `m2_elasticidad_cengiz.csv` |
 | `12_antecedentes_mordida.py` | El efecto de cada año normal y la correlación entre años seguidos, 2023–2025 como contrafactual sin Bogotá, las 22 ciudades por tres medidas de la mordida (comprueba que reproduce la tabla 6) y la jornada legal frente a las horas observadas | `m2_falsos_2026*.csv`, `m2_contrafactual_reciente.csv`, `m2_mordida_*.csv`, `m2_jornada.csv` |
 | `ejecutar.py` | Corre `prueba_estimador.py` y, si pasa, 01 a 12 en orden; guarda los logs de 01 y 02 y lista las salidas que quedaron distintas de las de git | `m2_series_log.txt`, `m2_tramos_final_log.txt` |
 

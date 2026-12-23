@@ -18,7 +18,7 @@ import pandas as pd
 import funciones
 from funciones import MESES, NORMALES, SMLV, reponderar
 
-m02, m04 = importlib.import_module("02_tramos_final"), importlib.import_module("04_revision_robustez")
+m02, m04, m11 = (importlib.import_module(m) for m in ("02_tramos_final", "04_revision_robustez", "11_educacion_trayectoria"))
 R = np.arange(0.525, 3.0, 0.05)   # salarios en múltiplos del mínimo, en el centro de cada tramo de 0,05
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 PRECIOS = {a: float(SMLV[a]) for a in ANIOS}   # el IPC sube como el mínimo: el salario real en mínimos no cambia
@@ -144,5 +144,12 @@ with np.errstate(invalid="ignore", divide="ignore"):   # no hay informales: su s
     for detallada in (False, True):
         post = m04.a_la_anterior(sube, detallada)
         assert np.isclose(total(m02.estimar({**sube, "2026_cf": post["2026_cf"]}, PRECIOS, post={**sube, **post})[0]), 0)
+
+# 11. La banda de la elasticidad (11): con efecto salarial nulo en los años normales es la banda del empleo sobre el salario
+# de 2026, y no tiene fin si un año normal tiene un efecto salarial mayor
+emp = {**{n: 0.05 * (-1) ** n for n in NORMALES}, "2026_cf": -0.02}
+sal = {**dict.fromkeys(NORMALES, 0.0), "2026_cf": 0.1}
+assert np.allclose(m11.banda_elasticidad(emp, sal), (-0.7, 0.3), atol=0.002)
+assert np.isnan(m11.banda_elasticidad(emp, {**sal, 2015: 0.2})).all()
 
 print("prueba_estimador: todo bien")

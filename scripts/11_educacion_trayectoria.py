@@ -5,6 +5,10 @@ El efecto por nivel educativo separa el cambio de los empleos por persona de 15 
 cada nivel (superior; secundaria o menos) y lo que cambia la composición. Con la educación de 2026 fija en la de 2025, la
 parte de composición no es cero: en los años normales la educación sigue subiendo, y ese aumento está en el contrafactual.
 
+La banda de la elasticidad aplica al cociente la regla de los falsos 2026: los θ con los que |empleo − θ × salario| de 2026
+no supera al del mayor año normal. Con el percentil 90 como deflactor algún año normal tiene un efecto salarial parecido al
+de 2026: la banda es más ancha y, en los informales, no tiene fin (queda vacía).
+
 Uso: python scripts/11_educacion_trayectoria.py   (después de 02)
 Salidas: output/m2_educacion.csv, output/m2_educacion_expuestos.csv, output/m2_trayectoria.csv, output/m2_elasticidad_cengiz.csv
 """
@@ -34,6 +38,14 @@ def efecto(c: dict, ev=CF) -> float:
 
 def razon(c: dict, ev=CF) -> float:
     return abs(efecto(c, ev)) / max(abs(efecto(c, n)) for n in NOR)
+
+
+def banda_elasticidad(e: dict, w: dict) -> tuple:
+    """e y w: efecto sobre el empleo y salarial de cada año normal y de 2026 (CF). Sin banda si llega al borde de la rejilla."""
+    t = np.linspace(-20, 20, 400_001)   # shortcut: rejilla de 0,0001; el texto da dos decimales
+    mayor = np.max([np.abs(e[n] - t * w[n]) for n in NOR], axis=0)
+    dentro = t[np.abs(e[CF] - t * w[CF]) <= mayor]
+    return (np.nan, np.nan) if dentro[0] == t[0] or dentro[-1] == t[-1] else (dentro[0], dentro[-1])
 
 
 def es(d: pd.DataFrame, g: str) -> np.ndarray:
@@ -100,21 +112,26 @@ def main():
 
     # Cengiz et al. (2019, ec. 2): el salario medio de los empleos bajo el nuevo mínimo, w₋₁ = wb₋₁/b₋₁, pasa a
     # (wb₋₁ + Δwb)/(b₋₁ + Δe), con Δwb y Δe de la ventana. El efecto salarial de 02 es el de todos los empleos de la ventana.
-    niv = {}
-    for ev in EVENTOS:
-        t = 2026 if ev == CF else ev
-        a0, a1 = par(ev)
-        niv[ev] = m02.tramos(nacional[a0], precios[t] / precios[t - 1], f.SMLV[t]), m02.tramos(nacional[a1], 1.0, f.SMLV[t])
     filas = []
-    for g in m02.GRUPOS:
-        def suma(ev, i, col, tope):
-            x = niv[ev][i]
-            return x.loc[(x["grupo"] == g) & (x["tramo"] < tope), col].sum()
-        de, dwb = ({ev: suma(ev, 1, col, TOPE) - suma(ev, 0, col, TOPE) for ev in EVENTOS} for col in ("empleos", "suma_r"))
-        e, wb = efecto(de) / suma(CF, 0, "empleos", 1), efecto(dwb) / suma(CF, 0, "suma_r", 1)
-        assert np.isclose(e, t1.loc[g, "ventana_pct"])
-        w = (wb - e) / (1 + e)
-        filas.append({"grupo": g, "ventana_pct": e, "salario_bajo_nuevo_minimo": w, "elasticidad": e / w})
+    for deflactor, p in (("IPC", precios), ("percentil 90 formal", m02.indice_p90(nacional))):
+        niv = {}
+        for ev in EVENTOS:
+            t = 2026 if ev == CF else ev
+            a0, a1 = par(ev)
+            niv[ev] = m02.tramos(nacional[a0], p[t] / p[t - 1], f.SMLV[t]), m02.tramos(nacional[a1], 1.0, f.SMLV[t])
+        for g in m02.GRUPOS:
+            def suma(ev, i, col, tope):
+                x = niv[ev][i]
+                return x.loc[(x["grupo"] == g) & (x["tramo"] < tope), col].sum()
+            de, dwb = ({ev: suma(ev, 1, col, TOPE) - suma(ev, 0, col, TOPE) for ev in EVENTOS} for col in ("empleos", "suma_r"))
+            # el efecto de cada año normal, también con el b₋₁ y el wb₋₁ de 2026, como `efectos` en 02
+            e, wb = ({ev: efecto(x, ev) / suma(CF, 0, col, 1) for ev in EVENTOS} for x, col in ((de, "empleos"), (dwb, "suma_r")))
+            if deflactor == "IPC":
+                assert np.isclose(e[CF], t1.loc[g, "ventana_pct"])
+            w = {ev: (wb[ev] - e[ev]) / (1 + e[ev]) for ev in EVENTOS}
+            baja, alta = banda_elasticidad(e, w)
+            filas.append({"deflactor": deflactor, "grupo": g, "ventana_pct": e[CF], "salario_bajo_nuevo_minimo": w[CF],
+                          "elasticidad": e[CF] / w[CF], "elasticidad_baja": baja, "elasticidad_alta": alta})
     ela = pd.DataFrame(filas)
     ela.to_csv(SALIDA / "m2_elasticidad_cengiz.csv", index=False)
 
