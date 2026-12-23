@@ -18,7 +18,8 @@ import pandas as pd
 import funciones
 from funciones import MESES, NORMALES, SMLV, reponderar
 
-m02, m04, m11 = (importlib.import_module(m) for m in ("02_tramos_final", "04_revision_robustez", "11_educacion_trayectoria"))
+m02, m04, m06, m11 = (importlib.import_module(m) for m in ("02_tramos_final", "04_revision_robustez", "06_ocupados_en_minimo",
+                                                           "11_educacion_trayectoria"))
 R = np.arange(0.525, 3.0, 0.05)   # salarios en múltiplos del mínimo, en el centro de cada tramo de 0,05
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 PRECIOS = {a: float(SMLV[a]) for a in ANIOS}   # el IPC sube como el mínimo: el salario real en mínimos no cambia
@@ -155,5 +156,9 @@ assert np.isnan(m11.banda_elasticidad(emp, {**sal, 2015: 0.2})).all()
 # 12. «Sin salarios redondos» (02) deja a quien gana el mínimo aunque sea múltiplo de 500.000, como en 2022
 d = pd.DataFrame({"anio": 2022, "asalariado": True, "asal_formal": True, "salario": [SMLV[2022], 1_500_000, 1_100_000, np.nan]})
 assert SMLV[2022] == 1_000_000 and m02.sin_redondos(d)["asalariado"].tolist() == [True, False, True, True]
+
+# 13. Quien no reporta ingreso se reparte como los que sí, y el familiar sin remuneración no gana el mínimo (06)
+d = pd.DataFrame({"estado": "informal", "mes": 5, "fex": 1.0, "P6430": [4, 4, 4, 6], "INGLABO": [SMLV[2026], 3e6, np.nan, np.nan]})
+assert np.isclose(m06.fila(d, 2026)["gana_minimo"], 1 / 3)
 
 print("prueba_estimador: todo bien")
