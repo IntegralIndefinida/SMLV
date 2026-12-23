@@ -34,15 +34,19 @@ GRID = (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0)   # rejilla de W̄ de la tabl
 WBAR = 0.75   # límite del efecto salarial y la elasticidad; main() comprueba que sale del perfil de derrames
 
 
+def grupos(d: pd.DataFrame) -> dict:
+    """Máscara de los asalariados de cada grupo de GRUPOS."""
+    return {"todos": b(d["asalariado"]), "formal": b(d["asal_formal"]),
+            "informal": b(d["asalariado"]) & b(d["estado"].eq("informal"))}
+
+
 def tramos(d: pd.DataFrame, factor: float, minimo: float) -> pd.DataFrame:
     """Empleos (y suma de r) por tramo de r = salario × factor / mínimo, por persona en edad de trabajar."""
     d = d[d["mes"].isin(MESES)]
     pet = d["fex"].sum()
-    grupos = {"todos": b(d["asalariado"]), "formal": b(d["asal_formal"]),
-              "informal": b(d["asalariado"]) & b(d["estado"].eq("informal"))}
     con_salario = d["salario"].notna().to_numpy()
     filas, sin = [], {}
-    for g, todos_g in grupos.items():
+    for g, todos_g in grupos(d).items():
         m = todos_g & con_salario
         x = d[m]
         # Los asalariados sin salario reportado (de 1 % a 9 % según el año) se reparten en proporción a los que sí

@@ -20,19 +20,12 @@ from funciones import SALIDA, b
 
 m02 = importlib.import_module("02_tramos_final")
 m11 = importlib.import_module("11_educacion_trayectoria")
+efecto, razon = m11.efecto, m11.razon
 NOR, CF = m02.NORMALES, "2026_cf"
 RECIENTES = [2023, 2024, 2025]
 SEC = "secundaria o menos"
 # Ley 2101 de 2021, art. 3: jornada máxima semanal antes y después del 15 de julio de cada año
 JORNADA = {2022: (48, 48), 2023: (48, 47), 2024: (47, 46), 2025: (46, 44), 2026: (44, 42)}
-
-
-def efecto(c: dict, ev, normales: list) -> float:
-    return c[ev] - np.mean([c[n] for n in normales if n != ev])
-
-
-def razon(c: dict, ev, normales: list) -> float:
-    return abs(efecto(c, ev, normales)) / max(abs(efecto(c, n, normales)) for n in normales)
 
 
 def falso_extremo(rho: float, n: int = 200_000) -> float:

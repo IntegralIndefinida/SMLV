@@ -31,13 +31,13 @@ def par(ev):
     return (2025, ev) if ev == CF else (ev - 1, ev)
 
 
-def efecto(c: dict, ev=CF) -> float:
+def efecto(c: dict, ev=CF, normales=NOR) -> float:
     """Cambio del evento menos el cambio medio de los años normales sin él, la regla de los falsos 2026 de 02."""
-    return c[ev] - np.mean([c[n] for n in NOR if n != ev])
+    return c[ev] - np.mean([c[n] for n in normales if n != ev])
 
 
-def razon(c: dict, ev=CF) -> float:
-    return abs(efecto(c, ev)) / max(abs(efecto(c, n)) for n in NOR)
+def razon(c: dict, ev=CF, normales=NOR) -> float:
+    return abs(efecto(c, ev, normales)) / max(abs(efecto(c, n, normales)) for n in normales)
 
 
 def banda_elasticidad(e: dict, w: dict) -> tuple:
@@ -48,16 +48,11 @@ def banda_elasticidad(e: dict, w: dict) -> tuple:
     return (np.nan, np.nan) if dentro[0] == t[0] or dentro[-1] == t[-1] else (dentro[0], dentro[-1])
 
 
-def es(d: pd.DataFrame, g: str) -> np.ndarray:
-    return {"todos": b(d["asalariado"]), "formal": b(d["asal_formal"]),
-            "informal": b(d["asalariado"]) & b(d["estado"].eq("informal"))}[g]
-
-
 def partes(d0: pd.DataFrame, d1: pd.DataFrame, g: str) -> dict:
     """Cambio de los empleos por persona de 15+ entre d0 y d1: dentro de cada nivel (con su peso medio) y composición."""
     def celdas(d):
         d = d[d["mes"].isin(f.MESES)]
-        w, s, y = d["fex"].to_numpy(float), b(d["educ"].eq("superior")), es(d, g)
+        w, s, y = d["fex"].to_numpy(float), b(d["educ"].eq("superior")), m02.grupos(d)[g]
         return {k: (w[s == k].sum() / w.sum(), w[(s == k) & y].sum() / w[s == k].sum()) for k in (True, False)}
     p, q = celdas(d0), celdas(d1)
     r = {("superior" if k else "secundaria o menos"): (p[k][0] + q[k][0]) / 2 * (q[k][1] - p[k][1]) for k in (True, False)}
@@ -99,7 +94,7 @@ def main():
     def tasas(meses, g):
         def t(d):
             d = d[d["mes"].isin(meses)]
-            return d.loc[es(d, g), "fex"].sum() / d["fex"].sum()
+            return d.loc[m02.grupos(d)[g], "fex"].sum() / d["fex"].sum()
         return {ev: t(nacional[par(ev)[1]]) - t(nacional[par(ev)[0]]) for ev in EVENTOS}
     filas = []
     for g in m02.GRUPOS:
