@@ -244,8 +244,7 @@ def main():
     for nombre, detallada in (("educación en 3 niveles", False), ("educación detallada desde 2023", True)):
         post = a_la_anterior(base, detallada)
         for donde, quita in (("", dict), (", sin Bogotá", resto)):
-            pre = quita(base)
-            res_s, _ = m02.estimar({**pre, "2026_cf": quita(post)["2026_cf"]}, precios, post={**pre, **quita(post)})
+            res_s, _ = m02.estimar(quita(base), precios, post=quita(post))
             filas_4 += m02.resumir(res_s, NOR, WBAR, "2026_cf", f"reponderación simétrica ({nombre}){donde}")
 
     # RF-13a: sin agosto en ningún año (en 2026 el DANE ajustó los factores de agosto por el sismo). El deflactor sigue

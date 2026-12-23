@@ -152,7 +152,7 @@ with np.errstate(invalid="ignore", divide="ignore"):   # no hay informales: su s
     assert np.isclose(total(solo_2026), -0.01)
     for detallada in (False, True):
         post = m04.a_la_anterior(sube, detallada)
-        assert np.isclose(total(m02.estimar({**sube, "2026_cf": post["2026_cf"]}, PRECIOS, post={**sube, **post})[0]), 0)
+        assert np.isclose(total(m02.estimar(sube, PRECIOS, post=post)[0]), 0)
 
 # 11. La banda de la elasticidad (11): con efecto salarial nulo en los años normales es la banda del empleo sobre el salario
 # de 2026, y no tiene fin si un año normal tiene un efecto salarial mayor
