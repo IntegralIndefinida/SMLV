@@ -10,7 +10,7 @@ El análisis compara la distribución de los empleos asalariados por tramo de sa
 scripts/              01–12, funciones.py (carga de la GEIH 2010–2026, reponderación educativa, IPC e indicadores
                       en niveles), ejecutar.py (corre todo en orden) y prueba_estimador.py (prueba sin la GEIH)
 output/               salidas: CSV, log de consola de 01 y figuras (output/figuras/)
-data/                 anexo del IPC del DANE (ver «Datos») y, sin versionar, la GEIH cruda (data/GEIH/)
+data/                 anexos del IPC y del PIB del DANE (ver «Datos») y, sin versionar, la GEIH cruda (data/GEIH/)
 requirements.in/.lock entorno fijado
 ```
 
@@ -26,7 +26,7 @@ dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # e
 
 `borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a septiembre, descargada entre octubre y noviembre de 2026 (septiembre, el 30 de noviembre). Todas las comparaciones usan los mismos meses en cada año: febrero–septiembre, porque la encuesta pregunta el salario del mes anterior. Solo la reponderación por educación fija la composición con enero–septiembre. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
 
-**Insumo incluido.** `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `funciones.ipc` (deflactor de los tramos y de los deciles) y `funciones.inflacion_dic` (alza real de la figura 1). `data/anex-ProduccionConstantes-IIItrim2026.xlsx`: anexo del PIB trimestral del DANE (tercer trimestre de 2026, actualizado el 17 de noviembre de 2026; series encadenadas de volumen). Lo lee `04_revision_robustez.pib_ene_sep` (§ 5.3 y contrafactual con el ciclo de la tabla 7).
+**Insumos incluidos.** `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `funciones.ipc` (deflactor de los tramos y de los deciles) y `funciones.inflacion_dic` (alza real de la figura 1). `data/anex-ProduccionConstantes-IIItrim2026.xlsx`: anexo del PIB trimestral del DANE (tercer trimestre de 2026, actualizado el 17 de noviembre de 2026; series encadenadas de volumen). Lo lee `04_revision_robustez.pib_ene_sep` (§ 5.3 y contrafactual con el ciclo de la tabla 7).
 
 ## Entorno
 
@@ -111,7 +111,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 | `05_tramos_zonas.py` | La especificación principal en las otras cabeceras y en la zona rural (departamento en lugar de área), frente a las 23 ciudades | `m2_zonas*.csv` |
 | `06_ocupados_en_minimo.py` | Fracción de los ocupados de todo el país que gana el mínimo, 2025 y 2026, y número de informales que lo ganan | `m2_ocupados_en_minimo.csv`, `m2_informales_en_minimo.csv` |
 | `07_predicciones.py` | Elasticidades del empleo al mínimo de la literatura llevadas a la unidad de la banda del empleo formal, elasticidad máxima compatible y mordida del alza (nuevo mínimo sobre la mediana de 2025) | `m2_predicciones*.csv` |
-| `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) y la ocupación total frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_faro_cuenta_propia*.csv` |
+| `08_estados.py` | Seis estados de la población (asalariado formal e informal, cuenta propia, otros ocupados, desempleo e inactividad) y la ocupación total frente a un año normal, en las 23 ciudades, Bogotá y el resto; y el estimador de 02 con el ingreso laboral de los cuenta propia (efecto faro) | `m2_estados*.csv`, `m2_empleos.csv`, `m2_faro_*.csv` |
 | `09_balance.py` | Prueba de balance de 2026: características de la vivienda que no entran en la reponderación (estrato, tenencia, cuartos), sin reponderar y con la composición fija, frente a los falsos 2026 | `m2_balance.csv` |
 | `funciones.py` | Carga de la GEIH, reponderación educativa, IPC (y su promedio de enero a agosto, el de los salarios de febrero–septiembre), cuantil ponderado e indicadores en niveles | módulo |
 | `10_razones.py` | Razón con el mayor año normal de cada efecto (\|efecto de 2026\| / mayor \|falso 2026\|), que el artículo reporta en lugar del valor p de rango; comprueba que la razón pasa de 1 solo cuando el p es el mínimo | `m2_razones.csv` |

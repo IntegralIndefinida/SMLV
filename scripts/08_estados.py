@@ -11,7 +11,7 @@ diferencia entre las dos frente a la de los falsos 2026. La fila «ocupados» su
 
 Efecto faro: el estimador de 02 con los cuenta propia en lugar de los asalariados y su ingreso laboral (INGLABO) en
 lugar del salario; formales son los que cotizan a pensión o están pensionados. Los que no reportan ingreso o reportan
-cero (de 2 % a 13 % según el año) se reparten entre los tramos como los asalariados sin salario.
+cero (de 2 % a 16 % según el año) se reparten entre los tramos como los asalariados sin salario.
 
 Uso: python scripts/08_estados.py   (después de 02 y 07)
 Salidas: output/m2_estados.csv (efecto por zona y estado, con banda y p), m2_estados_diferencia.csv (Bogotá menos las

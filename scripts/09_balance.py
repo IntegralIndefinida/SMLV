@@ -8,7 +8,7 @@ tarifa de energía (P4030S1A1; 1–2 y 4–6, entre los que tienen estrato de 1 
 arriendo (P5090 = 3) y número de cuartos (P5000). Para cada una, el cambio de 2026 frente a 2025 (sin reponderar y con
 la composición fija) menos el cambio medio de los 12 años normales, con la banda y el p de los falsos 2026 como en 02.
 
-Uso: python scripts/09_balance.py   (después de 02)
+Uso: python scripts/09_balance.py
 Salida: output/m2_balance.csv
 """
 import importlib
