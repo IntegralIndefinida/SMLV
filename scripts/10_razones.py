@@ -12,7 +12,8 @@ import pandas as pd
 
 from funciones import SALIDA
 
-IDS = ["variante", "zona", "grupo", "wbar", "estado", "quien", "desde", "hasta", "indicador", "banda", "medida"]
+IDS = ["variante", "zona", "grupo", "wbar", "estado", "quien", "desde", "hasta", "indicador", "banda", "medida",
+       "muestra"]
 
 # (columna del efecto, cómo sacar el mayor |falso 2026|, columna del p de rango) según las columnas de cada salida
 REGLAS = [
@@ -54,6 +55,8 @@ def main():
             filas.append(ids.assign(archivo=f.name, medida_razon=efecto, efecto_2026=x[efecto], mayor_normal=m, razon=r))
     out = pd.concat(filas, ignore_index=True)
     out = out[["archivo", "medida_razon", *[c for c in IDS if c in out.columns], "efecto_2026", "mayor_normal", "razon"]]
+    repetidas = out.duplicated([c for c in out.columns if c not in ("efecto_2026", "mayor_normal", "razon")])
+    assert not repetidas.any(), f"filas que no se distinguen (falta una columna en IDS): {out.loc[repetidas, 'archivo'].unique()}"
     out.to_csv(SALIDA / "m2_razones.csv", index=False)
     print(f"m2_razones.csv: {len(out)} razones de {out['archivo'].nunique()} salidas")
 
