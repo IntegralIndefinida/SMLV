@@ -66,6 +66,17 @@ _, perfil = m02.estimar(QUIETO | {2015: anio(2015, alza(R))}, PRECIOS)
 en_1 = perfil[(perfil["grupo"] == "todos") & perfil["tramo"].between(0.99, 1.01)].set_index("evento")["cambio"]
 assert np.isclose(en_1["2015"], MASA * 12 / 11) and np.isclose(en_1["2026_cf"], 0)
 
+# 3b. El efecto salarial descuenta el crecimiento medio de los otros años: en 2015 cuatro salarios salen de la ventana, que
+# crece g en 2015 y vuelve a su nivel en 2016
+sale = np.where((R >= 0.8) & (R < 1), 2.025, R)
+g = sale[sale < 1 + m02.WBAR].mean() / R[R < 1 + m02.WBAR].mean() - 1
+res, _ = m02.estimar(QUIETO | {2015: anio(2015, sale)}, PRECIOS)
+assert np.isclose(m02.efectos(res, "todos")["salarial"]["2015"], g - (1 / (1 + g) - 1) / 11)
+
+# 3c. contra_normales (08 y 09) también compara cada año normal con los otros once: un cambio de 1 solo en 2015
+uno = pd.DataFrame(0.0, index=[0], columns=[*map(str, NORMALES), "2026_cf"]).assign(**{"2015": 1.0})
+assert np.allclose(m02.contra_normales(uno)[["2015", "2016", "2026_cf"]], [[1, -1 / 11, -1 / 12]])
+
 # 4. La banda es el conjunto de θ con los que el p de rango no da el mínimo
 nor = pd.Series(np.random.default_rng(0).normal(size=12))
 bajo, alto = m02.banda(nor, 0.3)
