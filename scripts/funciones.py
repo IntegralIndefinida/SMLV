@@ -126,13 +126,12 @@ def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
 
 # ---------- composición educativa ----------
 
+EDADES = [14, 24, 34, 44, 54, 200]   # bordes de los grupos de edad de `reponderar` y de 01
+
+
 def celda(d: pd.DataFrame) -> pd.Series:
     """Área × sexo × grupo de edad (15–24, 25–34, 35–44, 45–54, 55 o más): las celdas de `reponderar` y de RR-06 en 04."""
-    ed = pd.cut(d["edad"], EDADES, labels=False)
-    return d["area"].astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
-
-
-EDADES = [14, 24, 34, 44, 54, 200]   # bordes de los grupos de edad de `reponderar` y de 01
+    return d["area"] * 100 + d["mujer"] * 10 + pd.cut(d["edad"], EDADES, labels=False)   # un número: como texto, 04 tarda un minuto más
 
 
 def reponderar(d: pd.DataFrame, nivel: pd.Series | None = None, anio: int = 2026) -> pd.DataFrame:

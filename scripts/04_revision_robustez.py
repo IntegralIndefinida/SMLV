@@ -110,7 +110,7 @@ def por_celdas(d: pd.DataFrame) -> pd.DataFrame:
     d = d.copy()
     asal = m02.b(d["asalariado"])
     con = asal & d["salario"].notna().to_numpy()
-    c = celda(d) + "|" + d["educ"].astype(str) + "|" + d["asal_formal"].astype(str) + "|" + d["mes"].astype(str)
+    c = celda(d).astype(str) + "|" + d["educ"].astype(str) + "|" + d["asal_formal"].astype(str) + "|" + d["mes"].astype(str)
     tot = d["fex"].where(asal, 0.0).groupby(c).transform("sum")
     resp = d["fex"].where(con, 0.0).groupby(c).transform("sum")
     hay = (resp > 0).to_numpy()   # en una celda sin nadie que reporte, 02 los sigue repartiendo en proporción
