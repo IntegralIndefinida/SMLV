@@ -58,6 +58,13 @@ plt.rcParams.update({"figure.facecolor": FONDO, "axes.facecolor": FONDO, "savefi
 FIG = SALIDA / "figuras"
 
 
+def guardar(fig, nombre: str, tx: dict):
+    fig.tight_layout()
+    for ext in ("png", "pdf"):  # el PDF (vectorial) es el que usa la versión en LaTeX de SSRN
+        fig.savefig(FIG / f"{nombre}{tx['sufijo']}.{ext}", dpi=200)
+    plt.close(fig)
+
+
 def datos_tramos() -> pd.DataFrame:
     """Datos de la figura 3, por tramo de 0,05: cambio de 2026 frente al contrafactual y rango de los 12 años normales."""
     p = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv")
@@ -83,34 +90,15 @@ def figura_tramos(tx: dict, t: pd.DataFrame):
     ax.legend(frameon=False, loc="lower right", fontsize=8.5)
     ax.xaxis.set_major_formatter(ejes(tx))
     ax.yaxis.set_major_formatter(ejes(tx))
-    fig.tight_layout()
-    for ext in ("png", "pdf"):  # el PDF (vectorial) es el que usa la versión en LaTeX de SSRN
-        fig.savefig(FIG / f"articulo_fig1_tramos{tx['sufijo']}.{ext}", dpi=200)
-    plt.close(fig)
+    guardar(fig, "articulo_fig1_tramos", tx)
 
 
-def figura_alzas(tx: dict):
-    """Figura 1: alza nominal y real (descontando la inflación dic–dic del año anterior), 2011–2026."""
+def datos_alzas() -> pd.DataFrame:
+    """Datos de la figura 1: alza nominal y real (descontando la inflación dic–dic del año anterior), 2011–2026."""
     inflacion, anios = inflacion_dic(), range(2011, 2027)
     t = pd.DataFrame({"alza": [SMLV[s] / SMLV[s - 1] - 1 for s in anios]}, index=pd.Index(anios, name="anio"))
     t["alza_real"] = (1 + t["alza"]) / (1 + pd.Series({s: inflacion[s - 1] for s in anios})) - 1
-    t.to_csv(SALIDA / "m2_alzas.csv")
-    b = t * 100
-    fig, ax = plt.subplots(figsize=(7.2, 3.8))
-    series = (("alza", tx["nominal"], ROJO, "o"), ("alza_real", tx["real"], PIZARRA, "s"))
-    for col, nombre, color, m in series:
-        ax.plot(b.index, b[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
-        ax.annotate(numero(b.at[2026, col], ".1f", tx) + tx["pct"], (2026, b.at[2026, col]), xytext=(6, 0),
-                    textcoords="offset points", va="center", fontsize=8.5, color=TINTA)
-    ax.set_xlim(2010.5, 2027.2)
-    ax.set_xticks(range(2011, 2027, 3))  # de 2011 a 2026, los dos extremos rotulados
-    ax.set_ylabel(tx["y_alzas"])
-    ax.yaxis.set_major_formatter(ejes(tx))
-    ax.legend(frameon=False, loc="upper left", fontsize=8.5)
-    fig.tight_layout()
-    for ext in ("png", "pdf"):  # el PDF (vectorial) es el que usa la versión en LaTeX de SSRN
-        fig.savefig(FIG / f"articulo_fig_alzas{tx['sufijo']}.{ext}", dpi=200)
-    plt.close(fig)
+    return t
 
 
 def datos_en_minimo() -> pd.DataFrame:
@@ -125,24 +113,22 @@ def datos_en_minimo() -> pd.DataFrame:
     return t
 
 
-def figura_en_minimo(tx: dict, t: pd.DataFrame):
-    """Figura 2, con los datos de `datos_en_minimo`."""
+def figura_lineas(tx: dict, t: pd.DataFrame, series: dict, y: str, leyenda: str, nombre: str, ylim: tuple | None = None):
+    """Figuras 1 y 2: dos series anuales de 2011 a 2026 (columna de t → rótulo), con el valor de 2026 escrito."""
     t = t * 100
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
-    for col, nombre, color, m in (("en_min_formal", tx["formales"], ROJO, "o"), ("en_min_informal", tx["informales"], PIZARRA, "s")):
-        ax.plot(t.index, t[col], color=color, linewidth=2, marker=m, ms=5, label=nombre)
+    for (col, rotulo), color, m in zip(series.items(), (ROJO, PIZARRA), "os"):
+        ax.plot(t.index, t[col], color=color, linewidth=2, marker=m, ms=5, label=rotulo)
         ax.annotate(numero(t.at[2026, col], ".1f", tx) + tx["pct"], (2026, t.at[2026, col]), xytext=(6, 0),
                     textcoords="offset points", va="center", fontsize=8.5, color=TINTA)
     ax.set_xlim(2010.5, 2027.2)
-    ax.set_ylim(0, 40)
+    if ylim:
+        ax.set_ylim(*ylim)
     ax.set_xticks(range(2011, 2027, 3))  # de 2011 a 2026, los dos extremos rotulados
-    ax.set_ylabel(tx["y_en_minimo"])
+    ax.set_ylabel(y)
     ax.yaxis.set_major_formatter(ejes(tx))
-    ax.legend(frameon=False, loc="lower left", fontsize=8.5)
-    fig.tight_layout()
-    for ext in ("png", "pdf"):  # el PDF (vectorial) es el que usa la versión en LaTeX de SSRN
-        fig.savefig(FIG / f"articulo_fig_en_minimo{tx['sufijo']}.{ext}", dpi=200)
-    plt.close(fig)
+    ax.legend(frameon=False, loc=leyenda, fontsize=8.5)
+    guardar(fig, nombre, tx)
 
 
 def redondeo():
@@ -158,12 +144,14 @@ def redondeo():
 
 if __name__ == "__main__":
     FIG.mkdir(exist_ok=True)
-    tramos, en_minimo = datos_tramos(), datos_en_minimo()
+    alzas, tramos, en_minimo = datos_alzas(), datos_tramos(), datos_en_minimo()
+    alzas.to_csv(SALIDA / "m2_alzas.csv")
     tramos.to_csv(SALIDA / "m2_fig_tramos.csv")
     en_minimo.to_csv(SALIDA / "m2_fig_en_minimo.csv")
     for tx in TEXTOS.values():
         figura_tramos(tx, tramos)
-        figura_alzas(tx)
-        figura_en_minimo(tx, en_minimo)
+        figura_lineas(tx, alzas, {"alza": tx["nominal"], "alza_real": tx["real"]}, tx["y_alzas"], "upper left", "articulo_fig_alzas")
+        figura_lineas(tx, en_minimo, {"en_min_formal": tx["formales"], "en_min_informal": tx["informales"]}, tx["y_en_minimo"],
+                      "lower left", "articulo_fig_en_minimo", (0, 40))
     redondeo()
     print("figuras listas")
