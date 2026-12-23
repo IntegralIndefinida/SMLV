@@ -4,6 +4,7 @@
 !/data/anex-ProduccionConstantes-IIItrim2026.xlsx
 # Notas locales y copias en Word
 CLAUDE.md
+AUDIT.md
 *.docx
 .~lock.*
 __pycache__/
