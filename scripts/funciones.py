@@ -1,4 +1,4 @@
-"""Funciones que comparten los scripts: rutas de la GEIH y los insumos, la GEIH 2007–2026 a nivel persona, la
+"""Funciones que comparten los scripts: rutas de la GEIH y los insumos, la GEIH 2010–2026 a nivel persona, la
 reponderación por composición educativa, el IPC y los indicadores del mercado laboral en niveles.
 
 Los scripts de esta carpeta lo importan con `import funciones`.
@@ -15,8 +15,8 @@ import pandas as pd
 assert dd.__version__ == "0.6.1", f"dane-data {dd.__version__}: las salidas usan la 0.6.1 (commit 202cdb1)"
 
 RAIZ = Path(__file__).resolve().parents[1]   # raíz del repositorio
-GEIH = RAIZ / "data" / "GEIH"           # data/ (GEIH 2007–2026) y empalme/ (series de empalme 2010–2020)
-INSUMOS = RAIZ / "data"                 # anexo del IPC; versionado por una excepción en .gitignore
+GEIH = RAIZ / "data" / "GEIH"           # data/ (GEIH original, desde 2021) y empalme/ (series de empalme 2010–2020)
+INSUMOS = RAIZ / "data"                 # anexos del IPC y del PIB; versionados por una excepción en .gitignore
 SALIDA = RAIZ / "output"
 CACHE = RAIZ / "data" / "cache"         # lo que devuelve cargar(); se puede borrar
 SMLV = dd.SMLV
@@ -33,7 +33,7 @@ def b(s) -> np.ndarray:
     return pd.Series(s).fillna(False).to_numpy(dtype=bool)
 
 
-# ---------- GEIH 2007–2026 a nivel persona, formalidad por protección social ----------
+# ---------- GEIH 2010–2026 a nivel persona, formalidad por protección social ----------
 
 CRUDAS = ["P6500", "P6426"]                                    # salario y meses en la empresa
 COPIAS = ["P6800", "P6430", "P6920", "P6426", "P3042"]
@@ -126,7 +126,7 @@ def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
 def celda(d: pd.DataFrame) -> pd.Series:
     """Área × sexo × grupo de edad (15–24, 25–34, 35–44, 45–54, 55 o más): las celdas de `reponderar` y de RR-06 en 04."""
     ed = pd.cut(d["edad"], [14, 24, 34, 44, 54, 200], labels=False)
-    return d["area"].astype(int).astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
+    return d["area"].astype(str) + "|" + d["mujer"].astype(str) + "|" + ed.astype(str)
 
 
 def reponderar(d: pd.DataFrame, nivel: pd.Series | None = None, anio: int = 2026) -> pd.DataFrame:
