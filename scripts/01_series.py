@@ -19,10 +19,9 @@ m2_series_jerarquia_resumen.csv (las filas de las tablas 2 y A2), m2_salto_educa
 import numpy as np
 import pandas as pd
 
-from funciones import MESES, NORMALES, SALIDA, SMLV, TOL, b, cargar, ipc_ene_ago, reponderar
+from funciones import EDADES, MESES, NORMALES, SALIDA, SMLV, TOL, b, cargar, ipc_ene_ago, reponderar
 
 ANIOS = [*range(2010, 2020), *range(2021, 2027)]
-EDADES = ([14, 24, 34, 44, 54, 200], ["15–24", "25–34", "35–44", "45–54", "55 o más"])
 # Ventana febrero–septiembre (MESES), la de todo el artículo: P6500 es el salario del mes anterior. Tiempo completo es 40
 # horas o más a la semana
 ESTADOS = ["formal", "informal", "desempleo", "inactividad"]
@@ -108,7 +107,7 @@ def deciles(d: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
 
 def fracciones(d: pd.DataFrame, a: int) -> pd.DataFrame:
     d = d[d["mes"].isin(MESES)]
-    x = pd.DataFrame({"total": "todas", "edad": pd.cut(d["edad"], EDADES[0], labels=EDADES[1]).astype(str),
+    x = pd.DataFrame({"total": "todas", "edad": pd.cut(d["edad"], EDADES, labels=["15–24", "25–34", "35–44", "45–54", "55 o más"]).astype(str),
                       "area": d["area"].astype(str), "fex": d["fex"], "sup": d["fex"] * b(d["educ"].eq("superior"))})
     dims = ["total"] + (["edad", "area"] if a >= 2025 else [])
     t = pd.concat([x.groupby(k)[["fex", "sup"]].sum().rename_axis("categoria").reset_index().assign(dimension=k) for k in dims])
