@@ -87,6 +87,7 @@ def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
     # 2026 queda en enero–septiembre aunque haya más meses descargados: las salidas del artículo usan esos meses
     x = dd.geih.load(a, meses=MESES_2026 if a == 2026 else None, columnas=[*CRUDAS, *extra], **origen(a))
     en_23 = pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23)
+    assert set(MESES_2026) <= set(x["mes"]), f"a {a} le faltan meses de enero–septiembre"   # si no, promediaría menos meses
     # de marzo a noviembre de 2020 AREA trae el departamento también fuera de las ciudades: las 23 no se pueden separar
     assert not b(en_23 & x["zona"].eq("Rural (centros poblados y disperso)")).any(), f"en {a} hay zona rural con AREA de ciudad"
     dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,

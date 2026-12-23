@@ -5,7 +5,7 @@ Comprueba lo que los `assert` de la corrida completa no ven: que sin cambios tod
 sube salarios del mínimo no mueva el empleo, que cada año normal se compare con los otros once (no consigo mismo), que
 la banda y el p de rango digan lo mismo, que la reponderación conserve los totales y fije la composición, y que `leer`
 deje vacíos los montos «no sabe» y «no informa», cuente como formal al pensionado, cambie el código del jornalero en
-2022 y se detenga si AREA no separa las ciudades, como en 2020.
+2022 y se detenga si falta un mes o si AREA no separa las ciudades, como en 2020.
 
 Uso: python scripts/prueba_estimador.py
 """
@@ -91,7 +91,7 @@ FILAS = [  # (mes, P6430, P6920, P6500): ocupadas de Bogotá
     (5, 1, 1, 98), (5, 1, 1, 99), (5, 1, 1, 999_999_999), (5, 1, 1, 100_000_000),  # 0–2 «no sabe/no informa»; 3 salario alto
     (5, 1, 3, 2_000_000), (5, 1, 2, 2_000_000),                                    # 4 pensionada: formal; 5 no cotiza
     (5, 8, 1, 2_000_000), (5, 7, 1, 2_000_000),                                    # jornalero: 8 hasta 2021, 7 desde 2022
-    (3, 1, 1, 2_000_000)]
+    *((m, 1, 1, 2_000_000) for m in range(1, 10))]                                 # los meses que exige leer
 RURAL = "Rural (centros poblados y disperso)"
 
 
@@ -109,7 +109,7 @@ assert c[2021]["estado"].iloc[4:6].tolist() == ["formal", "informal"] and c[2021
 assert c[2021]["asalariado"].iloc[6:8].tolist() == [True, False]
 assert c[2022]["asalariado"].iloc[6:8].tolist() == [False, True]
 assert len(c[2021]) == len(FILAS)
-for malo in (lambda x: x.assign(zona=RURAL),):   # AREA de ciudad en la zona rural
+for malo in (lambda x: x.assign(zona=RURAL), lambda x: x[x["mes"] != 7]):   # AREA de ciudad en la zona rural; falta julio
     with mock.patch.object(funciones.dd.geih, "load", lambda a, **_: malo(geih_falsa(a))):
         try:
             funciones.leer(2021)
