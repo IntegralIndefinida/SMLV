@@ -87,11 +87,11 @@ def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
     # 2026 queda en enero–septiembre aunque haya más meses descargados: las salidas del artículo usan esos meses
     x = dd.geih.load(a, meses=MESES_2026 if a == 2026 else None, columnas=[*CRUDAS, *extra], **origen(a))
     en_23 = pd.to_numeric(x["AREA"], errors="coerce").isin(AREAS_23)
+    # de marzo a noviembre de 2020 AREA trae el departamento también fuera de las ciudades: las 23 no se pueden separar
+    assert not b(en_23 & x["zona"].eq("Rural (centros poblados y disperso)")).any(), f"en {a} hay zona rural con AREA de ciudad"
     dentro = {"23_ciudades": en_23, "otras_cabeceras": x["zona"].eq("Urbano (cabecera)") & ~en_23,
               "rural": x["zona"].eq("Rural (centros poblados y disperso)")}[zona]
     x = x[b(dentro) & (x["edad"] >= 15)]
-    if a == 2020:   # marzo y abril (encuesta telefónica) no traen P6920 para el 88 % de los ocupados: no se sabe quién es formal
-        x = x[~x["mes"].isin([3, 4])]
     # col() deja vacía una columna que falta (P3042 antes de 2022, la CIIU según el año); sin estas, el año sale mal en
     # silencio: sin asalariados, sin salarios o con todos los ocupados como informales
     assert {"P6430", "P6920", "P6500", "P6800"} <= set(x.columns), f"a {a} le faltan columnas de la GEIH"

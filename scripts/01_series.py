@@ -9,9 +9,9 @@ de funciones.py. Salen de aquí la figura 2, las tablas 2 y 3, § 2.4 y el apén
 dane-data), febrero–septiembre de cada año. El cambio de 2026 se compara con los cambios anuales de los años normales; para
 2025 y 2026, también por grupo de edad (los de funciones.reponderar) y por área.
 
-Datos: empalme de 2010–2020, GEIH original de 2021 (marco 2005) y marco 2018 desde 2022; 23 áreas, 15 años o más.
-Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022). 2020 (sin marzo ni abril, que no traen P6920) y 2021
-solo entran en la figura 2; 2010, solo como año base.
+Datos: empalme de 2010–2019, GEIH original de 2021 (marco 2005) y marco 2018 desde 2022; 23 áreas, 15 años o más.
+Asalariados: P6430 1, 2, 3 y jornaleros (8 hasta 2021, 7 desde 2022). 2021 solo entra en la figura 2; 2010, solo como año
+base. 2020 no entra: de marzo a noviembre no se pueden separar las 23 ciudades.
 
 Uso: python scripts/01_series.py
 Salidas: output/m2_series_niveles.csv, m2_series_cambios.csv, m2_series_jerarquia.csv (por año),
@@ -23,7 +23,7 @@ import pandas as pd
 import funciones
 from funciones import NORMALES, SALIDA, SMLV, b, cargar, reponderar
 
-ANIOS = range(2010, 2027)
+ANIOS = [*range(2010, 2020), *range(2021, 2027)]
 EDADES = ([14, 24, 34, 44, 54, 200], ["15–24", "25–34", "35–44", "45–54", "55 o más"])
 
 
@@ -88,7 +88,7 @@ def main():
         dec[(a, "original")], lim[(a, "original")] = deciles(d)
         if a >= 2025:
             guardados[a] = d
-        if a not in (2020, 2021):                     # § 4.3 compara con los años normales
+        if a != 2021:                                 # § 4.3 compara con los años normales
             salto.append(fracciones(d, a))
         v = d[d["mes"].isin(funciones.MESES)]       # § 4.1: registros y población de febrero–septiembre
         print(a, len(v), "personas-mes;", round(v["fex"].sum() / v["mes"].nunique() / 1e6, 2), "millones", flush=True)
@@ -112,8 +112,8 @@ def main():
     jer["alza_real"] = (1 + jer["alza"]) / inflacion - 1
     j = jer.assign(grupo=pd.cut(jer["decil"], [0, 4, 7, 8, 9, 10], labels=["1-4", "5-7", "8", "9", "10"]))
 
-    # Tablas 2 y A2: promedios y rango de los 12 años normales, por grupo de deciles. En m2_series_jerarquia.csv 2020–2022
-    # no son años normales (2022 frente a 2021 cruza el cambio de marco)
+    # Tablas 2 y A2: promedios y rango de los 12 años normales, por grupo de deciles. En m2_series_jerarquia.csv 2021 y
+    # 2022 no son años normales (2022 frente a 2021 cruza el cambio de marco)
     t2 = j.pivot_table(index=["variante", "anio"], columns="grupo", values="crecimiento_real", observed=True)
     t2["alza_real"] = jer.groupby(["variante", "anio"])["alza_real"].first()
     o2 = t2.loc["original"]

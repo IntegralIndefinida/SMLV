@@ -21,10 +21,10 @@ requirements.in/.lock entorno fijado
 ```python
 import dane_data as dd
 dd.geih.download(range(2021, 2027), raiz="data/GEIH/data")                   # 2021 (marco 2005) y marco 2018
-dd.geih.download(range(2010, 2021), empalme=True, raiz="data/GEIH/empalme")  # empalme 2010–2020
+dd.geih.download(range(2010, 2020), empalme=True, raiz="data/GEIH/empalme")  # empalme 2010–2019
 ```
 
-`borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a septiembre, descargada entre octubre y noviembre de 2026 (septiembre, el 30 de noviembre). Todas las comparaciones usan los mismos meses en cada año: febrero–septiembre, porque la encuesta pregunta el salario del mes anterior. Solo la reponderación por educación fija la composición con enero–septiembre. Para 2010–2020, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
+`borrar_zips=True` borra los ZIP después de extraerlos y ahorra unos 7 GB. Las salidas usan la GEIH de 2026 de enero a septiembre, descargada entre octubre y noviembre de 2026 (septiembre, el 30 de noviembre). Todas las comparaciones usan los mismos meses en cada año: febrero–septiembre, porque la encuesta pregunta el salario del mes anterior. Solo la reponderación por educación fija la composición con enero–septiembre. Para 2010–2019, `funciones.cargar` usa el empalme del DANE; desde 2022, el marco 2018.
 
 **Insumos incluidos.** `data/anex-IPC-Indices-sep2026.xlsx`: anexo de índices del IPC del DANE (septiembre de 2026). Lo leen `funciones.ipc` (deflactor de los tramos y de los deciles) y `funciones.inflacion_dic` (alza real de la figura 1). `data/anex-ProduccionConstantes-IIItrim2026.xlsx`: anexo del PIB trimestral del DANE (tercer trimestre de 2026, actualizado el 17 de noviembre de 2026; series encadenadas de volumen). Lo lee `04_revision_robustez.pib_ene_sep` (§ 5.3 y contrafactual con el ciclo de la tabla 7).
 
@@ -126,7 +126,7 @@ Los nombres de los scripts empiezan por dígito, así que no se pueden importar 
 - En los montos, 98 y 99 son «no sabe» y «no informa», y 999.999.999 también es «no informa»: `funciones.cargar` deja vacíos el salario (P6500) y el ingreso laboral (INGLABO) con esos valores, como dane-data. En enero de 2022 hay 1.355 asalariados con salario de 98 o 99 pesos; los 100.000.000 que aparecen cada año son salarios altos, no códigos.
 - En 2026 la fracción con educación superior sube 2,1 pp ponderada, sin causa identificada (está en consulta con el DANE). Por eso 2026 se pondera con la composición educativa de 2025 (`funciones.reponderar`).
 - En agosto de 2026 el DANE ajustó los factores de expansión por el sismo del 10 de agosto.
-- 2020 no sirve: la encuesta fue telefónica de marzo a julio. Solo entra en la figura 2, y sin marzo ni abril, que no traen P6920 (cotización a pensión) para el 88 % de los ocupados: `funciones.cargar` los deja fuera.
+- 2020 no entra en ninguna salida: la encuesta fue telefónica de marzo a julio y, de marzo a noviembre, `AREA` trae el departamento también fuera de las ciudades, así que las 23 no se pueden separar (`funciones.cargar` se detiene).
 
 ## Licencias
 

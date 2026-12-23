@@ -104,13 +104,14 @@ def datos_alzas() -> pd.DataFrame:
 
 def datos_en_minimo() -> pd.DataFrame:
     """Datos de la figura 2: asalariados de tiempo completo que ganan el mínimo (±5 %), formales e informales,
-    febrero–septiembre, de la serie en niveles de 01; 2026 con la composición educativa de 2025, como el apéndice."""
+    febrero–septiembre, de la serie en niveles de 01; 2026 con la composición educativa de 2025, como el apéndice. 2020
+    queda vacío (01 no lo usa) y corta la línea."""
     s = pd.read_csv(SALIDA / "m2_series_niveles.csv")
     s = s[s["indicador"].isin(["en_min_formal", "en_min_informal"])]
     s = s[(s["variante"] == "original") & (s["anio"].between(2011, 2025))
           | (s["variante"] == "composicion_fija") & (s["anio"] == 2026)]
-    t = s.pivot(index="anio", columns="indicador", values="valor")
-    assert list(t.index) == list(range(2011, 2027)), t.index
+    t = s.pivot(index="anio", columns="indicador", values="valor").reindex(range(2011, 2027))
+    assert t.index[t.isna().any(axis=1)].tolist() == [2020], t
     return t
 
 
