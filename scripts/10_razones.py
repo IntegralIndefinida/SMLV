@@ -4,8 +4,9 @@ Reemplaza al valor p de rango en el artículo: el p se satura en 1/13 y no dice 
 años normales; la razón sí. Una razón mayor que 1 equivale a que 2026 sea el más extremo de los trece años (p mínimo) y a
 que la banda de efectos compatibles excluya el cero, porque la banda es el efecto ± el mayor |falso 2026|.
 
-No estima nada: lee las salidas de 02 a 09 y aplica la fórmula a cada fila. Salida: output/m2_razones.csv, una fila por
-archivo, fila de origen y medida.
+Va aparte para dejar en un solo archivo las razones de 02 a 09, comprobadas contra el p de rango de cada script. No estima
+nada: lee esas salidas y aplica la fórmula a cada fila. Salida: output/m2_razones.csv, una fila por archivo, fila de origen
+y medida.
 """
 import numpy as np
 import pandas as pd
