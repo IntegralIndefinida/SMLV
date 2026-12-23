@@ -171,21 +171,21 @@ def main():
 
     # DS-12: por edad, educación, tamaño de la empresa y mordida de la ciudad. Los cortes se fijaron antes de correrlo. La
     # edad, la educación y la ciudad dividen a la población; el tamaño de la empresa, solo a los asalariados. La
-    # composición se fija en toda la población y después se separa cada grupo
+    # composición se fija en toda la población y después se separa cada grupo, uno a la vez: los ocho juntos son 5 GB
     fijo = m02.con_composicion_fija(base)
     baja = set(k.loc[k["razon_minimo_mediana"] < 0.85, "area"]) - {11}
     pequena = lambda v: m02.b(v["P3069" if "P3069" in v else "P6870"].between(1, 4))
-    de = lambda f: {a: v[f(v)].reset_index(drop=True) for a, v in fijo.items()}
+    de = lambda f: lambda: {a: v[f(v)].reset_index(drop=True) for a, v in fijo.items()}
+    asal_de = lambda f: lambda: {a: m02.solo(v, f(v)) for a, v in fijo.items()}
     grupos = {
         "15 a 24 años": de(lambda v: v["edad"] <= 24), "25 años o más": de(lambda v: v["edad"] >= 25),
         "secundaria o menos": de(lambda v: ~m02.b(v["educ"].eq("superior"))), "educación superior": de(lambda v: m02.b(v["educ"].eq("superior"))),
-        "hasta 10 trabajadores": {a: m02.solo(v, pequena(v)) for a, v in fijo.items()},
-        "más de 10 trabajadores": {a: m02.solo(v, ~pequena(v)) for a, v in fijo.items()},
+        "hasta 10 trabajadores": asal_de(pequena), "más de 10 trabajadores": asal_de(lambda v: ~pequena(v)),
         "mordida baja sin Bogotá": de(lambda v: m02.b(v["area"].isin(baja))),
         "mordida alta": de(lambda v: ~m02.b(v["area"].isin(baja | {11})))}
     filas_g = []
-    for nombre, dd in grupos.items():
-        res, _ = m02.estimar(dd, precios)
+    for nombre, arma in grupos.items():
+        res, _ = m02.estimar(arma(), precios)
         filas_g += m02.resumir(res, NOR, WBAR, "2026_cf", nombre)
     # autoverificación: los dos tamaños de empresa suman el efecto de la especificación principal
     pp = lambda *n: sum(x["total_asalariados_pp"] for x in filas_g if x["variante"] in n and x["grupo"] == "todos")
@@ -239,6 +239,7 @@ def main():
     rr_e = pd.DataFrame(filas_e)
     rr_e.to_csv(SALIDA / "m2_rev3_reponderar_estrato.csv", index=False)
 
+    del sub, dd, datos, fuera, ext, rep, v26   # copias que ya no se usan
     # RF-12 y AN4-01: reponderación simétrica, en 3 niveles y con la clasificación más fina de cada año. Las áreas son
     # celdas de la reponderación, así que Bogotá se puede quitar después
     resto = lambda x: {a: v[v["area"] != 11] for a, v in x.items()}
