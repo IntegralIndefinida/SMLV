@@ -60,8 +60,9 @@ FIG = SALIDA / "figuras"
 
 def guardar(fig, nombre: str, tx: dict):
     fig.tight_layout()
-    for ext in ("png", "pdf"):  # el PDF (vectorial) es el que usa la versión en LaTeX de SSRN
-        fig.savefig(FIG / f"{nombre}{tx['sufijo']}.{ext}", dpi=200)
+    # el PDF (vectorial) es el que usan las versiones en LaTeX (Andes y SSRN); sin la fecha, dos corridas dan el mismo archivo
+    for ext, meta in (("png", None), ("pdf", {"CreationDate": None})):
+        fig.savefig(FIG / f"{nombre}{tx['sufijo']}.{ext}", dpi=200, metadata=meta)
     plt.close(fig)
 
 

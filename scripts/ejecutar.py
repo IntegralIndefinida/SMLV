@@ -39,8 +39,8 @@ def main():
     finally:   # también si un script falla: output/ queda con salidas nuevas y viejas
         # si una salida cambia sin que cambie el código, cambió la GEIH, una dependencia o dane-data (editable, puede ir por
         # delante del lock con el mismo número de versión)
-        print("== salidas distintas de las de git (sin contar los PDF, que llevan la fecha):", flush=True)
-        subprocess.run('git status --short -- output ":!*.pdf"', shell=True, cwd=AQUI.parent)
+        print("== salidas distintas de las de git:", flush=True)
+        subprocess.run(["git", "status", "--short", "--", "output"], cwd=AQUI.parent)
 
 
 if __name__ == "__main__":
