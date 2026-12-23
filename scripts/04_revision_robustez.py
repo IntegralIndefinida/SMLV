@@ -19,7 +19,7 @@ m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrat
 m2_rev4_robustez.csv (RF-12 y AN4-01: reponderación simétrica, también sin Bogotá; RF-13: sin agosto y salarios
 faltantes repartidos por celdas; RF-11: contrafactual con el ciclo, con el PIB de
 `data/anex-ProduccionConstantes-IIItrim2026.xlsx`; lee la salida de 02),
-m2_grupos.csv (DS-12)
+m2_grupos.csv (DS-12), m2_informales_tamano.csv (AN4-05: el aumento de los informales sin Bogotá, por tamaño y educación)
 """
 import importlib
 
@@ -193,6 +193,27 @@ def main():
     assert np.isclose(pp("hasta 10 trabajadores", "más de 10 trabajadores"), ref, atol=1e-6), "los tamaños de empresa no suman el total"
     pd.DataFrame(filas_g).to_csv(SALIDA / "m2_grupos.csv", index=False)
 
+    # AN4-05: el aumento de los informales sin Bogotá, por tamaño de la empresa y educación (como Işık et al., 2020, para
+    # Turquía), en fracción de los informales de esas ciudades que estaban bajo el nuevo mínimo, con y sin la educación fija
+    fuera = {a: v[v["area"] != 11] for a, v in fijo.items()}
+    es_sup = lambda v: m02.b(v["educ"].eq("superior"))
+    ref = next(x for x in resumen if x["variante"] == "resto" and x["grupo"] == "informal")   # la tabla 6
+    d = fuera[2025][fuera[2025]["mes"].isin(m02.MESES)]
+    inf_25 = m02.b(d["asalariado"]) & m02.b(d["estado"].eq("informal"))
+    filas_t = []
+    for tam, chica in (("hasta 10 trabajadores", True), ("más de 10 trabajadores", False)):
+        for niv, sup in (("secundaria o menos", False), ("superior", True)):
+            m = lambda v: (pequena(v) == chica) & (es_sup(v) == sup)
+            res, _ = m02.estimar({a: m02.solo(v, m(v)) for a, v in fuera.items()}, precios)
+            t = res.query("grupo == 'informal' and wbar == @WBAR").set_index("evento")["total"] / ref["b1"]
+            mayor_normal = t[[str(n) for n in NOR]].abs().max()
+            filas_t += [{"tamano": tam, "educacion": niv, "composicion_2026": comp, "efecto_pct": t[ev], "razon": abs(t[ev]) / mayor_normal,
+                         "informales_2025": np.average(m(d)[inf_25], weights=d.loc[inf_25, "fex"])}
+                        for ev, comp in (("2026_cf", "fija en 2025"), ("2026", "sin fijar"))]
+    tam = pd.DataFrame(filas_t)
+    assert np.isclose(tam.query("composicion_2026 == 'fija en 2025'")["efecto_pct"].sum(), ref["empleo_pct"]), "las partes no suman la tabla 6"
+    tam.to_csv(SALIDA / "m2_informales_tamano.csv", index=False)
+
     # RR-06: solo área × sexo × edad. El total de cada mes se conserva: la reponderación solo mueve peso entre celdas.
     ase = solo_area_sexo_edad(base[2025], base[2026])
     assert np.allclose(ase.groupby("mes")["fex"].sum(), base[2026].groupby("mes")["fex"].sum())
@@ -274,6 +295,7 @@ def main():
                 "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
     print(rr4[["variante", "grupo", "efecto_salarial", "p_salarial", "empleo_pct", "empleo_pct_bajo", "empleo_pct_alto",
                "p_empleo", "ventana_pct", "elasticidad"]].round(4).to_string(index=False))
+    print(tam.round(3).to_string(index=False))
     print("sin salario después del reparto por celdas:", {a: round(s, 4) for a, s in resto_sin.items()})
     print("PIB, enero–septiembre (%):", (pib.loc[[*NOR, 2026]] * 100).round(2).to_dict())
 
