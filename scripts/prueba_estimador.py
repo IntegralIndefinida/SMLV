@@ -73,9 +73,12 @@ g = sale[sale < 1 + m02.WBAR].mean() / R[R < 1 + m02.WBAR].mean() - 1
 res, _ = m02.estimar(QUIETO | {2015: anio(2015, sale)}, PRECIOS)
 assert np.isclose(m02.efectos(res, "todos")["salarial"]["2015"], g - (1 / (1 + g) - 1) / 11)
 
-# 3c. contra_normales (08 y 09) también compara cada año normal con los otros once: un cambio de 1 solo en 2015
+# 3c. contra_normales (08 y 09) y efecto (11 y 12) también comparan cada año normal con los otros once: un cambio de 1
+# solo en 2015
 uno = pd.DataFrame(0.0, index=[0], columns=[*map(str, NORMALES), "2026_cf"]).assign(**{"2015": 1.0})
 assert np.allclose(m02.contra_normales(uno)[["2015", "2016", "2026_cf"]], [[1, -1 / 11, -1 / 12]])
+c = {**dict.fromkeys(NORMALES, 0.0), 2015: 1.0, "2026_cf": 0.0}
+assert np.allclose([m11.efecto(c, ev) for ev in (2015, 2016, "2026_cf")], [1, -1 / 11, -1 / 12])
 
 # 3d. Un salario justo en el borde de un tramo cae en el que empieza ahí (780.000 en 2024 son 0,6 mínimos)
 borde = m02.tramos(anio(2024, np.array([0.6])), 1.0, SMLV[2024]).query("grupo == 'todos' and empleos > 0")["tramo"]
@@ -148,11 +151,13 @@ faltan = pd.DataFrame({"area": 11, "mujer": 0, "edad": 30, "educ": "superior", "
                        "salario": [2e6, np.nan, np.nan, np.nan]})
 assert m04.por_celdas(faltan)["fex"].tolist() == [4, 0, 2, 5]
 
-# 9. Contrafactual con el ciclo (04): si el empleo sigue al PIB en línea recta, el único efecto es el que se añade a 2026
+# 9. Contrafactual con el ciclo (04): si el empleo sigue al PIB en línea recta, el único efecto es el que se añade a 2026;
+# con una recta de grado 0 es la especificación principal, cada año normal frente a los otros once
 pib = pd.Series(np.random.default_rng(1).normal(size=13), index=[*NORMALES, 2026])
 cambio = pd.Series({**{str(n): 1 + 2 * pib[n] for n in NORMALES}, "2026_cf": 1 + 2 * pib[2026] + 0.5})
 e = m04.con_recta(cambio, pib, 1)
 assert np.isclose(e["2026_cf"], 0.5) and np.allclose(e.drop("2026_cf"), 0)
+assert np.allclose(m04.con_recta(cambio, pib, 0), m02.contra_normales(cambio.to_frame().T).iloc[0])
 
 # 10. Reponderación simétrica (04): si la educación sube lo mismo todos los años y solo trabajan los que tienen superior,
 # fijar solo la de 2026 da una caída igual a esa subida, y fijar la de todos los años da cero
