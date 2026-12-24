@@ -1,7 +1,7 @@
 """Etapa 4 del pipeline de ARS: análisis pedidos por la revisión (RR-04 a RR-06), con las funciones de 02.
 
-RR-04: razón entre el mínimo de 2025 y la mediana del salario formal por área (febrero–septiembre de 2025), y diferencia
-       del efecto sobre el empleo asalariado total entre Bogotá y el resto, con su posición entre los 12 falsos 2026.
+RR-04: diferencia del efecto sobre el empleo asalariado total entre Bogotá y el resto, con su posición entre los 12
+       falsos 2026.
        Además (§ 6.5 del artículo): los resultados de 02 en Bogotá y en las otras 22 ciudades por separado, y cómo se
        diferencian en 2025 (población, formalidad, salario medio, mordida del mínimo).
 RR-05: especificación principal sin los asalariados de comercio (CIIU 45–47) y alojamiento y comida (55–56), las ramas
@@ -12,8 +12,8 @@ RR-06: la especificación principal reponderando 2026 solo por área × sexo × 
 DS-12: la especificación principal por edad, educación, tamaño de la empresa y mordida del mínimo en la ciudad.
 
 Uso: python scripts/04_revision_robustez.py
-Salidas: output/m2_rev_kaitz_area.csv, m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada
-parte), m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
+Salidas: output/m2_rev_bogota.csv (diferencias), m2_rev_bogota_resumen.csv (resultados de cada parte),
+m2_rev_bogota_descriptivos.csv (2025), m2_rev_sin_comercio.csv,
 m2_rev2_reponderar_ase.csv (solo área × sexo × edad; la principal y la sin reponderar están en m2_tramos_final.csv),
 m2_rev3_reponderar_estrato.csv (RF-04: educación en 3 niveles, con y sin estrato),
 m2_rev4_robustez.csv (RF-12 y AN4-01: reponderación simétrica, también sin Bogotá; RF-13: sin agosto y salarios
@@ -140,14 +140,12 @@ def main():
     # la composición se fija por área y en toda la población: Bogotá, las ramas y los grupos se separan después
     fijo = m02.con_composicion_fija(base)
 
-    # RR-04a: razón mínimo / mediana del salario formal por área, 2025
+    # ciudades de mordida baja (DS-12): razón mínimo / mediana del salario formal, 2025. La de cada ciudad la guarda 12
     d = base[2025]
     d = d[m02.b(d["asal_formal"]) & d["salario"].notna().to_numpy() & m02.b(d["mes"].isin(m02.MESES))]
-    k = pd.DataFrame([{"area": a, "razon_minimo_mediana": m02.SMLV[2025] / mediana(g), "asalariados_formales": g["fex"].sum()}
-                      for a, g in d.groupby("area")]).sort_values("razon_minimo_mediana")
-    k.to_csv(SALIDA / "m2_rev_kaitz_area.csv", index=False)
+    baja = {a for a, g in d.groupby("area") if m02.SMLV[2025] / mediana(g) < m02.MORDIDA_ALTA} - {11}
 
-    # RR-04b: diferencia Bogotá − resto en el efecto sobre el empleo, con falsos 2026
+    # RR-04: diferencia Bogotá − resto en el efecto sobre el empleo, con falsos 2026
     filas = []
     sub = {"bogota": {a: v[v["area"] == 11].reset_index(drop=True) for a, v in fijo.items()},
            "resto": {a: v[v["area"] != 11].reset_index(drop=True) for a, v in fijo.items()}}
@@ -172,7 +170,6 @@ def main():
     # DS-12: por edad, educación, tamaño de la empresa y mordida de la ciudad. Los cortes se fijaron antes de correrlo. La
     # edad, la educación y la ciudad dividen a la población; el tamaño de la empresa, solo a los asalariados. Se
     # arma un grupo a la vez: los ocho juntos son 5 GB
-    baja = set(k.loc[k["razon_minimo_mediana"] < m02.MORDIDA_ALTA, "area"]) - {11}
     pequena = lambda v: m02.b(v["P3069" if "P3069" in v else "P6870"].between(1, 4))
     de = lambda f: lambda: {a: v[f(v)].reset_index(drop=True) for a, v in fijo.items()}
     asal_de = lambda f: lambda: {a: m02.solo(v, f(v)) for a, v in fijo.items()}
