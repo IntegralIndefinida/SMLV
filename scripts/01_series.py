@@ -160,8 +160,7 @@ def main():
     dec[(2026, "composicion_fija")], lim[(2026, "composicion_fija")] = deciles(rep)
 
     niv = pd.concat(niv, ignore_index=True)
-    jer = pd.DataFrame([{"anio": a, "variante": v, "decil": k + 1, "media_log": x[k], "en_minimos": np.exp(x[k]) / SMLV[a],
-                         "desde_en_minimos": lim[(a, v)][k, 0] / SMLV[a], "hasta_en_minimos": lim[(a, v)][k, 1] / SMLV[a],
+    jer = pd.DataFrame([{"anio": a, "variante": v, "decil": k + 1, "desde_en_minimos": lim[(a, v)][k, 0] / SMLV[a], "hasta_en_minimos": lim[(a, v)][k, 1] / SMLV[a],
                          "crecimiento": np.exp(x[k] - dec[(a - 1, "original")][k]) - 1 if (a - 1, "original") in dec else np.nan,
                          "alza": SMLV[a] / SMLV[a - 1] - 1} for (a, v), x in dec.items() for k in range(10)])
     # Real: deflactado por el IPC de enero a agosto, los meses de los salarios de febrero–septiembre (como en 02)
