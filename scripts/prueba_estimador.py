@@ -4,7 +4,8 @@
 Comprueba lo que los `assert` de la corrida completa no ven: que sin cambios todo efecto sea cero, que un alza que solo
 sube salarios del mínimo no mueva el empleo, que cada año normal se compare con los otros once (no consigo mismo), que
 la banda y el p de rango digan lo mismo, que la reponderación conserve los totales y fije la composición, que los
-indicadores, los estados y las partes por educación den lo que se calcula a mano, y que `leer` deje vacíos los montos
+indicadores, los estados y las partes por educación den lo que se calcula a mano, que la inflación y el PIB de los
+anexos sean los que publica el DANE, y que `leer` deje vacíos los montos
 «no sabe» y «no informa», cuente como formal al pensionado, cambie el código del jornalero en 2022, use la CIIU rev. 3
 hasta 2019 y se detenga si falta un mes o si AREA no separa las ciudades, como en 2020.
 
@@ -19,9 +20,9 @@ import pandas as pd
 import funciones
 from funciones import MESES, NORMALES, SMLV, reponderar
 
-m01, m02, m04, m06, m08, m11, m12 = (importlib.import_module(m) for m in (
-    "01_series", "02_tramos_final", "04_revision_robustez", "06_ocupados_en_minimo", "08_estados", "11_educacion_trayectoria",
-    "12_antecedentes_mordida"))
+m01, m02, m04, m06, m08, m09, m11, m12 = (importlib.import_module(m) for m in (
+    "01_series", "02_tramos_final", "04_revision_robustez", "06_ocupados_en_minimo", "08_estados", "09_balance",
+    "11_educacion_trayectoria", "12_antecedentes_mordida"))
 R = np.arange(0.525, 3.0, 0.05)   # salarios en múltiplos del mínimo, en el centro de cada tramo de 0,05
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 PRECIOS = {a: float(SMLV[a]) for a in ANIOS}   # el IPC sube como el mínimo: el salario real en mínimos no cambia
@@ -94,7 +95,8 @@ assert all(np.isclose(m11.razon({k: s * v for k, v in c.items()}, 2016), 1 / 11)
 p90 = m02.indice_p90({a: d.assign(salario=d["salario"].where(d["asal_formal"], d["salario"] * (1 + d["anio"] % 3))) for a, d in QUIETO.items()}
                      | {2026: anio(2026, 2 * R)})
 assert all(np.isclose(p90[t] / p90[t - 1], SMLV[t] / SMLV[t - 1]) for t in [*NORMALES, 2026])
-assert np.isclose(np.mean(R * SMLV[2024] <= m02.p90_formal(anio(2024))), 0.9, atol=0.021)   # deja debajo a 9 de cada 10
+p90 = m02.p90_formal(pd.concat([anio(2024), anio(2024, 9 * R).assign(mes=1)]))   # enero no cuenta
+assert np.isclose(np.mean(R * SMLV[2024] <= p90), 0.9, atol=0.021)   # deja debajo a 9 de cada 10
 
 # 3e. Un salario justo en el borde de un tramo cae en el que empieza ahí (780.000 en 2024 son 0,6 mínimos)
 borde = m02.tramos(anio(2024, np.array([0.6])), 1.0, SMLV[2024]).query("grupo == 'todos' and empleos > 0")["tramo"]
@@ -106,18 +108,18 @@ d.loc[d["asal_formal"] & (d["salario"] > 0.7 * SMLV[2024]), "salario"] = np.nan
 t = m02.tramos(d, 1.0, SMLV[2024]).groupby("grupo")[["empleos", "suma_r"]].sum()
 assert np.allclose(t.loc[["todos", "formal"]], [[1, (2 * 0.625 + 0.875) / 3], [0.5, 0.5 * 0.625]])
 
-# 3g. Lo que publica resumir: en 2026 pierden el empleo 2 de los 10 salarios bajo el mínimo y 3 sobre la ventana, y en 2015 lo
+# 3g. Lo que publica resumir: en 2026 pierden el empleo 2 de los 10 salarios bajo el mínimo y 3 desde el borde de la ventana, y en 2015 lo
 # mismo (2016 los recupera): los años normales llegan a ± 12 / 11 de ese cambio
 def pierden(a, quienes):
     return anio(a).assign(asalariado=lambda d: ~quienes(d["salario"] / SMLV[a]), asal_formal=lambda d: d["asal_formal"] & d["asalariado"])
 
 
-cinco = lambda r: (r < 0.6) | r.between(1.8, 1.95)
+cinco = lambda r: r.between(0.55, 0.6) | r.between(0.9, 0.95) | r.between(1 + m02.WBAR, 1.9)
 f = principal(m02.estimar(QUIETO | {2015: pierden(2015, cinco), "2026_cf": pierden(2026, cinco)}, PRECIOS)[0])
 assert np.allclose([f["b1"], f["empleo_pct"], f["empleo_pct_bajo"], f["empleo_pct_alto"]], [0.2, -0.5, -0.5 - 0.5 * 12 / 11, -0.5 + 0.5 * 12 / 11])
-assert np.allclose([f["ventana_pct"], f["ventana_pct_bajo"], f["arriba_pp"]], [-0.2, -0.2 - 0.2 * 12 / 11, -0.06])
+assert np.allclose([f["ventana_pct"], f["ventana_pct_bajo"], f["ventana_pct_alto"], f["arriba_pp"]], [-0.2, -0.2 - 0.2 * 12 / 11, -0.2 + 0.2 * 12 / 11, -0.06])
 assert np.allclose([f["arriba_min_normales"], f["arriba_max_normales"]], [-0.06 * 12 / 11, 0.06 * 12 / 11])
-g = R[(R > 0.6) & (R < 1.75)].mean() / R[R < 1.75].mean() - 1   # sube g en 2026 y en 2015, y en 2016 vuelve a su nivel
+g = R[(R < 1.75) & ~cinco(pd.Series(R))].mean() / R[R < 1.75].mean() - 1   # sube g en 2026 y en 2015, y en 2016 vuelve a su nivel
 h = 1 / (1 + g) - 1
 assert np.isclose(f["efecto_salarial"], g - (g + h) / 12) and np.isclose(f["elasticidad"], -0.2 / f["efecto_salarial"])
 assert np.allclose([f["salarial_min_normales"], f["salarial_max_normales"]], [h - g / 11, g - h / 11])
@@ -138,8 +140,10 @@ assert np.allclose([x["diferencia"], x["min_normales"], x["max_normales"], x["p_
 celdas = pd.MultiIndex.from_product([[11, 5], [0, 1], [20, 40], range(1, 10)],
                                     names=["area", "mujer", "edad", "mes"]).to_frame(index=False)
 gente = lambda a, sup: pd.concat([celdas.assign(P3042=10 if k < sup else 3) for k in range(10)]).assign(anio=a, fex=1.0)
-rep = reponderar(pd.concat([gente(2025, 4), gente(2026, 6)], ignore_index=True))   # 40 % y 60 % con superior
-r26 = rep[rep["anio"] == 2026]
+otono = lambda a: gente(a, 10).query("mes <= 3").assign(mes=lambda d: d["mes"] + 9)   # octubre a diciembre no cuentan ni cambian
+rep = reponderar(pd.concat([gente(2025, 4), otono(2025), gente(2026, 6), otono(2026)], ignore_index=True))   # 40 % y 60 % con superior
+assert rep.loc[rep["mes"] > 9, "fex"].eq(1).all()
+r26 = rep[(rep["anio"] == 2026) & (rep["mes"] <= 9)]
 assert np.allclose(r26.groupby(["area", "mujer", "edad", "mes"])["fex"].sum(), 10)
 assert np.isclose(np.average(r26["P3042"].eq(10), weights=r26["fex"]), 0.4)
 # también si la educación cambia de un mes a otro: aquí en los meses pares de 2026 nadie tiene superior
@@ -177,7 +181,7 @@ with mock.patch.object(funciones.dd.geih, "load", geih_falsa):
     c = {a: funciones.leer(a) for a in (2015, 2021, 2022)}   # leer y no cargar: sin tocar data/cache/
 for v in ("salario", "INGLABO"):
     assert c[2021][v].iloc[:4].isna().tolist() == [True, True, True, False] and c[2021][v].iloc[8:].isna().tolist() == [True] * 3 + [False] * 9, v
-assert c[2021]["estado"].iloc[4:6].tolist() == ["formal", "informal"] and c[2021]["asal_formal"].iloc[4]
+assert c[2021]["estado"].iloc[4:6].tolist() == ["formal", "informal"] and c[2021]["asal_formal"].iloc[4:6].tolist() == [True, False]
 assert c[2021]["asalariado"].iloc[6:8].tolist() == [True, False]
 assert c[2022]["asalariado"].iloc[6:8].tolist() == [False, True]
 assert len(c[2021]) == len(FILAS)
@@ -201,22 +205,22 @@ with mock.patch.object(funciones.dd.geih, "load", lambda a, **_: raros):
 assert d["mes"].tolist() == [2, 3, 4, 5, 6, 7] and d["RAMA2D_R4"].tolist() == [47, 47, 47, 55, 0, 0]
 assert d["estado"].tolist() == [*["formal"] * 5, "desempleo"] and d["mujer"].tolist() == [1, 0, 1, 1, 1, 1]
 assert d["asalariado"].tolist() == d["asal_formal"].tolist() == [True, False, True, True, True, False]
-assert d["salario"].notna().tolist() == [True, False, True, True, False, False]
+assert d["salario"].notna().tolist() == [True, False, True, True, False, False] and d["area"].eq(11).all()
 assert [x[["mes", "area"]].to_numpy().tolist() for x in fuera] == [[[8, 125]], [[9, 144]]]
 
 # 7. Reponderar solo por área × sexo × edad (04): cada mes de 2026 queda con la participación de cada celda en
-# enero–septiembre de 2025 (40 % de mujeres; octubre, con 90 %, no cuenta) y conserva su total
+# enero–septiembre de 2025 (40 % de mujeres, en dos filas; octubre, con 90 %, no cuenta) y conserva su total
 sexos = lambda a, muj: pd.DataFrame([{"anio": a, "mes": m, "area": 11, "edad": 30, "mujer": s, "fex": p}
-                                     for m, k in muj.items() for s, p in ((1, k), (0, 10 - k))])
-ase = m04.solo_area_sexo_edad(sexos(2025, {**dict.fromkeys(range(1, 10), 4), 10: 9}), sexos(2026, {2: 6, 3: 7}))
-assert np.allclose(ase.groupby(["mes", "mujer"])["fex"].sum(), [6, 4, 6, 4])
+                                     for m, k in muj.items() for s, p in ((1, k / 2), (1, k / 2), (0, 10 - k))])
+ase = m04.solo_area_sexo_edad(sexos(2025, {**dict.fromkeys(range(1, 10), 4), 10: 9}), sexos(2026, {2: 6, 3: 7, 4: 5}))
+assert np.allclose(ase.groupby(["mes", "mujer"])["fex"].sum(), [6, 4] * 3)
 
 # 8. Salarios faltantes por celdas (04): el peso de quien no reporta pasa a quien sí reporta en su celda (la formal) y,
-# si en la celda no reporta nadie (la informal), se queda donde está; el no asalariado no cambia
-faltan = pd.DataFrame({"area": 11, "mujer": 0, "edad": 30, "educ": "superior", "mes": 5, "fex": [2.0, 3.0, 2.0, 5.0],
-                       "asalariado": [True, True, True, False], "asal_formal": [True, True, False, False],
-                       "salario": [2e6, np.nan, np.nan, np.nan]})
-assert m04.por_celdas(faltan)["fex"].tolist() == [5, 0, 2, 5]
+# si en la celda no reporta nadie (la informal de mayo), se queda donde está; el no asalariado no cambia
+faltan = pd.DataFrame({"area": 11, "mujer": 0, "edad": 30, "educ": "superior", "mes": [5, 5, 5, 5, 6, 6, 6], "fex": [2.0, 3.0, 2.0, 5.0, 1.0, 1.0, 5.0],
+                       "asalariado": [True, True, True, False, True, True, False], "asal_formal": [True, True, *[False] * 5],
+                       "salario": [2e6, np.nan, np.nan, np.nan, 2e6, np.nan, np.nan]})
+assert m04.por_celdas(faltan)["fex"].tolist() == [5, 0, 2, 5, 2, 0, 5]
 
 # 9. Contrafactual con el ciclo (04): si el empleo sigue al PIB en línea recta, el único efecto es el que se añade a 2026;
 # con una recta de grado 0 es la especificación principal, cada año normal frente a los otros once
@@ -226,12 +230,24 @@ e = m04.con_recta(cambio, pib, 1)
 assert np.isclose(e["2026_cf"], 0.5) and np.allclose(e.drop("2026_cf"), 0)
 assert np.allclose(m04.con_recta(cambio, pib, 0), m02.contra_normales(cambio.to_frame().T).iloc[0])
 
+# 9b. El PIB y la inflación de los anexos son los que publica el DANE: tasa año corrido al tercer trimestre y variación anual
+assert (100 * m04.pib_ene_sep()[[2019, 2025, 2026]]).round(2).tolist() == [3.22, 2.75, 2.05]
+assert [round(100 * funciones.inflacion_dic()[a], 2) for a in (2022, 2023, 2024)] == [13.12, 9.28, 5.2]
+
+# 9c. Los rasgos de Bogotá y del resto (04) en 2025, con cinco asalariados, un independiente y un inactivo en dos meses, y uno de enero
+m, n = SMLV[2025], SMLV[2026]
+d = pd.DataFrame([(5, 2, "formal", True, m), (5, 1, "formal", True, 1.2 * m), (6, 4, "informal", True, 0.95 * m), (6, 1, "formal", True, np.nan),
+                  (6, 1, "informal", False, np.nan), (6, 1, "inactividad", False, np.nan), (1, 50, "formal", True, 9 * m)],
+                 columns=["mes", "fex", "estado", "asalariado", "salario"])
+x = m04.describir(d.assign(asal_formal=d["asalariado"] & d["estado"].eq("formal")), "prueba", 0.9 * n / m)   # con la inflación, m queda en 0,9 n
+assert np.allclose(list(x.values())[1:], [5e-6, 4 / 9, 4 / 8, m, 3.2 / 3 * m, 0.95 * m, 1, 1, 4 / 7, 6 / 7])
+
 # 10. Reponderación simétrica (04): si la educación sube lo mismo todos los años y solo trabajan los que tienen superior,
 # fijar solo la de 2026 da una caída igual a esa subida, y fijar la de todos los años da cero
 def escalera(a):
     d = pd.concat([celdas.assign(sup=s, fex=x) for s, x in ((True, 0.2 + (a - 2010) / 100), (False, 0.8 - (a - 2010) / 100))])
     return d.assign(anio=a, P3042=np.where(d["sup"], 10, 3), educ=np.where(d["sup"], "superior", "secundaria"), asalariado=d["sup"],
-                    asal_formal=d["sup"], estado=np.where(d["sup"], "formal", "inactivo"), salario=np.where(d["sup"], 0.9 * SMLV[a], np.nan))
+                    asal_formal=d["sup"], estado=np.where(d["sup"], "formal", "inactividad"), P6430=np.where(d["sup"], 1, np.nan), salario=np.where(d["sup"], 0.9 * SMLV[a], np.nan))
 
 
 sube = {a: escalera(a) for a in ANIOS}
@@ -244,6 +260,15 @@ with np.errstate(invalid="ignore", divide="ignore"):   # no hay informales: su s
     for detallada in (False, True):
         post = m04.a_la_anterior(sube, detallada)
         assert np.isclose(total(m02.estimar(sube, PRECIOS, post=post)[0]), 0)
+# con `detallada`, desde 2023 fija también los títulos dentro de la educación superior (P3042), que `educ` no distingue
+titulos = {a: pd.concat([celdas.assign(P3042=k, fex=w) for k, w in ((10, 1.0), (11, a - 2009.0))]).assign(anio=a, educ="superior") for a in ANIOS}
+once = lambda d: np.average(d["P3042"].eq(11), weights=d["fex"])
+for detallada in (False, True):
+    post = m04.a_la_anterior(titulos, detallada)
+    assert all(post[t]["anio"].eq(t).all() and np.isclose(once(post[t]), once(titulos[t - 1 if detallada and t >= 2023 else t])) for t in [*NORMALES, 2026])
+# 10b. Los efectos por estado (08): si en 2026 no sube el empleo formal, que sube 0,01 cada año, el efecto es −0,01
+e = m08.efectos(sube | {"2026_cf": escalera(2025)})
+assert np.allclose(e.loc[["asal_formal", "ocupados", "inactividad"], ["2026_cf", "2015", "nivel_2025"]], [[-0.01, 0, 0.35], [-0.01, 0, 0.35], [0.01, 0, 0.65]])
 
 # 11. La banda de la elasticidad (11): con efecto salarial nulo en los años normales es la banda del empleo sobre el salario
 # de 2026, y no tiene fin si un año normal tiene un efecto salarial mayor
@@ -266,8 +291,8 @@ assert np.allclose([x["superior"], x["secundaria o menos"], x["composicion"], x[
 d = pd.DataFrame({"anio": 2022, "asalariado": True, "asal_formal": True, "salario": [SMLV[2022], 1_500_000, 1_100_000, np.nan]})
 assert SMLV[2022] == 1_000_000 and m02.sin_redondos(d)["asalariado"].tolist() == [True, False, True, True]
 # y «sin comercio ni alojamiento» quita las divisiones 45–47 y 55–56 de los asalariados y de los formales
-d = pd.DataFrame({"RAMA2D_R4": [44, 45, 46, 47, 48, 54, 55, 56, 57, np.nan], "asalariado": True, "asal_formal": [False, *[True] * 9]})
-quedan = np.array([True, False, False, False, True, True, False, False, True, True])
+d = pd.DataFrame({"RAMA2D_R4": [44, 45, 46, 47, 48, 54, 55, 56, 57, np.nan, 10], "asalariado": [*[True] * 10, False], "asal_formal": [False, *[True] * 9, False]})
+quedan = np.array([True, False, False, False, True, True, False, False, True, True, False])
 assert (m02.sin_comercio(d)[["asalariado", "asal_formal"]].to_numpy() == np.c_[quedan, quedan & d["asal_formal"]]).all()
 
 # 12b. El deflactor es el IPC medio de enero a agosto: los salarios de febrero–septiembre son los del mes anterior
@@ -276,7 +301,7 @@ with mock.patch.object(funciones, "ipc", lambda: pd.Series({(2024, k): float(k) 
 
 # 13. Quien no reporta ingreso se reparte como los que sí, y el familiar sin remuneración no gana el mínimo (06); no cuentan
 # quien gana más o menos que el mínimo, el de enero ni el inactivo
-d = pd.DataFrame({"estado": [*["informal"] * 6, "inactividad"], "mes": [5, 5, 6, 6, 6, 1, 5], "fex": 1.0, "P6430": [4, 4, 4, 6, 4, 4, np.nan],
+d = pd.DataFrame({"estado": [*["informal"] * 4, "formal", "informal", "inactividad"], "mes": [5, 5, 6, 6, 6, 1, 5], "fex": 1.0, "P6430": [4, 4, 4, 6, 4, 4, np.nan],
                   "INGLABO": [SMLV[2026], 3e6, np.nan, np.nan, 1e6, SMLV[2026], np.nan]})
 x = m06.fila(d, 2026)
 assert np.allclose([x["gana_minimo"], x["ocupados_millones"]], [1 / 4, 2.5e-6])
@@ -289,30 +314,43 @@ d = pd.concat([anio(2024), anio(2024, 3 * R).assign(mes=1)])   # solo cuentan lo
 d["salario"] = d["salario"].where(d["asal_formal"], 3 * d["salario"])
 assert np.allclose(m01.deciles(d)[1][[0, 9]] / SMLV[2024], [R[[0, 4]], R[[-5, -1]]])
 
-# 15. Los indicadores de 01 (figura 2 y tablas 2 y 3), con seis asalariados de tiempo completo o parcial, tres independientes,
+# 15. Los indicadores de 01 (figura 2 y tablas 2 y 3), con nueve asalariados de tiempo completo o parcial, cuatro independientes,
 # un desempleado y un inactivo en mayo, y un asalariado de enero que no cuenta
 m0, m = SMLV[2023], SMLV[2024]
 d = pd.DataFrame([  # mes, fex, estado, P6430, P6920, salario, horas, meses en la empresa
     (5, 1, "formal", 1, 1, 0.9 * m0, 40, 1), (5, 2, "formal", 1, 1, m0, 40, 5), (5, 3, "formal", 1, 1, m, 40, 12),
-    (5, 4, "formal", 1, 1, 2 * m, 40, 12), (5, 10, "formal", 1, 1, m, 20, 1), (5, 2, "informal", 1, 2, m, 40, 12),
+    (5, 4, "formal", 1, 1, 2 * m, 40, 12), (5, 10, "formal", 1, 1, m, 39, 1), (5, 2, "informal", 1, 2, m, 40, 12),
     (5, 3, "formal", 4, 1, np.nan, 40, 12), (5, 1, "informal", 5, 2, np.nan, 40, 12), (5, 4, "desempleo", *[np.nan] * 5),
     (5, 10, "inactividad", *[np.nan] * 5), (1, 100, "formal", 1, 1, 0.5 * m0, 40, 12),
-    (5, 6, "formal", 5, 3, np.nan, 40, 12)],   # un independiente pensionado: no cotiza ni deja de cotizar
+    (5, 6, "formal", 5, 3, np.nan, 40, 12),   # un independiente pensionado: no cotiza ni deja de cotizar
+    (5, 5, "formal", 1, 1, np.nan, 40, 12), (5, 4, "informal", 1, 2, 2 * m, 20, 12),   # sin salario reportado; tiempo parcial
+    (5, 7, "formal", 1, 1, 3 * m, np.nan, np.nan), (5, 1, "informal", 4, 2, np.nan, 40, 12)],   # sin horas ni antigüedad; cuenta propia
     columns=["mes", "fex", "estado", "P6430", "P6920", "salario", "P6800", "P6426"]).assign(anio=2024)
 d["asalariado"], d["asal_formal"] = d["P6430"].eq(1), d["P6430"].eq(1) & d["P6920"].eq(1)
 ind = m01.indicadores(d)
 v = m01.niveles(m01.sumas(d, ind), ind, "").set_index("indicador")["valor"]
 espera = {"bajo_min_formal": 0.3, "bajo_ant_formal": 0.1, "entre_formal": 0.2, "en_min_formal": 0.3, "sobre_formal": 0.4,
-          "en_min_asalariados": 5 / 12, "en_min_informal": 1, "cotiza_indep": 3 / 4, "horas_formal": 30, "contratado_en_el_anio": 11 / 20,
-          "ocupados_cotizan": 23 / 26}
+          "en_min_asalariados": 5 / 12, "en_min_informal": 1, "cotiza_indep": 3 / 5, "horas_formal": 39.5, "contratado_en_el_anio": 11 / 20,
+          "ocupados_cotizan": 35 / 43}
 assert np.allclose(v[list(espera)], list(espera.values()))
 # los seis estados de 08 (tabla 8) con la misma gente; el patrón va en otros ocupados
-assert np.allclose(m08.estados(d), np.array([20, 2, 3, 7, 4, 10]) / 46)
-# solo el sexto es asalariado informal, y solo el séptimo es cuenta propia (§ 6.1)
-assert m02.grupos(d)["informal"].nonzero()[0].tolist() == [5]
+assert np.allclose(m08.estados(d), np.array([32, 6, 4, 7, 4, 10]) / 63)
+# los asalariados informales y los cuenta propia (§ 6.1), de los que solo el primero es formal
+assert m02.grupos(d)["informal"].nonzero()[0].tolist() == [5, 13]
 x = m08.como_cuenta_propia(d.assign(INGLABO=1e6))
-assert all(x.index[x[v]].tolist() == [6] for v in ("asalariado", "asal_formal")) and x.index[x["salario"].notna()].tolist() == [6]
+assert [x.index[v].tolist() for v in (x["asalariado"], x["asal_formal"], x["salario"].notna())] == [[6, 15], [6], [6, 15]]
 assert m08.como_cuenta_propia(d.assign(INGLABO=0.0))["salario"].isna().all()   # quien reporta cero se reparte como quien no reporta
+
+# 15a. La fracción con educación superior (01, § 4.3): enero no cuenta, y desde 2025 va también por edad y área
+d = pd.DataFrame({"mes": [5, 5, 1], "edad": [20, 60, 60], "area": [11, 5, 5], "fex": [1.0, 3.0, 9.0], "educ": ["superior", "secundaria o menos", "superior"]})
+x = m01.fracciones(d, 2025).set_index("categoria")
+assert x["superior"].to_dict() == {"todas": 0.25, "15–24": 1, "55 o más": 0, "11": 1, "5": 0} and x.loc["todas", "poblacion"] == 4
+assert m01.fracciones(d, 2024)["dimension"].tolist() == ["total"]
+
+# 15b. La prueba de balance (09), con ocho viviendas de peso 1, 2, 4… y una de enero: los estratos 0 y 9 y 98 cuartos no cuentan
+d = pd.DataFrame({"mes": [*[5] * 8, 1], "fex": [*(2.0 ** np.arange(8)), 500], "educ": ["superior", *["secundaria o menos"] * 7, "superior"],
+                  "P4030S1A1": [1, 2, 3, 4, 5, 6, 9, 0, 1], "P5090": [1, 2, 3, 4, 5, 3, 1, 4, 3], "P5000": [1, 20, 98, 2, 2, 2, 2, 99, 9]})
+assert np.allclose(m09.indicadores(d), [1 / 255, 3 / 63, 56 / 63, 67 / 255, 36 / 255, 281 / 123])
 
 # 16. La simulación de § 8 (12): sin correlación entre años, 2026 queda como el más extremo una de cada 13 veces, más o menos
 # (no es exacto: su contrafactual promedia 12 años y no 11), y con correlación, más
