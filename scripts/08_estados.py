@@ -132,7 +132,7 @@ def main():
     assert np.isclose(faro.query("grupo == 'todos'")["total_asalariados_pp"].iloc[0], e23["cuenta_propia"])
 
     tabla.to_csv(SALIDA / "m2_estados.csv", index=False)
-    # § 5.3 (RF-11): cada año normal como falso 2026, para comparar con 2014 y 2018, también electorales
+    # § 5.3 (RF-11): cada año normal como falso 2026, para comparar con 2014 y 2018, también electorales; § 6.7, la ocupación en 2019
     zonas["23 ciudades"].drop(columns="nivel_2025").rename_axis("estado").to_csv(SALIDA / "m2_estados_eventos.csv")
     empleos.to_csv(SALIDA / "m2_empleos.csv", index=False)
     dif.to_csv(SALIDA / "m2_estados_diferencia.csv", index=False)
