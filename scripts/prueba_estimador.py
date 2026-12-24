@@ -61,9 +61,10 @@ assert np.isclose(f["total_asalariados_pp"], 0) and np.isclose(f["ventana_pct"],
 assert f["efecto_salarial"] > 0 and np.isclose(f["p_salarial"], 1 / 13)
 p = perfil[(perfil["evento"] == "2026_cf") & (perfil["grupo"] == "todos")].set_index("tramo")["cambio"]
 assert np.isclose(p[p.index.to_series().between(0.99, 1.01)].sum(), MASA)
-der = m02.derrames(perfil, desde=0.0).set_index("banda")   # lo que sale de la banda [0,75; 1) entra en [1; 1,25)
-assert np.allclose(der["cambio_2026"], np.select([der.index == 0.75, der.index == 1], [-MASA, MASA])) and der.index[-1] == 4
-assert der.index[der["fuera"]].tolist() == [0.75, 1] and m02.derrames(perfil)["banda"].iloc[0] == 1
+assert np.isclose(p[p.index.to_series().between(0.749, 0.999)].sum(), -MASA) and np.isclose(p.sum(), 0)
+der = m02.derrames(perfil).set_index("banda")   # lo que sale de [0,75; 1), debajo de las bandas, entra en [1; 1,25)
+assert np.allclose(der["cambio_2026"], np.where(der.index == 1, MASA, 0)) and der.index[[0, -1]].tolist() == [1, 4]
+assert der.index[der["fuera"]].tolist() == [1]
 
 # 3. Cada año normal frente a los otros once: con el alza en 2015, 2015 sube MASA en el tramo del mínimo y 2016 (que
 # parte de 2015) baja MASA, así que el placebo de 2015 es MASA + MASA / 11; 2026 se compara con los 12 y queda en 0
@@ -267,7 +268,7 @@ with mock.patch.object(funciones, "ipc", lambda: pd.Series({(2024, k): float(k) 
 # 13. Quien no reporta ingreso se reparte como los que sí, y el familiar sin remuneración no gana el mínimo (06)
 d = pd.DataFrame({"estado": "informal", "mes": [5, 5, 6, 6], "fex": 1.0, "P6430": [4, 4, 4, 6], "INGLABO": [SMLV[2026], 3e6, np.nan, np.nan]})
 x = m06.fila(d, 2026)
-assert np.allclose([x["gana_minimo"], x["sin_ingreso"], x["ocupados_millones"]], [1 / 3, 1 / 4, 2e-6])
+assert np.allclose([x["gana_minimo"], x["ocupados_millones"]], [1 / 3, 2e-6])
 
 # 14. Los deciles de 01 (tablas 2, 3 y A2): con pesos, el decil sale de la masa acumulada y no del número de personas
 x, w = np.arange(1.0, 12), np.array([1.0] * 9 + [0.5, 0.5])   # las dos últimas personas suman el décimo decil

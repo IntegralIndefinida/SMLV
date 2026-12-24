@@ -191,8 +191,7 @@ def main():
     o = t.loc["original"]
     dif = o.diff().loc[NORMALES]
     c26 = t.loc[("composicion_fija", 2026)] - o.loc[2025]
-    cam = pd.DataFrame({"nivel_2025": o.loc[2025], "cambio_2026": c26, "cambio_2026_original": o.loc[2026] - o.loc[2025],
-                        "minimo": dif.min(), "maximo": dif.max()})
+    cam = pd.DataFrame({"nivel_2025": o.loc[2025], "cambio_2026": c26, "minimo": dif.min(), "maximo": dif.max()})
     cam["fuera_del_rango"] = (cam["cambio_2026"] < cam["minimo"]) | (cam["cambio_2026"] > cam["maximo"])
     cam.to_csv(SALIDA / "m2_series_cambios.csv")
 

@@ -38,7 +38,7 @@ def main():
             base = {a: v[v["area"].isin(siempre)].reset_index(drop=True) for a, v in base.items()}
         for a, v in base.items():
             m = b(v["asalariado"]) & v["salario"].notna().to_numpy() & b(v["mes"].isin(m02.MESES))
-            fila = {"zona": zona, "anio": a, "asalariados_con_salario": int(m.sum()), "unidades_geograficas": v["area"].nunique()}
+            fila = {"zona": zona, "anio": a, "asalariados_con_salario": int(m.sum())}
             if a == 2025:
                 s, w = v.loc[m, "salario"].to_numpy(), v.loc[m, "fex"].to_numpy()
                 fila |= {"razon_minimo_mediana": SMLV[2025] / cuantil(s, w, 0.5), "bajo_minimo": w[s < SMLV[2025]].sum() / w.sum()}

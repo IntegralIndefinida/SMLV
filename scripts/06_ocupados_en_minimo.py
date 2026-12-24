@@ -30,7 +30,7 @@ def fila(d: pd.DataFrame, a: int, meses=MESES) -> dict:
     gana = d["INGLABO"].between((1 - TOL) * SMLV[a], (1 + TOL) * SMLV[a]).to_numpy()
     w = d["fex"].to_numpy()
     return {"anio": a, "ocupados_millones": w.sum() / d["mes"].nunique() / 1e6,
-            "gana_minimo": np.average(gana[con], weights=w[con]), "sin_ingreso": 1 - np.average(con, weights=w)}
+            "gana_minimo": np.average(gana[con], weights=w[con])}
 
 
 def main():

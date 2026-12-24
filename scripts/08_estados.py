@@ -15,9 +15,8 @@ cero (de 2 % a 16 % según el año) se reparten entre los tramos como los asalar
 
 Uso: python scripts/08_estados.py   (después de 02 y 07)
 Salidas: output/m2_estados.csv (efecto por zona y estado, con banda y p), m2_estados_diferencia.csv (Bogotá menos las
-otras 22 ciudades), m2_faro_cuenta_propia.csv (resumen de 02 para los cuenta propia, en cada W̄ de la rejilla) y
-m2_faro_cuenta_propia_perfil.csv (cambio de los cuenta propia por bandas de 0,25 mínimos, en fracción de la población)
-y m2_faro_acumulacion.csv (acumulación de asalariados informales y cuenta propia en el tramo del nuevo mínimo),
+otras 22 ciudades), m2_faro_cuenta_propia.csv (resumen de 02 para los cuenta propia, en cada W̄ de la rejilla),
+m2_faro_acumulacion.csv (acumulación de asalariados informales y cuenta propia en el tramo del nuevo mínimo),
 m2_estados_eventos.csv (efecto de cada estado en cada falso 2026, 23 ciudades) y m2_empleos.csv (efectos de la tabla 1
 y la predicción de Flórez et al. para febrero–septiembre en número de empleos)
 """
@@ -107,9 +106,6 @@ def main():
     cp = {k: como_cuenta_propia(v) for k, v in datos.items()}
     res, perfil = m02.estimar(cp, precios)
     faro = pd.DataFrame([f for w in m02.GRID for f in m02.resumir(res, m02.NORMALES, w, "2026_cf", "cuenta propia")])
-    # Perfil de los cuenta propia en bandas de 0,25 mínimos (la última incluye el tramo abierto desde 4), 2026 frente al
-    # rango de los falsos 2026: explica por qué la ventana de hasta 1,25 mínimos no muestra efecto
-    der = m02.derrames(perfil, desde=0.0)
     # Firma del efecto faro (§ 6.1): acumulación en el tramo del nuevo mínimo, [0,95; 1,05) mínimos, frente a los falsos
     # 2026. Los asalariados informales salen del perfil de 02; abajo, las dos bandas de los cuenta propia que cita § 6.1
     asal = pd.read_csv(SALIDA / "m2_tramos_final_perfil.csv")
@@ -141,7 +137,6 @@ def main():
     empleos.to_csv(SALIDA / "m2_empleos.csv", index=False)
     dif.to_csv(SALIDA / "m2_estados_diferencia.csv", index=False)
     faro.to_csv(SALIDA / "m2_faro_cuenta_propia.csv", index=False)
-    der.to_csv(SALIDA / "m2_faro_cuenta_propia_perfil.csv", index=False)
     acum.to_csv(SALIDA / "m2_faro_acumulacion.csv", index=False)
 
 

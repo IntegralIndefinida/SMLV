@@ -189,11 +189,11 @@ def resumir(res: pd.DataFrame, normales, wbar: float, evento: str, variante: str
     return filas
 
 
-def derrames(perfil: pd.DataFrame, desde=1.0) -> pd.DataFrame:
-    """Cambio del empleo por bandas de 0,25 mínimos desde `desde` (el nuevo mínimo; 08 empieza en 0) hasta el tope (la última
-    banda incluye el tramo abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+."""
-    p = perfil[(perfil["grupo"] == "todos") & (perfil["tramo"] >= desde - 1e-9)]
-    banda = (np.floor((p["tramo"] + 1e-9 - desde) / 0.25) * 0.25 + desde).round(3)
+def derrames(perfil: pd.DataFrame) -> pd.DataFrame:
+    """Cambio del empleo por bandas de 0,25 mínimos desde el nuevo mínimo hasta el tope (la última banda incluye el tramo
+    abierto), 2026 frente al rango de los años normales, en fracción de la población de 15+."""
+    p = perfil[(perfil["grupo"] == "todos") & (perfil["tramo"] >= 1 - 1e-9)]
+    banda = (np.floor((p["tramo"] + 1e-9) / 0.25) * 0.25).round(3)
     t = p.assign(banda=banda).pivot_table(index="banda", columns="evento", values="cambio", aggfunc="sum")
     nor = t[[str(n) for n in NORMALES]]
     out = pd.DataFrame({"cambio_2026": t["2026_cf"], "min_normales": nor.min(axis=1), "max_normales": nor.max(axis=1)})
@@ -278,10 +278,9 @@ def main():
         r, _ = estimar(datos, precios, normales=nor)
         filas += resumir(r, nor, WBAR, "2026_cf", nombre)
 
-    # Para leer la prueba del deflactor: crecimiento de los salarios altos frente al IPC y al alza, por año. 2026 con la
+    # Para leer la prueba del deflactor: crecimiento de los salarios altos frente al IPC, por año. 2026 con la
     # composición educativa de 2025, la misma base del deflactor de la tabla 7 y del resto del artículo
-    defl = pd.DataFrame([{"anio": t, "ipc": precios[t] / precios[t - 1] - 1, "alza": SMLV[t] / SMLV[t - 1] - 1,
-                          "p90_formal": p90[t] / p90[t - 1] - 1}
+    defl = pd.DataFrame([{"anio": t, "ipc": precios[t] / precios[t - 1] - 1, "p90_formal": p90[t] / p90[t - 1] - 1}
                          for t in [*NORMALES, 2026]])
     defl.to_csv(SALIDA / "m2_tramos_final_deflactor.csv", index=False)
 

@@ -46,7 +46,6 @@ def describir(d: pd.DataFrame, nombre: str, inflacion: float) -> dict:
     s = d["salario"].to_numpy()
     media = lambda m: np.average(s[m], weights=w[m])
     return {"zona": nombre, "poblacion_15_mas_millones": w.sum() / d["mes"].nunique() / 1e6,
-            "ocupados_millones": w[ocu].sum() / d["mes"].nunique() / 1e6,
             "formalidad_ocupados": w[formal].sum() / w[ocu].sum(), "formalidad_asalariados": w[asal_f].sum() / w[asal].sum(),
             "salario_medio": media(con), "salario_medio_formal": media(con & asal_f), "salario_medio_informal": media(con & ~asal_f),
             "salario_medio_minimos": media(con) / m02.SMLV[2025],

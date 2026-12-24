@@ -88,7 +88,7 @@ Cada script resuelve sus rutas desde su propia ubicación, así que también se 
 | § 6.8, elasticidad al salario propio con la definición de Cengiz et al. (2019) y su banda, con el IPC y con el percentil 90 | `m2_elasticidad_cengiz.csv` | 11 |
 | § 6.6, crecimiento del percentil 90 formal | `m2_tramos_final_deflactor.csv` | 02 |
 | § 7 y tabla A3 del apéndice, mínimo frente al salario mediano formal por área | `m2_mordida_area.csv` | 12 |
-| § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv`, `m2_faro_cuenta_propia_perfil.csv` | 08 |
+| § 6.1, ingreso de los cuenta propia (efecto faro) | `m2_faro_cuenta_propia.csv` | 08 |
 | § 6.1, acumulación en el tramo del nuevo mínimo (asalariados informales y cuenta propia) | `m2_faro_acumulacion.csv` | 08 |
 | Tabla 8, § 6.7, § 6.3 y § 6.5, estados de la población (adónde fueron los empleos) y ocupación total (fila `ocupados`) | `m2_estados.csv`, `m2_estados_diferencia.csv` | 08 |
 | § 6.3, § 7 y § 9, efectos en número de empleos | `m2_empleos.csv`; los de la reponderación simétrica son `empleo_pct` de `m2_rev4_robustez.csv` × `b1_empleos` de `m2_empleos.csv` | 08, 04 |

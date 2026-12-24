@@ -90,27 +90,27 @@ original         2026  17.5  16.2  13.9  12.9  11.0       16.3
                  2023   2.6  -1.7  -1.1  -2.3  -1.0        3.1
                  2024   3.9   0.4  -2.9  -2.6  -2.3        4.5
                  2025   5.2   3.5   0.7  -0.9  -1.8        4.2
-                       nivel_2025  cambio_2026  cambio_2026_original  minimo  maximo  fuera_del_rango
-indicador                                                                                            
-bajo_ant_asalariados       0.0865      -0.0223               -0.0258 -0.0184  0.0095             True
-bajo_ant_formal            0.0062      -0.0016               -0.0018 -0.0049  0.0010            False
-bajo_ant_informal          0.4527      -0.1186               -0.1224 -0.0520  0.0462             True
-bajo_min_asalariados       0.1003       0.0017               -0.0035 -0.0243  0.0191            False
-bajo_min_formal            0.0110      -0.0020               -0.0024 -0.0147  0.0108            False
-bajo_min_informal          0.5079       0.0157                0.0114 -0.0621  0.0691            False
-contratado_en_el_anio      0.1354      -0.0067               -0.0093 -0.0103  0.0198            False
-cotiza_indep               0.2388       0.0094                0.0268 -0.0037  0.0184            False
-en_min_asalariados         0.2874       0.0038               -0.0054 -0.0305  0.0568            False
-en_min_formal              0.3094       0.0002               -0.0124 -0.0237  0.0438            False
-en_min_informal            0.1871       0.0207                0.0229 -0.0825  0.1078            False
-entre_asalariados          0.0139       0.0240                0.0223 -0.0246  0.0302            False
-entre_formal               0.0048      -0.0003               -0.0005 -0.0156  0.0156            False
-entre_informal             0.0552       0.1342                0.1337 -0.0672  0.0990             True
-horas_formal              46.3775      -1.6787               -1.7604 -0.9365  0.1754             True
-ocupados_cotizan           0.5702       0.0031                0.0172 -0.0009  0.0203            False
-sobre_asalariados          0.6123      -0.0055                0.0089 -0.0520  0.0294            False
-sobre_formal               0.6797       0.0018                0.0148 -0.0396  0.0249            False
-sobre_informal             0.3050      -0.0363               -0.0343 -0.0948  0.0547            False
+                       nivel_2025  cambio_2026  minimo  maximo  fuera_del_rango
+indicador                                                                      
+bajo_ant_asalariados       0.0865      -0.0223 -0.0184  0.0095             True
+bajo_ant_formal            0.0062      -0.0016 -0.0049  0.0010            False
+bajo_ant_informal          0.4527      -0.1186 -0.0520  0.0462             True
+bajo_min_asalariados       0.1003       0.0017 -0.0243  0.0191            False
+bajo_min_formal            0.0110      -0.0020 -0.0147  0.0108            False
+bajo_min_informal          0.5079       0.0157 -0.0621  0.0691            False
+contratado_en_el_anio      0.1354      -0.0067 -0.0103  0.0198            False
+cotiza_indep               0.2388       0.0094 -0.0037  0.0184            False
+en_min_asalariados         0.2874       0.0038 -0.0305  0.0568            False
+en_min_formal              0.3094       0.0002 -0.0237  0.0438            False
+en_min_informal            0.1871       0.0207 -0.0825  0.1078            False
+entre_asalariados          0.0139       0.0240 -0.0246  0.0302            False
+entre_formal               0.0048      -0.0003 -0.0156  0.0156            False
+entre_informal             0.0552       0.1342 -0.0672  0.0990             True
+horas_formal              46.3775      -1.6787 -0.9365  0.1754             True
+ocupados_cotizan           0.5702       0.0031 -0.0009  0.0203            False
+sobre_asalariados          0.6123      -0.0055 -0.0520  0.0294            False
+sobre_formal               0.6797       0.0018 -0.0396  0.0249            False
+sobre_informal             0.3050      -0.0363 -0.0948  0.0547            False
 anio
 2010    29.1
 2011    29.5
