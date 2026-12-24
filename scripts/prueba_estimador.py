@@ -145,6 +145,20 @@ for malo in (lambda x: x.assign(zona=RURAL), lambda x: x[x["mes"] != 7]):   # AR
             continue
         raise SystemExit("leer aceptó datos que no sirven")
 
+# 6b. Otras reglas de leer, una persona por mes: 14 y 15 años; comercio (50–52), hoteles (55) y otra rama de la CIIU rev. 3;
+# el cuenta propia que cotiza (en marzo) es formal pero no asalariado; un salario de cero; un inactivo; otra cabecera; y la zona rural
+raros = geih_falsa(2015).iloc[-9:].assign(
+    edad=[14, 15, *[30] * 7], RAMA2D=[50, 50, 51, 52, 55, 70, 70, 70, 70], P6430=[1, 1, 4, 2, 3, 1, 1, 1, 1], P6500=[*[2e6] * 5, 0, *[2e6] * 3],
+    ocupado=[*[1] * 6, 0, 1, 1], sexo=["Mujer", "Mujer", "Hombre", *["Mujer"] * 6], AREA=[*[11] * 7, np.nan, np.nan], dpto=[*[11] * 7, 25, 44],
+    zona=[*["Urbano (cabecera)"] * 8, RURAL])
+with mock.patch.object(funciones.dd.geih, "load", lambda a, **_: raros):
+    d, *fuera = (funciones.leer(2015, z) for z in funciones.ZONAS)
+assert d["mes"].tolist() == [2, 3, 4, 5, 6, 7] and d["RAMA2D_R4"].tolist() == [47, 47, 47, 55, 0, 0]
+assert d["estado"].tolist() == [*["formal"] * 5, "inactividad"] and d["mujer"].tolist() == [1, 0, 1, 1, 1, 1]
+assert d["asalariado"].tolist() == d["asal_formal"].tolist() == [True, False, True, True, True, False]
+assert d["salario"].notna().tolist() == [True, False, True, True, False, False]
+assert [x[["mes", "area"]].to_numpy().tolist() for x in fuera] == [[[8, 125]], [[9, 144]]]
+
 # 7. Reponderar solo por área × sexo × edad (04): cada mes de 2026 queda con la participación de cada celda en
 # enero–septiembre de 2025 (40 % de mujeres; octubre, con 90 %, no cuenta) y conserva su total
 sexos = lambda a, muj: pd.DataFrame([{"anio": a, "mes": m, "area": 11, "edad": 30, "mujer": s, "fex": p}
@@ -203,5 +217,22 @@ assert np.isclose(m06.fila(d, 2026)["gana_minimo"], 1 / 3)
 x, w = np.arange(1.0, 12), np.array([1.0] * 9 + [0.5, 0.5])   # las dos últimas personas suman el décimo decil
 assert np.allclose(m01.medias_decil(x, w), [*range(1, 10), 10.5])
 assert m01.limites_decil(x, w)[[0, 9]].tolist() == [[1, 1], [10, 11]]
+
+# 15. Los indicadores de 01 (figura 2 y tablas 2 y 3), con seis asalariados de tiempo completo o parcial, dos independientes,
+# un desempleado y un inactivo en mayo, y un asalariado de enero que no cuenta
+m0, m = SMLV[2023], SMLV[2024]
+d = pd.DataFrame([  # mes, fex, estado, P6430, P6920, salario, horas, meses en la empresa
+    (5, 1, "formal", 1, 1, 0.5 * m0, 40, 1), (5, 2, "formal", 1, 1, m0, 40, 12), (5, 3, "formal", 1, 1, m, 40, 12),
+    (5, 4, "formal", 1, 1, 2 * m, 40, 12), (5, 10, "formal", 1, 1, m, 20, 1), (5, 2, "informal", 1, 2, m, 40, 12),
+    (5, 3, "formal", 4, 1, np.nan, 40, 12), (5, 1, "informal", 4, 2, np.nan, 40, 12), (5, 4, "desempleo", *[np.nan] * 5),
+    (5, 10, "inactividad", *[np.nan] * 5), (1, 100, "formal", 1, 1, 0.5 * m0, 40, 12)],
+    columns=["mes", "fex", "estado", "P6430", "P6920", "salario", "P6800", "P6426"]).assign(anio=2024)
+d["asalariado"], d["asal_formal"] = d["P6430"].eq(1), d["P6430"].eq(1) & d["P6920"].eq(1)
+ind = m01.indicadores(d)
+v = m01.niveles(m01.sumas(d, ind), ind, "").set_index("indicador")["valor"]
+espera = {"bajo_min_formal": 0.3, "bajo_ant_formal": 0.1, "entre_formal": 0.2, "en_min_formal": 0.3, "sobre_formal": 0.4,
+          "en_min_asalariados": 5 / 12, "en_min_informal": 1, "cotiza_indep": 3 / 4, "horas_formal": 30, "contratado_en_el_anio": 11 / 20,
+          "formal": 23 / 40, "informal": 3 / 40, "desempleo": 4 / 40, "inactividad": 10 / 40, "ocupados_cotizan": 23 / 26}
+assert np.allclose(v[list(espera)], list(espera.values()))
 
 print("prueba_estimador: todo bien")
