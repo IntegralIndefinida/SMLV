@@ -13,13 +13,10 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI.parent / "output"
 # leen salidas de otros: 03 de 01 y 02; 04 y 05 de 02; 07 de 01, 02 y 04; 08 de 02 y 07; 10 de 02 a 09; 11 de 02 y 04; 12 de 01 y 04. 03, 04, 05, 07, 08, 09, 11 y 12 importan 02; 12, también 11
-ORDEN = ["01_series", "02_tramos_final", "03_figuras_articulo", "04_revision_robustez", "05_tramos_zonas",
-         "06_ocupados_en_minimo", "07_predicciones", "08_estados", "09_balance", "10_razones", "11_educacion_trayectoria",
-         "12_antecedentes_mordida"]
+ORDEN = sorted(p.stem for p in AQUI.glob("[0-9][0-9]_*.py"))
 
 
 def main():
-    assert sorted(ORDEN) == sorted(p.stem for p in AQUI.glob("[0-9][0-9]_*.py")), "ORDEN no cubre todos los scripts numerados"
     # segundos y sin la GEIH: si el estimador o la carga se rompen, para antes de reescribir output/
     subprocess.run([sys.executable, str(AQUI / "prueba_estimador.py")], check=True)
     try:
