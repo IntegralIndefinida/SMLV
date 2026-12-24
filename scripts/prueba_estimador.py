@@ -80,7 +80,11 @@ assert np.allclose(m02.contra_normales(uno)[["2015", "2016", "2026_cf"]], [[1, -
 c = {**dict.fromkeys(NORMALES, 0.0), 2015: 1.0, "2026_cf": 0.0}
 assert np.allclose([m11.efecto(c, ev) for ev in (2015, 2016, "2026_cf")], [1, -1 / 11, -1 / 12])
 
-# 3d. Un salario justo en el borde de un tramo cae en el que empieza ahí (780.000 en 2024 son 0,6 mínimos)
+# 3d. El índice del percentil 90 (02): si los salarios siguen al mínimo, crece lo mismo que él; 2026 sale de «2026_cf»
+p90 = m02.indice_p90(QUIETO | {2026: anio(2026, 2 * R)})
+assert all(np.isclose(p90[t] / p90[t - 1], SMLV[t] / SMLV[t - 1]) for t in [*NORMALES, 2026])
+
+# 3e. Un salario justo en el borde de un tramo cae en el que empieza ahí (780.000 en 2024 son 0,6 mínimos)
 borde = m02.tramos(anio(2024, np.array([0.6])), 1.0, SMLV[2024]).query("grupo == 'todos' and empleos > 0")["tramo"]
 assert borde.tolist() == [0.6]
 
@@ -102,6 +106,10 @@ rep = reponderar(pd.concat([gente(2025, 4), gente(2026, 6)], ignore_index=True))
 r26 = rep[rep["anio"] == 2026]
 assert np.allclose(r26.groupby(["area", "mujer", "edad", "mes"])["fex"].sum(), 10)
 assert np.isclose(np.average(r26["P3042"].eq(10), weights=r26["fex"]), 0.4)
+# también si la educación cambia de un mes a otro: aquí en los meses pares de 2026 nadie tiene superior
+d = pd.concat([gente(2025, 4), gente(2026, 6).query("mes % 2 or P3042 == 3")], ignore_index=True)
+k = ["anio", "area", "mujer", "edad", "mes"]
+assert np.allclose(reponderar(d).groupby(k)["fex"].sum(), d.groupby(k)["fex"].sum())
 
 # 6. Las reglas por año de funciones.leer, con filas inventadas en lugar de la GEIH: ningún assert de la corrida
 # completa falla si una se rompe (las bandas y los estados siguen sumando 1)
