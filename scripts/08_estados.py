@@ -131,8 +131,8 @@ def main():
     faro = pd.concat([faro, pd.DataFrame(m02.resumir(r, m02.NORMALES, m02.WBAR, "2026_cf",
                                                      "cuenta propia, deflactor: percentil 90 del salario formal"))],
                      ignore_index=True)
-    n = m02.tramos(cp[2025], precios[2026] / precios[2025], m02.SMLV[2026]).query("grupo == 'todos'")
-    faro["bajo_nuevo_minimo_2025"] = n.loc[n["tramo"] < 1, "empleos"].sum() / n["empleos"].sum()
+    n = m02.tramos(cp[2025], precios[2026] / precios[2025], m02.SMLV[2026])
+    faro["bajo_nuevo_minimo_2025"] = faro["grupo"].map(n[n["tramo"] < 1].groupby("grupo")["empleos"].sum() / n.groupby("grupo")["empleos"].sum())
     # el empleo total de los cuenta propia es la fila de los estados
     assert np.isclose(faro.query("grupo == 'todos'")["total_asalariados_pp"].iloc[0], e23["cuenta_propia"])
 
