@@ -134,14 +134,11 @@ def figura_lineas(tx: dict, t: pd.DataFrame, series: dict, y: str, leyenda: str,
 
 
 def redondeo():
-    """Cifra del texto: asalariados que reportan exactamente el mínimo o 1.750.000 (redondeo por debajo), febrero–septiembre."""
-    filas = []
-    for a, valores in ((2025, (SMLV[2025], 1_400_000)), (2026, (SMLV[2026], 1_750_000))):
-        d = cargar(a)
-        d = d[d["mes"].isin(MESES) & d["salario"].notna() & b(d["asalariado"])]
-        for v in valores:
-            filas.append({"anio": a, "salario_reportado": v, "pct_asalariados": d.loc[d["salario"] == v, "fex"].sum() / d["fex"].sum()})
-    pd.DataFrame(filas).to_csv(SALIDA / "m2_redondeo_minimo.csv", index=False)
+    """Cifra del texto: asalariados que reportan exactamente el mínimo o 1.750.000 (redondeo por debajo), febrero–septiembre de 2026."""
+    d = cargar(2026)
+    d = d[d["mes"].isin(MESES) & d["salario"].notna() & b(d["asalariado"])]
+    pd.DataFrame([{"salario_reportado": v, "pct_asalariados": d.loc[d["salario"] == v, "fex"].sum() / d["fex"].sum()}
+                  for v in (SMLV[2026], 1_750_000)]).to_csv(SALIDA / "m2_redondeo_minimo.csv", index=False)
 
 
 if __name__ == "__main__":
