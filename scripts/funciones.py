@@ -100,8 +100,9 @@ def leer(a: int, zona: str = "23_ciudades", extra: tuple = ()) -> pd.DataFrame:
     assert {"P6430", "P6920", "P6500", "P6800", rama} <= set(x.columns), f"a {a} le faltan columnas de la GEIH"
     col = lambda v: pd.to_numeric(x[v], errors="coerce").astype(float) if v in x else pd.Series(np.nan, index=x.index)
     # En los montos, 98 y 99 son «no sabe» y «no informa», y 999.999.999 también es «no informa» (como en dane-data):
-    # en enero de 2022 hay 1.355 asalariados con salario de 98 o 99 pesos
-    monto = lambda v: col(v).mask(lambda s: s.isin([98, 99]) | (s >= 999_999_999))
+    # en enero de 2022 hay 1.355 asalariados de las 23 ciudades con salario de 98 o 99 pesos. Hasta 2021 algunos
+    # encuestadores llenaron con otros nueves: 27 de los 28 salarios de 9.999 de 2018 son de Valledupar
+    monto = lambda v: col(v).mask(lambda s: s.isin([98, 99, 999, 9_999, 99_999]) | (s >= 999_999_999))
     ocupado, desocupado = b(x["ocupado"].eq(1)), b(x["desocupado"].eq(1))
     # Un ocupado sin P6920 cuenta como informal: se tolera poco (el máximo, 0,56 %, es Putumayo en abril–mayo de 2017)
     assert col("P6920")[ocupado].isna().mean() < 0.01, f"en {a} ({zona}) falta P6920 a más del 1 % de los ocupados"

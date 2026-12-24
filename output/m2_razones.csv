@@ -39,492 +39,492 @@ m2_estados_diferencia.csv,diferencia,,,,,otros_ocupados,,,,,,,-0.003371357861432
 m2_estados_diferencia.csv,diferencia,,,,,desempleo,,,,,,,-0.0070633144510143,0.0098976514393756,0.7136354007087456
 m2_estados_diferencia.csv,diferencia,,,,,inactividad,,,,,,,0.0064098210479485,0.0250646695676367,0.25573132056066716
 m2_estados_diferencia.csv,diferencia,,,,,ocupados,,,,,,,0.000653493403066,0.0293391047859344,0.022273801734376517
-m2_faro_acumulacion.csv,efecto_pp,,,,,,asalariados informales,0.95,1.05,,,,0.00891241020607,0.0085105475047128,1.047219371154989
-m2_faro_acumulacion.csv,efecto_pp,,,,,,cuenta propia,0.95,1.05,,,,0.00715955320031,0.0244686965105515,0.29260051499770845
-m2_faro_acumulacion.csv,efecto_pp,,,,,,cuenta propia,0.0,0.5,,,,-0.0113308709932109,0.007944082610384,1.4263284445707936
-m2_faro_acumulacion.csv,efecto_pp,,,,,,cuenta propia,1.25,1.75,,,,0.0138626050866935,0.0113138668062812,1.2252756130200595
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,0.25,,,,,,,,0.014436073164418,0.0583286845744164,0.2474952636039699
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,0.25,,,,,,,,-0.0323867105996573,0.1108562616860556,0.2921504848447471
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,0.25,,,,,,,,0.0328304255392194,0.0645063864326489,0.5089484523132859
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,0.5,,,,,,,,0.0917653615218291,0.0837663515168249,1.0954919231906328
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,0.5,,,,,,,,0.0755621085483291,0.1052525323110499,0.7179124994828864
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,0.5,,,,,,,,0.0983785292779497,0.0791077557246193,1.2436015707538661
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,0.75,,,,,,,,0.131612344928932,0.0467046812781992,2.8179690199570206
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,0.75,,,,,,,,0.1283409577350576,0.0828291541587384,1.5494659946556721
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,0.75,,,,,,,,0.1299065170782938,0.0577015916073215,2.2513506726530315
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,1.0,,,,,,,,0.1040347549586794,0.0897265372384768,1.1594647264963984
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,1.0,,,,,,,,0.092380822514854,0.0996773099266554,0.9267989132414357
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,1.0,,,,,,,,0.1084701573347883,0.0848340422593959,1.278615924054645
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,1.25,,,,,,,,0.0757896992809313,0.0477320682494048,1.5878151117383514
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,1.25,,,,,,,,0.0461297310937782,0.0583082146618997,0.7911360579510373
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,1.25,,,,,,,,0.0932335879803583,0.0628942009601238,1.4823876694048517
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,1.5,,,,,,,,0.0844351330056589,0.0906321374998807,0.9316246459019026
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,1.5,,,,,,,,0.047248863016575,0.0945756091041108,0.49958824969937515
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,1.5,,,,,,,,0.1055710092803018,0.0863918169362442,1.2220024190278524
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,2.0,,,,,,,,0.1268972196378321,0.0495582032082661,2.5605694198506814
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,2.0,,,,,,,,0.1061207524643584,0.0426006897739798,2.4910571407971944
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,2.0,,,,,,,,0.1281350289316794,0.0645578559570992,1.9848092386591851
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,3.0,,,,,,,,0.1212065515928921,0.0469921403586297,2.57929412595129
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,3.0,,,,,,,,0.1062226252701717,0.0580429830133427,1.8300683348020492
-m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,3.0,,,,,,,,0.1156876844848788,0.062160215386363,1.8611210364348079
-m2_faro_cuenta_propia.csv,efecto_salarial,"cuenta propia, deflactor: percentil 90 del salario formal",,todos,0.75,,,,,,,,0.078774174631167,0.0670760387853913,1.1744011133872065
-m2_faro_cuenta_propia.csv,efecto_salarial,"cuenta propia, deflactor: percentil 90 del salario formal",,formal,0.75,,,,,,,,0.084965348805695,0.0761966459632233,1.1150799058360648
-m2_faro_cuenta_propia.csv,efecto_salarial,"cuenta propia, deflactor: percentil 90 del salario formal",,informal,0.75,,,,,,,,0.0704074316444143,0.073641416908806,0.9560846952687438
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,0.25,,,,,,,,-0.0344430809212629,0.0671094296809259,0.5132375745856241
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,0.25,,,,,,,,-0.0364236076289172,0.1857690316584764,0.19606931954018847
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,0.25,,,,,,,,-0.0342895951450154,0.06813510879125415,0.5032588301879519
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,0.5,,,,,,,,-0.0344430809212629,0.0671094296809259,0.5132375745856241
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,0.5,,,,,,,,-0.0364236076289172,0.1857690316584764,0.19606931954018847
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,0.5,,,,,,,,-0.0342895951450154,0.06813510879125415,0.5032588301879519
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,0.75,,,,,,,,-0.0344430809212629,0.0671094296809259,0.5132375745856241
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,0.75,,,,,,,,-0.0364236076289172,0.1857690316584764,0.19606931954018847
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,0.75,,,,,,,,-0.0342895951450154,0.06813510879125415,0.5032588301879519
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,1.0,,,,,,,,-0.0344430809212629,0.0671094296809259,0.5132375745856241
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,1.0,,,,,,,,-0.0364236076289172,0.1857690316584764,0.19606931954018847
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,1.0,,,,,,,,-0.0342895951450154,0.06813510879125415,0.5032588301879519
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,1.25,,,,,,,,-0.0344430809212629,0.0671094296809259,0.5132375745856241
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,1.25,,,,,,,,-0.0364236076289172,0.1857690316584764,0.19606931954018847
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,1.25,,,,,,,,-0.0342895951450154,0.06813510879125415,0.5032588301879519
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,1.5,,,,,,,,-0.0344430809212629,0.0671094296809259,0.5132375745856241
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,1.5,,,,,,,,-0.0364236076289172,0.1857690316584764,0.19606931954018847
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,1.5,,,,,,,,-0.0342895951450154,0.06813510879125415,0.5032588301879519
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,2.0,,,,,,,,-0.0344430809212629,0.0671094296809259,0.5132375745856241
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,2.0,,,,,,,,-0.0364236076289172,0.1857690316584764,0.19606931954018847
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,2.0,,,,,,,,-0.0342895951450154,0.06813510879125415,0.5032588301879519
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,3.0,,,,,,,,-0.0344430809212629,0.0671094296809259,0.5132375745856241
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,3.0,,,,,,,,-0.0364236076289172,0.1857690316584764,0.19606931954018847
-m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,3.0,,,,,,,,-0.0342895951450154,0.06813510879125415,0.5032588301879519
-m2_faro_cuenta_propia.csv,empleo_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,todos,0.75,,,,,,,,-0.035763862812102,0.06968286147205205,0.5132375745856237
-m2_faro_cuenta_propia.csv,empleo_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,formal,0.75,,,,,,,,-0.040043864200922,0.2042331982118925,0.1960693195401875
-m2_faro_cuenta_propia.csv,empleo_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,informal,0.75,,,,,,,,-0.0353809952219718,0.0703037743197826,0.5032588301879553
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,0.25,,,,,,,,-0.1246264730787842,0.0777618717423158,1.6026681236759122
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,0.25,,,,,,,,-0.3468748017867083,0.21817231362641082,1.5899121021408897
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,0.25,,,,,,,,-0.0984327394310376,0.07275545910958314,1.3529258235149026
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,0.5,,,,,,,,-0.0625004787494211,0.1216986640403541,0.5135675008617725
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,0.5,,,,,,,,-0.1536117396934654,0.2698768424669376,0.5691919999111604
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,0.5,,,,,,,,-0.051282106350454,0.11618340967675306,0.4413892352886847
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,0.75,,,,,,,,-0.0324883795287261,0.05178708619807805,0.6273451918971226
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,0.75,,,,,,,,-0.0406783846076577,0.27755600815582643,0.14655919314425325
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,0.75,,,,,,,,-0.0308799394576217,0.05242442203899145,0.5890372894269447
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,1.0,,,,,,,,-0.0501656669770111,0.0588856865328092,0.8519161434767414
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,1.0,,,,,,,,-0.1162196107037365,0.17389423022283262,0.6683350595060552
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,1.0,,,,,,,,-0.0420637903214254,0.0580193644684181,0.7249957097396704
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,1.25,,,,,,,,-0.0680595572687415,0.0922082227562888,0.7381072450406782
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,1.25,,,,,,,,-0.2199689655130111,0.250930738033364,0.8766122765070088
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,1.25,,,,,,,,-0.0502127707855017,0.0870793572338742,0.5766323085119047
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,1.5,,,,,,,,-0.0581619300381631,0.06913171168998335,0.8413205548704837
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,1.5,,,,,,,,-0.1913019906194252,0.16529212551294414,1.1573569522792797
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,1.5,,,,,,,,-0.0425605670324331,0.0672399365303472,0.6329656039045243
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,2.0,,,,,,,,-0.0355641457274254,0.07182965313328896,0.4951178820456178
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,2.0,,,,,,,,-0.0393782186720116,0.2878808902585259,0.13678649748737662
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,2.0,,,,,,,,-0.0348093641691999,0.06963413066303095,0.4998894053499017
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,3.0,,,,,,,,-0.0360342196680049,0.0713783102797377,0.504834305082086
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,3.0,,,,,,,,-0.0236982578731307,0.16550921252404727,0.14318392016811463
-m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,3.0,,,,,,,,-0.0373096560970433,0.06930009721228095,0.5383781206360488
-m2_faro_cuenta_propia.csv,ventana_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,todos,0.75,,,,,,,,-0.0330816151129099,0.0517972017552314,0.6386757197664396
-m2_faro_cuenta_propia.csv,ventana_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,formal,0.75,,,,,,,,0.0022056596575206,0.27219469888108705,0.008103242519370961
-m2_faro_cuenta_propia.csv,ventana_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,informal,0.75,,,,,,,,-0.0361292509880376,0.0451518386264287,0.8001723094148836
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,0.0,,-0.0057492460177184,0.0044469556535351,1.2928498653113498
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,0.25,,-0.0055816249754925,0.0057303757619273,0.9740417046604338
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,0.5,,-0.0042013263498192,0.0166711474007065,0.25201182911028386
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,0.75,,-0.0024207266484591,0.0221902241131393,0.10908977918009113
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,1.0,,-0.0007977090319735,0.0231741701873499,0.034422334242153185
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,1.25,,0.0093471450496012,0.014306175010751,0.6533643718587868
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,1.5,,0.0045154600370923,0.0105185223317929,0.429286538038146
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,1.75,,-0.0026596301861444,0.0076250713878794,0.3488006932462394
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,2.0,,-0.0026922190922488,0.007155640587143,0.3762373276665242
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,2.25,,0.0014891440912902,0.0067976756473962,0.21906665874247852
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,2.5,,9.289639202551956e-05,0.0062559875975855,0.01484919696154336
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,2.75,,0.0033070454524825,0.0060372123986449,0.5477768933928501
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.0,,-0.0022239256743647,0.0050701120276978,0.43863442508084466
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.25,,0.0025546827415725,0.0041800097747503,0.611166690806389
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.5,,-0.0017085645112798,0.0043007390057142,0.39727230808698377
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.75,,0.0013070826314704,0.003481016748442,0.3754887511114135
-m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,4.0,,0.0002393942313581,0.0033691224047309,0.07105536771888851
-m2_grupos.csv,efecto_salarial,15 a 24 años,,todos,0.75,,,,,,,,0.1081000019132482,0.020398188873198,5.299490194214504
-m2_grupos.csv,efecto_salarial,15 a 24 años,,formal,0.75,,,,,,,,0.1259105113410246,0.0294896239775379,4.269654690644072
-m2_grupos.csv,efecto_salarial,15 a 24 años,,informal,0.75,,,,,,,,0.0880786149926839,0.0301520262439828,2.921150780381171
-m2_grupos.csv,efecto_salarial,25 años o más,,todos,0.75,,,,,,,,0.1176324372614313,0.0223854140861136,5.25486983662288
-m2_grupos.csv,efecto_salarial,25 años o más,,formal,0.75,,,,,,,,0.1212179584061756,0.0244282223580603,4.962209555382514
-m2_grupos.csv,efecto_salarial,25 años o más,,informal,0.75,,,,,,,,0.1332093370873769,0.0356080583348712,3.7409885098094255
-m2_grupos.csv,efecto_salarial,secundaria o menos,,todos,0.75,,,,,,,,0.1285384429534671,0.0317870276248592,4.043738989075625
-m2_grupos.csv,efecto_salarial,secundaria o menos,,formal,0.75,,,,,,,,0.1391515759775105,0.0355534282318893,3.9138722451721226
-m2_grupos.csv,efecto_salarial,secundaria o menos,,informal,0.75,,,,,,,,0.124225705941146,0.0357460548235115,3.4752284288289674
-m2_grupos.csv,efecto_salarial,educación superior,,todos,0.75,,,,,,,,0.1090898454462377,0.0228663399908172,4.77076110518984
-m2_grupos.csv,efecto_salarial,educación superior,,formal,0.75,,,,,,,,0.1081502751697917,0.0181121908087783,5.971131615805158
-m2_grupos.csv,efecto_salarial,educación superior,,informal,0.75,,,,,,,,0.1260052098346962,0.0477154452962293,2.6407635735645902
-m2_grupos.csv,efecto_salarial,hasta 10 trabajadores,,todos,0.75,,,,,,,,0.1289528066523041,0.0253355465589312,5.089797701910879
-m2_grupos.csv,efecto_salarial,hasta 10 trabajadores,,formal,0.75,,,,,,,,0.1534084504410011,0.0335427012292819,4.57352702134435
-m2_grupos.csv,efecto_salarial,hasta 10 trabajadores,,informal,0.75,,,,,,,,0.126781803116202,0.0306646931589349,4.134455298772851
-m2_grupos.csv,efecto_salarial,más de 10 trabajadores,,todos,0.75,,,,,,,,0.1137260624307287,0.0244833607329379,4.645034792046788
-m2_grupos.csv,efecto_salarial,más de 10 trabajadores,,formal,0.75,,,,,,,,0.1150935267591552,0.0232645942487084,4.947153839381701
-m2_grupos.csv,efecto_salarial,más de 10 trabajadores,,informal,0.75,,,,,,,,0.1119768252014393,0.0429813413558426,2.605242685992114
-m2_grupos.csv,efecto_salarial,mordida baja sin Bogotá,,todos,0.75,,,,,,,,0.1063911129922028,0.0383238310110818,2.776108499211327
-m2_grupos.csv,efecto_salarial,mordida baja sin Bogotá,,formal,0.75,,,,,,,,0.1167038317341647,0.0433689559137416,2.6909532239208622
-m2_grupos.csv,efecto_salarial,mordida baja sin Bogotá,,informal,0.75,,,,,,,,0.1198179850821721,0.0712258579750462,1.6822259287371453
-m2_grupos.csv,efecto_salarial,mordida alta,,todos,0.75,,,,,,,,0.115903217126323,0.0260824103823205,4.44373105964493
-m2_grupos.csv,efecto_salarial,mordida alta,,formal,0.75,,,,,,,,0.1321141482915837,0.0266880808223974,4.950305313101035
-m2_grupos.csv,efecto_salarial,mordida alta,,informal,0.75,,,,,,,,0.1153387090409685,0.0331663242750376,3.4775849166914576
-m2_grupos.csv,empleo_pct,15 a 24 años,,todos,0.75,,,,,,,,0.0252736794559175,0.1119694735777033,0.2257193737575122
-m2_grupos.csv,empleo_pct,15 a 24 años,,formal,0.75,,,,,,,,-0.0131889695211318,0.153138560981336,0.08612441854366926
+m2_faro_acumulacion.csv,efecto_pp,,,,,,asalariados informales,0.95,1.05,,,,0.0089124659734638,0.0085109867201696,1.0471718810631867
+m2_faro_acumulacion.csv,efecto_pp,,,,,,cuenta propia,0.95,1.05,,,,0.0071595748320736,0.0244736874392244,0.2925417287383848
+m2_faro_acumulacion.csv,efecto_pp,,,,,,cuenta propia,0.0,0.5,,,,-0.0113300386708271,0.0078568648817874,1.442055939779579
+m2_faro_acumulacion.csv,efecto_pp,,,,,,cuenta propia,1.25,1.75,,,,0.0138627372055998,0.0113349116573053,1.2230123731635196
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,0.25,,,,,,,,0.0144334300556036,0.0584729552899073,0.24683941463268022
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,0.25,,,,,,,,-0.032312771752311,0.1091432355021534,0.29605840072125655
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,0.25,,,,,,,,0.0328249224466831,0.0645968411746996,0.5081505821300053
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,0.5,,,,,,,,0.0917544137345239,0.0837368943049539,1.095746558265843
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,0.5,,,,,,,,0.0755581742686136,0.1053288102806167,0.7173552427613274
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,0.5,,,,,,,,0.098368102608784,0.0790697808882675,1.2440669684893488
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,0.75,,,,,,,,0.1316041824339691,0.046843678895052,2.809433108975354
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,0.75,,,,,,,,0.1283437673039887,0.0828322191430268,1.5494425796123714
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,0.75,,,,,,,,0.129898141010923,0.0576924540792805,2.251562064467184
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,1.0,,,,,,,,0.104023652820991,0.0903981369087596,1.150727839955196
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,1.0,,,,,,,,0.0923576268188251,0.1025373445482873,0.9007218513966068
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,1.0,,,,,,,,0.1084606887213596,0.0852215032612585,1.2726915692728171
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,1.25,,,,,,,,0.0757822517832213,0.0478631380976506,1.5833113915057135
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,1.25,,,,,,,,0.046131043121837,0.0583664435197088,0.7903692659680347
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,1.25,,,,,,,,0.0932255332695806,0.0628854140029118,1.4824667174054695
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,1.5,,,,,,,,0.0844245753575668,0.0912765699981984,0.924931506072513
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,1.5,,,,,,,,0.0472289056630561,0.0970380221217009,0.4867051556741711
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,1.5,,,,,,,,0.1055619478778707,0.0867689445451467,1.2165867457676152
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,2.0,,,,,,,,0.1268887087032107,0.0501745029882078,2.5289479944232345
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,2.0,,,,,,,,0.106116684666406,0.0447958576900728,2.368895030442123
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,2.0,,,,,,,,0.1281261158983766,0.0645481326480416,1.9849701399884567
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,todos,3.0,,,,,,,,0.1211992719085369,0.0469841988847877,2.579575150482733
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,formal,3.0,,,,,,,,0.1062166712094964,0.0593638371621958,1.7892487461564819
+m2_faro_cuenta_propia.csv,efecto_salarial,cuenta propia,,informal,3.0,,,,,,,,0.1156797830254355,0.0621515956124249,1.861252022342442
+m2_faro_cuenta_propia.csv,efecto_salarial,"cuenta propia, deflactor: percentil 90 del salario formal",,todos,0.75,,,,,,,,0.0787783770521411,0.0672029423981584,1.1722459499675106
+m2_faro_cuenta_propia.csv,efecto_salarial,"cuenta propia, deflactor: percentil 90 del salario formal",,formal,0.75,,,,,,,,0.0849693891994891,0.076201053665544,1.1150684290066437
+m2_faro_cuenta_propia.csv,efecto_salarial,"cuenta propia, deflactor: percentil 90 del salario formal",,informal,0.75,,,,,,,,0.0704183994349681,0.0737095493952132,0.9553497479329479
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,0.25,,,,,,,,-0.034443080921263,0.06710942968092651,0.5132375745856209
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,0.25,,,,,,,,-0.036423607628917,0.18576903165847658,0.19606931954018722
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,0.25,,,,,,,,-0.0342895951450155,0.06813510879125435,0.5032588301879518
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,0.5,,,,,,,,-0.034443080921263,0.06710942968092651,0.5132375745856209
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,0.5,,,,,,,,-0.036423607628917,0.18576903165847658,0.19606931954018722
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,0.5,,,,,,,,-0.0342895951450155,0.06813510879125435,0.5032588301879518
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,0.75,,,,,,,,-0.034443080921263,0.06710942968092651,0.5132375745856209
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,0.75,,,,,,,,-0.036423607628917,0.18576903165847658,0.19606931954018722
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,0.75,,,,,,,,-0.0342895951450155,0.06813510879125435,0.5032588301879518
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,1.0,,,,,,,,-0.034443080921263,0.06710942968092651,0.5132375745856209
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,1.0,,,,,,,,-0.036423607628917,0.18576903165847658,0.19606931954018722
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,1.0,,,,,,,,-0.0342895951450155,0.06813510879125435,0.5032588301879518
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,1.25,,,,,,,,-0.034443080921263,0.06710942968092651,0.5132375745856209
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,1.25,,,,,,,,-0.036423607628917,0.18576903165847658,0.19606931954018722
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,1.25,,,,,,,,-0.0342895951450155,0.06813510879125435,0.5032588301879518
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,1.5,,,,,,,,-0.034443080921263,0.06710942968092651,0.5132375745856209
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,1.5,,,,,,,,-0.036423607628917,0.18576903165847658,0.19606931954018722
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,1.5,,,,,,,,-0.0342895951450155,0.06813510879125435,0.5032588301879518
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,2.0,,,,,,,,-0.034443080921263,0.06710942968092651,0.5132375745856209
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,2.0,,,,,,,,-0.036423607628917,0.18576903165847658,0.19606931954018722
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,2.0,,,,,,,,-0.0342895951450155,0.06813510879125435,0.5032588301879518
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,todos,3.0,,,,,,,,-0.034443080921263,0.06710942968092651,0.5132375745856209
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,formal,3.0,,,,,,,,-0.036423607628917,0.18576903165847658,0.19606931954018722
+m2_faro_cuenta_propia.csv,empleo_pct,cuenta propia,,informal,3.0,,,,,,,,-0.0342895951450155,0.06813510879125435,0.5032588301879518
+m2_faro_cuenta_propia.csv,empleo_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,todos,0.75,,,,,,,,-0.0357638628121019,0.06968286147205265,0.5132375745856179
+m2_faro_cuenta_propia.csv,empleo_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,formal,0.75,,,,,,,,-0.040043864200922,0.20423319821189265,0.19606931954018736
+m2_faro_cuenta_propia.csv,empleo_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,informal,0.75,,,,,,,,-0.0353809952219719,0.0703037743197828,0.5032588301879553
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,0.25,,,,,,,,-0.1246256537868323,0.07805536185978251,1.5966315550584207
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,0.25,,,,,,,,-0.3468832063059086,0.22022152801231995,1.5751557508333278
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,0.25,,,,,,,,-0.0984314972073246,0.0729665665730448,1.3489945029657873
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,0.5,,,,,,,,-0.0624985301117819,0.1217058874453844,0.5135210089144469
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,0.5,,,,,,,,-0.153608777512176,0.2716253436184707,0.5655171033227936
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,0.5,,,,,,,,-0.0512810014182441,0.1161905253490242,0.4413526943285722
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,0.75,,,,,,,,-0.0324866821057108,0.05179192082605125,0.6272538571183877
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,0.75,,,,,,,,-0.0406746668506928,0.27905638167368985,0.14575788092262687
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,0.75,,,,,,,,-0.03087908826128,0.0524288349621855,0.5889714750204094
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,1.0,,,,,,,,-0.0501645565561457,0.05888920892301825,0.8518463309928703
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,1.0,,,,,,,,-0.1162175857887815,0.17520819506366675,0.6633113579336322
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,1.0,,,,,,,,-0.0420633491523171,0.05802230407388595,0.7249513755736653
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,1.25,,,,,,,,-0.0680586734721527,0.09221184161866536,0.7380686935372559
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,1.25,,,,,,,,-0.2199674315427234,0.25212593159763813,0.8724506445999545
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,1.25,,,,,,,,-0.0502124753953938,0.08708229416918305,0.5766094689448724
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,1.5,,,,,,,,-0.0581609854417309,0.06913472405213415,0.8412702334339541
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,1.5,,,,,,,,-0.1913018159567046,0.16632188063844444,1.150190313038621
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,1.5,,,,,,,,-0.0425601609185968,0.06724229118937675,0.6329373994519785
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,2.0,,,,,,,,-0.0355636171285524,0.07183166660275485,0.4950966448436612
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,2.0,,,,,,,,-0.0393776167066898,0.28873635085311095,0.13637914516250987
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,2.0,,,,,,,,-0.0348092421642017,0.06963548657792284,0.4998779196473308
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,todos,3.0,,,,,,,,-0.0360339097024044,0.0713795190178204,0.5048214137364568
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,formal,3.0,,,,,,,,-0.0236974065985135,0.1655101411872661,0.14317797343729602
+m2_faro_cuenta_propia.csv,ventana_pct,cuenta propia,,informal,3.0,,,,,,,,-0.0373096144889681,0.06930077445872325,0.5383722589015273
+m2_faro_cuenta_propia.csv,ventana_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,todos,0.75,,,,,,,,-0.0330811371645076,0.05182170297508845,0.6383645319492925
+m2_faro_cuenta_propia.csv,ventana_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,formal,0.75,,,,,,,,0.002211687109295,0.2738463157823171,0.008076380735584152
+m2_faro_cuenta_propia.csv,ventana_pct,"cuenta propia, deflactor: percentil 90 del salario formal",,informal,0.75,,,,,,,,-0.0361298209246876,0.04516946814777675,0.7998726220659721
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,0.0,,-0.0057483376663351,0.004433042255077,1.2967026560037276
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,0.25,,-0.005581701004492,0.0057508673584628,0.970584201751435
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,0.5,,-0.0042014690183905,0.0166708427444199,0.25202499254555233
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,0.75,,-0.0024205328302858,0.022216300701087,0.10895300990265082
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,1.0,,-0.0007984692376713,0.0231674920683318,0.034465070078204395
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,1.25,,0.0093473149649171,0.0143216533111041,0.6526701046219144
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,1.5,,0.0045154222406827,0.0105188817344211,0.4292682772453667
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,1.75,,-0.0026597185033505,0.0076251677339223,0.348807868385391
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,2.0,,-0.0026922531889262,0.0071558977911858,0.37622856942455973
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,2.25,,0.0014891532389096,0.0068034111408452,0.21888332309791877
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,2.5,,9.283588347038504e-05,0.0062566474283571,0.014837959871228084
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,2.75,,0.0033070433722683,0.0060377904200205,0.5477241080284254
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.0,,-0.0022239477394774,0.0050714330092316,0.43852452264066527
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.25,,0.0025547118851334,0.0041809475525725,0.61103657795504
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.5,,-0.0017085838074832,0.0043007669659304,0.39727421202268653
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,3.75,,0.001307061954832,0.003481128770975,0.3754707282678072
+m2_faro_cuenta_propia_perfil.csv,cambio_2026,,,,,,,,,,4.0,,0.0002393475955906,0.0033765392271723,0.07088547755183133
+m2_grupos.csv,efecto_salarial,15 a 24 años,,todos,0.75,,,,,,,,0.1081027340889499,0.0204228685504939,5.293219893262035
+m2_grupos.csv,efecto_salarial,15 a 24 años,,formal,0.75,,,,,,,,0.1259128121406779,0.029492133940796,4.269369330596478
+m2_grupos.csv,efecto_salarial,15 a 24 años,,informal,0.75,,,,,,,,0.0880814057626426,0.0302116472819145,2.915478422633727
+m2_grupos.csv,efecto_salarial,25 años o más,,todos,0.75,,,,,,,,0.11763282242765,0.0223858342674431,5.25478840870048
+m2_grupos.csv,efecto_salarial,25 años o más,,formal,0.75,,,,,,,,0.1212189034627277,0.0244292533288445,4.962038824150231
+m2_grupos.csv,efecto_salarial,25 años o más,,informal,0.75,,,,,,,,0.1332103869175321,0.0356092036041314,3.7408976734901467
+m2_grupos.csv,efecto_salarial,secundaria o menos,,todos,0.75,,,,,,,,0.1285394945183543,0.0317881747865543,4.043626140269106
+m2_grupos.csv,efecto_salarial,secundaria o menos,,formal,0.75,,,,,,,,0.1391518292806128,0.0355537045625463,3.9138489502779104
+m2_grupos.csv,efecto_salarial,secundaria o menos,,informal,0.75,,,,,,,,0.1242276825949139,0.0357482111730766,3.4750740951333174
+m2_grupos.csv,efecto_salarial,educación superior,,todos,0.75,,,,,,,,0.1090898118558717,0.0220428720361026,4.948983584226253
+m2_grupos.csv,efecto_salarial,educación superior,,formal,0.75,,,,,,,,0.1081499099413189,0.018111792377717,5.971242806116533
+m2_grupos.csv,efecto_salarial,educación superior,,informal,0.75,,,,,,,,0.1260055024803784,0.0477151260463942,2.6407873754301976
+m2_grupos.csv,efecto_salarial,hasta 10 trabajadores,,todos,0.75,,,,,,,,0.1289540938544137,0.0253369507794143,5.089566419301962
+m2_grupos.csv,efecto_salarial,hasta 10 trabajadores,,formal,0.75,,,,,,,,0.1534090197942149,0.0335433223418787,4.573459308253565
+m2_grupos.csv,efecto_salarial,hasta 10 trabajadores,,informal,0.75,,,,,,,,0.1267833841747321,0.0306664179500587,4.134274318611425
+m2_grupos.csv,efecto_salarial,más de 10 trabajadores,,todos,0.75,,,,,,,,0.1137271666264821,0.0244845653101235,4.644851365993414
+m2_grupos.csv,efecto_salarial,más de 10 trabajadores,,formal,0.75,,,,,,,,0.1150945565244194,0.0232657176289966,4.946959228155267
+m2_grupos.csv,efecto_salarial,más de 10 trabajadores,,informal,0.75,,,,,,,,0.1119786985991506,0.0429833850624367,2.6051624002272704
+m2_grupos.csv,efecto_salarial,mordida baja sin Bogotá,,todos,0.75,,,,,,,,0.1063957682508595,0.0383289094750709,2.7758621288210468
+m2_grupos.csv,efecto_salarial,mordida baja sin Bogotá,,formal,0.75,,,,,,,,0.1167064835714165,0.0433718488271071,2.690834878555506
+m2_grupos.csv,efecto_salarial,mordida baja sin Bogotá,,informal,0.75,,,,,,,,0.1198253758238114,0.0712339206022891,1.6821392787407636
+m2_grupos.csv,efecto_salarial,mordida alta,,todos,0.75,,,,,,,,0.1159030766344911,0.0260822571185038,4.443751785280301
+m2_grupos.csv,efecto_salarial,mordida alta,,formal,0.75,,,,,,,,0.1321139488947018,0.0266878632985263,4.950338189944082
+m2_grupos.csv,efecto_salarial,mordida alta,,informal,0.75,,,,,,,,0.1153386561544049,0.0331662665806046,3.4775893715409665
+m2_grupos.csv,empleo_pct,15 a 24 años,,todos,0.75,,,,,,,,0.0252736794559176,0.1119694735777029,0.2257193737575139
+m2_grupos.csv,empleo_pct,15 a 24 años,,formal,0.75,,,,,,,,-0.013188969521132,0.1531385609813359,0.08612441854367062
 m2_grupos.csv,empleo_pct,15 a 24 años,,informal,0.75,,,,,,,,0.0735409624313024,0.13965830472229815,0.5265777969848197
-m2_grupos.csv,empleo_pct,25 años o más,,todos,0.75,,,,,,,,-0.0193623577831589,0.041089657369020746,0.47122217664820465
-m2_grupos.csv,empleo_pct,25 años o más,,formal,0.75,,,,,,,,-0.0506590758387566,0.0613190557800029,0.8261555106215009
-m2_grupos.csv,empleo_pct,25 años o más,,informal,0.75,,,,,,,,0.0446712805535165,0.0661635078760002,0.6751649358924079
+m2_grupos.csv,empleo_pct,25 años o más,,todos,0.75,,,,,,,,-0.0193623577831587,0.04108965736902015,0.4712221766482067
+m2_grupos.csv,empleo_pct,25 años o más,,formal,0.75,,,,,,,,-0.0506590758387568,0.06131905578000265,0.8261555106215076
+m2_grupos.csv,empleo_pct,25 años o más,,informal,0.75,,,,,,,,0.0446712805535166,0.06616350787600014,0.67516493589241
 m2_grupos.csv,empleo_pct,secundaria o menos,,todos,0.75,,,,,,,,0.0222034203275909,0.0428727496928793,0.5178912126384712
-m2_grupos.csv,empleo_pct,secundaria o menos,,formal,0.75,,,,,,,,-0.0027720286292638,0.0625862453140686,0.04429133934066952
-m2_grupos.csv,empleo_pct,secundaria o menos,,informal,0.75,,,,,,,,0.0592861809308492,0.07267355142352375,0.8157875839222963
-m2_grupos.csv,empleo_pct,educación superior,,todos,0.75,,,,,,,,-0.071261823556854,0.0998708633767121,0.7135396766127371
-m2_grupos.csv,empleo_pct,educación superior,,formal,0.75,,,,,,,,-0.0868910664564207,0.11786140154799055,0.7372308942129844
-m2_grupos.csv,empleo_pct,educación superior,,informal,0.75,,,,,,,,-0.0166815741956618,0.20712388064932524,0.08053911573772043
-m2_grupos.csv,empleo_pct,hasta 10 trabajadores,,todos,0.75,,,,,,,,0.0130873094558581,0.07191544369402925,0.1819819051876985
-m2_grupos.csv,empleo_pct,hasta 10 trabajadores,,formal,0.75,,,,,,,,-0.0779363509451781,0.1088201428043826,0.7161941616386053
-m2_grupos.csv,empleo_pct,hasta 10 trabajadores,,informal,0.75,,,,,,,,0.0542507364819652,0.0805712620859279,0.6733261348706155
-m2_grupos.csv,empleo_pct,más de 10 trabajadores,,todos,0.75,,,,,,,,-0.0295940452403468,0.065340674105033,0.45291919077503456
-m2_grupos.csv,empleo_pct,más de 10 trabajadores,,formal,0.75,,,,,,,,-0.0347488465347112,0.061360213284190904,0.5663090897968576
-m2_grupos.csv,empleo_pct,más de 10 trabajadores,,informal,0.75,,,,,,,,0.0326195167298206,0.21485630326184318,0.15182015251406206
-m2_grupos.csv,empleo_pct,mordida baja sin Bogotá,,todos,0.75,,,,,,,,-0.020242513814673,0.0775574696407275,0.26100018358570987
-m2_grupos.csv,empleo_pct,mordida baja sin Bogotá,,formal,0.75,,,,,,,,-0.0749409978735273,0.10233070850411635,0.7323412391942222
-m2_grupos.csv,empleo_pct,mordida baja sin Bogotá,,informal,0.75,,,,,,,,0.0870927488563472,0.12736097272198177,0.6838260339489028
-m2_grupos.csv,empleo_pct,mordida alta,,todos,0.75,,,,,,,,-0.0074887524336337,0.0407900068625188,0.18359282112587674
-m2_grupos.csv,empleo_pct,mordida alta,,formal,0.75,,,,,,,,-0.0611450618529676,0.0535615832073746,1.1415842884298624
-m2_grupos.csv,empleo_pct,mordida alta,,informal,0.75,,,,,,,,0.0820715478487822,0.07817561422027974,1.0498356638110278
-m2_grupos.csv,ventana_pct,15 a 24 años,,todos,0.75,,,,,,,,0.0354127165206908,0.12390280229625861,0.28581045678060607
-m2_grupos.csv,ventana_pct,15 a 24 años,,formal,0.75,,,,,,,,0.0049858168458406,0.13390375529570725,0.0372343317394657
-m2_grupos.csv,ventana_pct,15 a 24 años,,informal,0.75,,,,,,,,0.0737462861851818,0.14906313347228461,0.4947318929055888
-m2_grupos.csv,ventana_pct,25 años o más,,todos,0.75,,,,,,,,-0.0268042700635528,0.07096336115333875,0.37771984905892086
-m2_grupos.csv,ventana_pct,25 años o más,,formal,0.75,,,,,,,,-0.061027228046566,0.0836093884720367,0.7299087956728287
-m2_grupos.csv,ventana_pct,25 años o más,,informal,0.75,,,,,,,,0.044998085560299,0.0560901047272384,0.802246417244557
-m2_grupos.csv,ventana_pct,secundaria o menos,,todos,0.75,,,,,,,,0.0169208708641233,0.0562823601787132,0.3006425247696527
-m2_grupos.csv,ventana_pct,secundaria o menos,,formal,0.75,,,,,,,,-0.0147234152001935,0.06794035491107164,0.21671089618924194
-m2_grupos.csv,ventana_pct,secundaria o menos,,informal,0.75,,,,,,,,0.0639507975767937,0.0843422391828456,0.7582297813810079
-m2_grupos.csv,ventana_pct,educación superior,,todos,0.75,,,,,,,,-0.0892439370842254,0.1411451388482713,0.6322848793266708
-m2_grupos.csv,ventana_pct,educación superior,,formal,0.75,,,,,,,,-0.1027325945966274,0.1704237549738167,0.6028067778016678
-m2_grupos.csv,ventana_pct,educación superior,,informal,0.75,,,,,,,,-0.0373122913111501,0.17069728358726166,0.21858749317516699
-m2_grupos.csv,ventana_pct,hasta 10 trabajadores,,todos,0.75,,,,,,,,0.0164093319526168,0.0853189866184727,0.1923291942741378
-m2_grupos.csv,ventana_pct,hasta 10 trabajadores,,formal,0.75,,,,,,,,-0.0646713588679687,0.0907361607638997,0.7127407455143159
-m2_grupos.csv,ventana_pct,hasta 10 trabajadores,,informal,0.75,,,,,,,,0.0531134860885233,0.09130201528273289,0.5817339948526653
-m2_grupos.csv,ventana_pct,más de 10 trabajadores,,todos,0.75,,,,,,,,-0.0404804234732879,0.08631325545435639,0.468994284367996
-m2_grupos.csv,ventana_pct,más de 10 trabajadores,,formal,0.75,,,,,,,,-0.0473540740785409,0.09892713699893205,0.47867628150455926
-m2_grupos.csv,ventana_pct,más de 10 trabajadores,,informal,0.75,,,,,,,,0.0441377768401673,0.2336236616410144,0.1889268258623106
-m2_grupos.csv,ventana_pct,mordida baja sin Bogotá,,todos,0.75,,,,,,,,-0.0384312186389883,0.06057799742726895,0.6344088657788585
-m2_grupos.csv,ventana_pct,mordida baja sin Bogotá,,formal,0.75,,,,,,,,-0.0984425259090026,0.11374596266487236,0.8654595170031837
-m2_grupos.csv,ventana_pct,mordida baja sin Bogotá,,informal,0.75,,,,,,,,0.0795911904116544,0.1259508184004303,0.6319227728922997
-m2_grupos.csv,ventana_pct,mordida alta,,todos,0.75,,,,,,,,-0.0084269740527899,0.053578850589972096,0.15728172515830538
-m2_grupos.csv,ventana_pct,mordida alta,,formal,0.75,,,,,,,,-0.063334602520734,0.1048344728416166,0.6041390852073975
-m2_grupos.csv,ventana_pct,mordida alta,,informal,0.75,,,,,,,,0.0837726941960456,0.0723231204352256,1.158311390491987
-m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,todos,0.75,,,,,,,,0.1203363475501244,0.0213368437923656,5.639838240423411
-m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,formal,0.75,,,,,,,,0.1247790099626845,0.0250869612232772,4.973859083694321
-m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,informal,0.75,,,,,,,,0.125037056476988,0.0329894186002679,3.79021703874383
-m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,0.0098195009585264,0.05427512568748766,0.18092083314677876
-m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,0.005334115042909,0.07088446269082754,0.07525083552053552
-m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,0.0182978639460173,0.06162672783080445,0.2969144166838437
-m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,-0.033769547366,0.0814820494098294,0.41444155627639734
-m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,-0.0605542960102244,0.09201966241975025,0.6580582281861054
-m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,0.0180169429993456,0.07828246299091435,0.23015299098901232
-m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,todos,0.75,,,,,,,,0.1155729124281437,0.0213368437923656,5.416588955368184
-m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,formal,0.75,,,,,,,,0.1218068104037565,0.0250869612232772,4.855383213600887
-m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,informal,0.75,,,,,,,,0.123900178708066,0.0329894186002679,3.755755147108286
-m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles × estrato,,todos,0.75,,,,,,,,0.1157760870987323,0.0213368437923656,5.426111201140133
-m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles × estrato,,formal,0.75,,,,,,,,0.1216363512736126,0.0250869612232772,4.848588483516729
-m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles × estrato,,informal,0.75,,,,,,,,0.1225755673043913,0.0329894186002679,3.715602532728355
-m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles,,todos,0.75,,,,,,,,-0.0081627831606179,0.0542751256874876,0.1503963935084856
-m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles,,formal,0.75,,,,,,,,-0.034788906635201,0.07088446269082754,0.49078324522170197
-m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles,,informal,0.75,,,,,,,,0.0419058002617592,0.06162672783080445,0.6799939204432717
-m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles × estrato,,todos,0.75,,,,,,,,-0.0064995541980632,0.05427512568748765,0.11975198796382665
-m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles × estrato,,formal,0.75,,,,,,,,-0.0338813025177884,0.07088446269082754,0.47797925288037263
-m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles × estrato,,informal,0.75,,,,,,,,0.0449973611784648,0.061626727830804445,0.7301598310071662
-m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles,,todos,0.75,,,,,,,,-0.0301826301044262,0.0814820494098294,0.37042060580259767
-m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles,,formal,0.75,,,,,,,,-0.0677898650019221,0.09201966241975025,0.7366889121228977
-m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles,,informal,0.75,,,,,,,,0.0420295749089791,0.0782824629909143,0.5368964299687042
-m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles × estrato,,todos,0.75,,,,,,,,-0.0191027554981918,0.0814820494098294,0.2344412743242487
-m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles × estrato,,formal,0.75,,,,,,,,-0.0524376065878796,0.09201966241975025,0.569852194726427
-m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles × estrato,,informal,0.75,,,,,,,,0.0451824311020787,0.07828246299091435,0.5771718131469967
-m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación en 3 niveles),,todos,0.75,,,,,,,,0.1170769085967863,0.0234945061334783,4.983161081643616
-m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación en 3 niveles),,formal,0.75,,,,,,,,0.1224719367532137,0.0264858055956983,4.624059340415344
-m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación en 3 niveles),,informal,0.75,,,,,,,,0.1246357291991493,0.0338126612400127,3.686066834977775
-m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,todos,0.75,,,,,,,,0.1133603784733788,0.0324816979993842,3.4899769856713756
-m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,formal,0.75,,,,,,,,0.1263779283134919,0.034022291162775,3.7145625410368157
-m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,informal,0.75,,,,,,,,0.1183954105598762,0.041084753083905,2.881735964631067
-m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación detallada desde 2023),,todos,0.75,,,,,,,,0.1169550382723046,0.0229560289180192,5.094741720790457
-m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación detallada desde 2023),,formal,0.75,,,,,,,,0.1220559230976242,0.0263816113660984,4.626552995715484
-m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación detallada desde 2023),,informal,0.75,,,,,,,,0.1244300074138615,0.0344509747923516,3.611799322482044
-m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,todos,0.75,,,,,,,,0.1136127420973562,0.0312165258637975,3.6395062856470974
-m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,formal,0.75,,,,,,,,0.1260076001458994,0.0336395698951835,3.745814840633296
-m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,informal,0.75,,,,,,,,0.1182100893214698,0.0411219350799727,2.87462370366517
-m2_rev4_robustez.csv,efecto_salarial,sin agosto,,todos,0.75,,,,,,,,0.1203246383802248,0.0209601321086997,5.740643129357133
-m2_rev4_robustez.csv,efecto_salarial,sin agosto,,formal,0.75,,,,,,,,0.1258346647568692,0.0242010188885951,5.199560619167553
-m2_rev4_robustez.csv,efecto_salarial,sin agosto,,informal,0.75,,,,,,,,0.1271552423297283,0.0354019925490845,3.5917538300543073
-m2_rev4_robustez.csv,efecto_salarial,sin salario repartido por celdas,,todos,0.75,,,,,,,,0.1147762237728923,0.0205253649313848,5.591921223158911
-m2_rev4_robustez.csv,efecto_salarial,sin salario repartido por celdas,,formal,0.75,,,,,,,,0.1210338729093733,0.0244992794199787,4.940303379317861
-m2_rev4_robustez.csv,efecto_salarial,sin salario repartido por celdas,,informal,0.75,,,,,,,,0.12400460970202,0.0330815471460796,3.7484525483178746
+m2_grupos.csv,empleo_pct,secundaria o menos,,formal,0.75,,,,,,,,-0.0027720286292637,0.06258624531406859,0.04429133934066793
+m2_grupos.csv,empleo_pct,secundaria o menos,,informal,0.75,,,,,,,,0.0592861809308492,0.0726735514235237,0.8157875839222968
+m2_grupos.csv,empleo_pct,educación superior,,todos,0.75,,,,,,,,-0.0712618235568536,0.0998708633767121,0.7135396766127332
+m2_grupos.csv,empleo_pct,educación superior,,formal,0.75,,,,,,,,-0.0868910664564208,0.11786140154798934,0.7372308942129929
+m2_grupos.csv,empleo_pct,educación superior,,informal,0.75,,,,,,,,-0.016681574195662,0.2071238806493253,0.08053911573772139
+m2_grupos.csv,empleo_pct,hasta 10 trabajadores,,todos,0.75,,,,,,,,0.0130873094558582,0.07191544369402919,0.18198190518770002
+m2_grupos.csv,empleo_pct,hasta 10 trabajadores,,formal,0.75,,,,,,,,-0.0779363509451783,0.10882014280438265,0.7161941616386067
+m2_grupos.csv,empleo_pct,hasta 10 trabajadores,,informal,0.75,,,,,,,,0.0542507364819651,0.08057126208592791,0.6733261348706142
+m2_grupos.csv,empleo_pct,más de 10 trabajadores,,todos,0.75,,,,,,,,-0.0295940452403467,0.06534067410503294,0.4529191907750334
+m2_grupos.csv,empleo_pct,más de 10 trabajadores,,formal,0.75,,,,,,,,-0.0347488465347114,0.06136021328419095,0.5663090897968603
+m2_grupos.csv,empleo_pct,más de 10 trabajadores,,informal,0.75,,,,,,,,0.0326195167298205,0.214856303261843,0.1518201525140617
+m2_grupos.csv,empleo_pct,mordida baja sin Bogotá,,todos,0.75,,,,,,,,-0.0202425138146732,0.0775574696407272,0.26100018358571353
+m2_grupos.csv,empleo_pct,mordida baja sin Bogotá,,formal,0.75,,,,,,,,-0.0749409978735276,0.1023307085041163,0.7323412391942256
+m2_grupos.csv,empleo_pct,mordida baja sin Bogotá,,informal,0.75,,,,,,,,0.0870927488563471,0.12736097272198174,0.6838260339489023
+m2_grupos.csv,empleo_pct,mordida alta,,todos,0.75,,,,,,,,-0.0074887524336336,0.0407900068625189,0.18359282112587386
+m2_grupos.csv,empleo_pct,mordida alta,,formal,0.75,,,,,,,,-0.0611450618529677,0.0535615832073747,1.1415842884298621
+m2_grupos.csv,empleo_pct,mordida alta,,informal,0.75,,,,,,,,0.0820715478487821,0.07817561422027974,1.0498356638110264
+m2_grupos.csv,ventana_pct,15 a 24 años,,todos,0.75,,,,,,,,0.0354127481222306,0.1239028367706658,0.28581063230841725
+m2_grupos.csv,ventana_pct,15 a 24 años,,formal,0.75,,,,,,,,0.004986288593986,0.13390324066136666,0.03723799789577929
+m2_grupos.csv,ventana_pct,15 a 24 años,,informal,0.75,,,,,,,,0.0737462568545678,0.14906310147525115,0.4947318023354817
+m2_grupos.csv,ventana_pct,25 años o más,,todos,0.75,,,,,,,,-0.0268040246138853,0.0709636289166123,0.3777149650193634
+m2_grupos.csv,ventana_pct,25 años o más,,formal,0.75,,,,,,,,-0.0610266652191086,0.08352548658907585,0.7306352553124805
+m2_grupos.csv,ventana_pct,25 años o más,,informal,0.75,,,,,,,,0.0449981093667297,0.05609013069789015,0.8022464702230104
+m2_grupos.csv,ventana_pct,secundaria o menos,,todos,0.75,,,,,,,,0.0169208173618597,0.05628230181260735,0.3006418859377461
+m2_grupos.csv,ventana_pct,secundaria o menos,,formal,0.75,,,,,,,,-0.0147233874434636,0.0679455083558437,0.21669405086138124
+m2_grupos.csv,ventana_pct,secundaria o menos,,informal,0.75,,,,,,,,0.0639507658142539,0.08434220453280215,0.7582297162908793
+m2_grupos.csv,ventana_pct,educación superior,,todos,0.75,,,,,,,,-0.0892427545618352,0.1411464288726969,0.6322707225014188
+m2_grupos.csv,ventana_pct,educación superior,,formal,0.75,,,,,,,,-0.1027311786542198,0.17042529963826128,0.6027930059226733
+m2_grupos.csv,ventana_pct,educación superior,,informal,0.75,,,,,,,,-0.0373119849410043,0.17069761780923906,0.21858527037384806
+m2_grupos.csv,ventana_pct,hasta 10 trabajadores,,todos,0.75,,,,,,,,0.0164092850968571,0.08531893550309844,0.19232876031676677
+m2_grupos.csv,ventana_pct,hasta 10 trabajadores,,formal,0.75,,,,,,,,-0.0646714122981118,0.0907405868661073,0.712706568600201
+m2_grupos.csv,ventana_pct,hasta 10 trabajadores,,informal,0.75,,,,,,,,0.0531134692541641,0.09130199691797745,0.5817339274833101
+m2_grupos.csv,ventana_pct,más de 10 trabajadores,,todos,0.75,,,,,,,,-0.0404798530851624,0.08624124398172535,0.4693792809127399
+m2_grupos.csv,ventana_pct,más de 10 trabajadores,,formal,0.75,,,,,,,,-0.0473533419071739,0.09884418874969605,0.4790705706239054
+m2_grupos.csv,ventana_pct,más de 10 trabajadores,,informal,0.75,,,,,,,,0.0441377513364447,0.23362368946325723,0.18892669419719266
+m2_grupos.csv,ventana_pct,mordida baja sin Bogotá,,todos,0.75,,,,,,,,-0.0384316671668946,0.06061489130945595,0.634030125876003
+m2_grupos.csv,ventana_pct,mordida baja sin Bogotá,,formal,0.75,,,,,,,,-0.0984422022853957,0.11459516561538126,0.8590432393614215
+m2_grupos.csv,ventana_pct,mordida baja sin Bogotá,,informal,0.75,,,,,,,,0.0795910003950038,0.1259506111095388,0.6319223042576886
+m2_grupos.csv,ventana_pct,mordida alta,,todos,0.75,,,,,,,,-0.0084268499142369,0.0535789860138483,0.15727901069383532
+m2_grupos.csv,ventana_pct,mordida alta,,formal,0.75,,,,,,,,-0.0633344177970282,0.10483427132484649,0.6041384844539619
+m2_grupos.csv,ventana_pct,mordida alta,,informal,0.75,,,,,,,,0.0837727404289899,0.0723231708711647,1.1583112219764433
+m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,todos,0.75,,,,,,,,0.1203369277917577,0.0213374767832382,5.639698124301613
+m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,formal,0.75,,,,,,,,0.124779755032596,0.025087774026817,4.9737276371835755
+m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,informal,0.75,,,,,,,,0.1250387032295307,0.0329912150575872,3.7900605664650944
+m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,0.009819500958526,0.05427512568748765,0.1809208331467714
+m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,0.0053341150429088,0.0708844626908271,0.07525083552053317
+m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,0.0182978639460172,0.06162672783080465,0.2969144166838411
+m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,-0.0337694358833421,0.08148217102727451,0.414439569510715
+m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,-0.0605538048186093,0.0919578594081171,0.658495154284379
+m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,0.0180169197200319,0.0782824375952994,0.23015276827702869
+m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,todos,0.75,,,,,,,,0.1155734926697769,0.0213374767832382,5.416455462089427
+m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,formal,0.75,,,,,,,,0.1218075554736679,0.025087774026817,4.855255605517831
+m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,informal,0.75,,,,,,,,0.1239018254606087,0.0329912150575872,3.7556005513690285
+m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles × estrato,,todos,0.75,,,,,,,,0.1157766673403655,0.0213374767832382,5.42597742537743
+m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles × estrato,,formal,0.75,,,,,,,,0.121637096343524,0.025087774026817,4.848461095572003
+m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles × estrato,,informal,0.75,,,,,,,,0.122577214056934,0.0329912150575872,3.715450123403204
+m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles,,todos,0.75,,,,,,,,-0.0081627831606179,0.05427512568748765,0.15039639350848547
+m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles,,formal,0.75,,,,,,,,-0.0347889066352012,0.0708844626908271,0.49078324522170785
+m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles,,informal,0.75,,,,,,,,0.0419058002617593,0.061626727830804647,0.6799939204432712
+m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles × estrato,,todos,0.75,,,,,,,,-0.0064995541980632,0.0542751256874876,0.11975198796382676
+m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles × estrato,,formal,0.75,,,,,,,,-0.0338813025177881,0.07088446269082715,0.477979252880371
+m2_rev3_reponderar_estrato.csv,empleo_pct,educación en 3 niveles × estrato,,informal,0.75,,,,,,,,0.0449973611784648,0.061626727830804647,0.7301598310071638
+m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles,,todos,0.75,,,,,,,,-0.0301825186217681,0.08148217102727451,0.3704186847410474
+m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles,,formal,0.75,,,,,,,,-0.0677893738103071,0.0919578594081171,0.7371786843085578
+m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles,,informal,0.75,,,,,,,,0.0420295516296654,0.0782824375952994,0.536896306767396
+m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles × estrato,,todos,0.75,,,,,,,,-0.0191026440155338,0.08148217102727451,0.2344395562207047
+m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles × estrato,,formal,0.75,,,,,,,,-0.0524371153962643,0.0919578594081171,0.5702298393391668
+m2_rev3_reponderar_estrato.csv,ventana_pct,educación en 3 niveles × estrato,,informal,0.75,,,,,,,,0.045182407822765,0.07828243759529946,0.5771717030114303
+m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación en 3 niveles),,todos,0.75,,,,,,,,0.1170831805489901,0.0235013482631551,4.981977171605535
+m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación en 3 niveles),,formal,0.75,,,,,,,,0.1224803580359064,0.0264949924495449,4.62277384185517
+m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación en 3 niveles),,informal,0.75,,,,,,,,0.1246372628228565,0.033814334284057,3.6859298123642574
+m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,todos,0.75,,,,,,,,0.1133640513540284,0.0324857047782746,3.4896595942053454
+m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,formal,0.75,,,,,,,,0.1263819090108663,0.0340266337417289,3.7142054653462995
+m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,informal,0.75,,,,,,,,0.1183977893259884,0.0410873481014819,2.8816118536917243
+m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación detallada desde 2023),,todos,0.75,,,,,,,,0.1169613102245083,0.022962871047696,5.093496801056317
+m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación detallada desde 2023),,formal,0.75,,,,,,,,0.1220643443803169,0.026390798219945,4.625261553781502
+m2_rev4_robustez.csv,efecto_salarial,reponderación simétrica (educación detallada desde 2023),,informal,0.75,,,,,,,,0.1244315410375688,0.0344526478363959,3.61166844500465
+m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,todos,0.75,,,,,,,,0.1136164149780057,0.0312205326426879,3.6391568420154927
+m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,formal,0.75,,,,,,,,0.1260115808432738,0.0336439124741374,3.745449669093654
+m2_rev4_robustez.csv,efecto_salarial,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,informal,0.75,,,,,,,,0.118212468087582,0.0411245300975497,2.8745001537324653
+m2_rev4_robustez.csv,efecto_salarial,sin agosto,,todos,0.75,,,,,,,,0.1203251268815994,0.0209606650192901,5.740520483050713
+m2_rev4_robustez.csv,efecto_salarial,sin agosto,,formal,0.75,,,,,,,,0.1258355971579151,0.0242020360533723,5.1993806174163275
+m2_rev4_robustez.csv,efecto_salarial,sin agosto,,informal,0.75,,,,,,,,0.1271570914011877,0.0354040097179493,3.5916014150431375
+m2_rev4_robustez.csv,efecto_salarial,sin salario repartido por celdas,,todos,0.75,,,,,,,,0.1147767449286396,0.0205259334649274,5.591791726537469
+m2_rev4_robustez.csv,efecto_salarial,sin salario repartido por celdas,,formal,0.75,,,,,,,,0.1210348366102704,0.0245003307300483,4.940130724922332
+m2_rev4_robustez.csv,efecto_salarial,sin salario repartido por celdas,,informal,0.75,,,,,,,,0.124006134142857,0.0330832101724472,3.7483102001429547
 m2_rev4_robustez.csv,efecto_salarial,contrafactual con el ciclo (PIB de enero–septiembre),,todos,0.75,,,,,,,,,,
 m2_rev4_robustez.csv,efecto_salarial,contrafactual con el ciclo (PIB de enero–septiembre),,formal,0.75,,,,,,,,,,
 m2_rev4_robustez.csv,efecto_salarial,contrafactual con el ciclo (PIB de enero–septiembre),,informal,0.75,,,,,,,,,,
-m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación en 3 niveles),,todos,0.75,,,,,,,,-0.001714759824841,0.05554792292719575,0.030869917982144196
-m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación en 3 niveles),,formal,0.75,,,,,,,,-0.0201634348003573,0.07770677129276746,0.2594810524862716
-m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación en 3 niveles),,informal,0.75,,,,,,,,0.0329921541271745,0.05888525563576525,0.5602786940630347
-m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,todos,0.75,,,,,,,,-0.0022921104838802,0.0538877025864668,0.04253494533752556
-m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,formal,0.75,,,,,,,,-0.0433845468456231,0.06604888765300095,0.6568550718605768
-m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,informal,0.75,,,,,,,,0.0705783693127805,0.056953732298914594,1.2392229001316137
-m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación detallada desde 2023),,todos,0.75,,,,,,,,-0.0033715104025407,0.05094577834934355,0.06617840597942583
-m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación detallada desde 2023),,formal,0.75,,,,,,,,-0.0274194091887893,0.07576187544133466,0.36191566046990487
-m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación detallada desde 2023),,informal,0.75,,,,,,,,0.0418645911770297,0.05976456019184815,0.7004919143158023
-m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,todos,0.75,,,,,,,,-0.003938734362521,0.0531907676176922,0.07404921077339194
-m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,formal,0.75,,,,,,,,-0.0480908769408007,0.06462073854010056,0.744201908354201
-m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,informal,0.75,,,,,,,,0.0743556934677865,0.05635483764677471,1.3194198860768436
-m2_rev4_robustez.csv,empleo_pct,sin agosto,,todos,0.75,,,,,,,,-0.0082735597276661,0.0514407147009765,0.160836795829142
-m2_rev4_robustez.csv,empleo_pct,sin agosto,,formal,0.75,,,,,,,,-0.0372180186792283,0.07262684334825835,0.5124554085431116
-m2_rev4_robustez.csv,empleo_pct,sin agosto,,informal,0.75,,,,,,,,0.0465108864237182,0.0692953301670178,0.6711979914319794
+m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación en 3 niveles),,todos,0.75,,,,,,,,-0.0017147598248413,0.05554792292719555,0.03086991798214971
+m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación en 3 niveles),,formal,0.75,,,,,,,,-0.0201634348003573,0.0777067712927668,0.2594810524862738
+m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación en 3 niveles),,informal,0.75,,,,,,,,0.0329921541271745,0.0588852556357652,0.5602786940630351
+m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,todos,0.75,,,,,,,,-0.0022921104838803,0.053887702586467245,0.04253494533752706
+m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,formal,0.75,,,,,,,,-0.0433845468456232,0.06604888765300129,0.6568550718605749
+m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,informal,0.75,,,,,,,,0.0705783693127804,0.0569537322989145,1.239222900131614
+m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación detallada desde 2023),,todos,0.75,,,,,,,,-0.003371510402541,0.05094577834934345,0.06617840597943185
+m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación detallada desde 2023),,formal,0.75,,,,,,,,-0.0274194091887894,0.07576187544133395,0.3619156604699096
+m2_rev4_robustez.csv,empleo_pct,reponderación simétrica (educación detallada desde 2023),,informal,0.75,,,,,,,,0.0418645911770296,0.059764560191848254,0.7004919143157994
+m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,todos,0.75,,,,,,,,-0.003938734362521,0.05319076761769255,0.07404921077339145
+m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,formal,0.75,,,,,,,,-0.0480908769408007,0.06462073854010085,0.7442019083541976
+m2_rev4_robustez.csv,empleo_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,informal,0.75,,,,,,,,0.0743556934677864,0.05635483764677454,1.3194198860768456
+m2_rev4_robustez.csv,empleo_pct,sin agosto,,todos,0.75,,,,,,,,-0.0082735597276661,0.05144071470097645,0.16083679582914215
+m2_rev4_robustez.csv,empleo_pct,sin agosto,,formal,0.75,,,,,,,,-0.0372180186792282,0.07262684334825856,0.5124554085431088
+m2_rev4_robustez.csv,empleo_pct,sin agosto,,informal,0.75,,,,,,,,0.0465108864237182,0.06929533016701771,0.6711979914319803
 m2_rev4_robustez.csv,empleo_pct,sin salario repartido por celdas,,todos,0.75,,,,,,,,-0.0109590822868659,0.05463230443987835,0.20059710823522242
-m2_rev4_robustez.csv,empleo_pct,sin salario repartido por celdas,,formal,0.75,,,,,,,,-0.0446326947255101,0.0714414597953476,0.624744998959507
-m2_rev4_robustez.csv,empleo_pct,sin salario repartido por celdas,,informal,0.75,,,,,,,,0.0519076220173127,0.061622364375109456,0.842350379504089
+m2_rev4_robustez.csv,empleo_pct,sin salario repartido por celdas,,formal,0.75,,,,,,,,-0.04463269472551,0.0714414597953482,0.6247449989595003
+m2_rev4_robustez.csv,empleo_pct,sin salario repartido por celdas,,informal,0.75,,,,,,,,0.0519076220173128,0.0616223643751095,0.84235037950409
 m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,todos,0.75,,,,,,,,-0.0083068503356205,0.0700934223358097,0.11851112499291751
-m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,formal,0.75,,,,,,,,-0.0377456913394434,0.0773742282777599,0.48783286346899635
-m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,informal,0.75,,,,,,,,0.0470536707253744,0.06951744727803005,0.6768613142134896
-m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,todos,0.75,,,,,,,,-0.0304018595000938,0.0837644170716492,0.36294479879313307
-m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,formal,0.75,,,,,,,,-0.0634202195461498,0.0906700124086834,0.6994619043426545
-m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,informal,0.75,,,,,,,,0.0330247096640547,0.0755276294843894,0.4372533586649967
-m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,todos,0.75,,,,,,,,-0.0293829928294435,0.059191742735078205,0.49640357711634925
-m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,formal,0.75,,,,,,,,-0.0845111955858204,0.09251244458208856,0.9135116466502142
-m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,informal,0.75,,,,,,,,0.0687004542902273,0.056807609956656346,1.2093530134896553
-m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación detallada desde 2023),,todos,0.75,,,,,,,,-0.0162010822915282,0.08870859225463155,0.18263261629746275
-m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación detallada desde 2023),,formal,0.75,,,,,,,,-0.046442627399776,0.09430291083788175,0.492483497986786
-m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación detallada desde 2023),,informal,0.75,,,,,,,,0.0421411590076408,0.0778104862607558,0.5415871437484507
-m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,todos,0.75,,,,,,,,-0.0186895034304581,0.0626620122204653,0.2982589094761649
-m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,formal,0.75,,,,,,,,-0.0699801690596089,0.0907889234345666,0.7708007366123799
-m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,informal,0.75,,,,,,,,0.0725952221821545,0.057637647837354845,1.2595104919445668
-m2_rev4_robustez.csv,ventana_pct,sin agosto,,todos,0.75,,,,,,,,-0.0156019901846382,0.0753675120623144,0.20701214300053267
-m2_rev4_robustez.csv,ventana_pct,sin agosto,,formal,0.75,,,,,,,,-0.047089727815469,0.09810206013431194,0.48000753247177746
-m2_rev4_robustez.csv,ventana_pct,sin agosto,,informal,0.75,,,,,,,,0.0458318646939697,0.06532400488594985,0.7016083103598476
-m2_rev4_robustez.csv,ventana_pct,sin salario repartido por celdas,,todos,0.75,,,,,,,,-0.0110932141891521,0.07990678059060355,0.13882694443650984
-m2_rev4_robustez.csv,ventana_pct,sin salario repartido por celdas,,formal,0.75,,,,,,,,-0.0451529286230445,0.089226549568427,0.5060481307575067
-m2_rev4_robustez.csv,ventana_pct,sin salario repartido por celdas,,informal,0.75,,,,,,,,0.0523156710636858,0.0779727065785082,0.6709485069754612
+m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,formal,0.75,,,,,,,,-0.0377456913394445,0.07737422827775794,0.4878328634690228
+m2_rev4_robustez.csv,empleo_pct,contrafactual con el ciclo (PIB de enero–septiembre),,informal,0.75,,,,,,,,0.0470536707253749,0.0695174472780295,0.6768613142135022
+m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,todos,0.75,,,,,,,,-0.0304043468753682,0.08376170357134985,0.36298625241628696
+m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,formal,0.75,,,,,,,,-0.0634246121089075,0.0906140308882237,0.6999425087616341
+m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación en 3 niveles),,informal,0.75,,,,,,,,0.0330246895288778,0.07552760751874174,0.4372532192375207
+m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,todos,0.75,,,,,,,,-0.0293841943691503,0.059190431964489046,0.4964348695204518
+m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,formal,0.75,,,,,,,,-0.0845131418412772,0.09242892025141691,0.9143582074895182
+m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación en 3 niveles), sin Bogotá",,informal,0.75,,,,,,,,0.0687004285115724,0.05680758183448735,1.209353158381845
+m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación detallada desde 2023),,todos,0.75,,,,,,,,-0.0162035696668026,0.08870587875433225,0.18266624370722717
+m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación detallada desde 2023),,formal,0.75,,,,,,,,-0.0464470199625336,0.0942981189512371,0.49255510586114676
+m2_rev4_robustez.csv,ventana_pct,reponderación simétrica (educación detallada desde 2023),,informal,0.75,,,,,,,,0.0421411388724638,0.07781046429510816,0.5415870378646893
+m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,todos,0.75,,,,,,,,-0.0186907049701645,0.06266070144987615,0.29828432394928833
+m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,formal,0.75,,,,,,,,-0.0699821153150653,0.09070539910389494,0.7715319706041648
+m2_rev4_robustez.csv,ventana_pct,"reponderación simétrica (educación detallada desde 2023), sin Bogotá",,informal,0.75,,,,,,,,0.0725951964034997,0.05763761971518584,1.2595106592226775
+m2_rev4_robustez.csv,ventana_pct,sin agosto,,todos,0.75,,,,,,,,-0.0156019129908661,0.0753675962737021,0.20701088746690005
+m2_rev4_robustez.csv,ventana_pct,sin agosto,,formal,0.75,,,,,,,,-0.0470892576944468,0.0980513250357024,0.4802511100926039
+m2_rev4_robustez.csv,ventana_pct,sin agosto,,informal,0.75,,,,,,,,0.0458318372371894,0.06532397493309865,0.7016082117496362
+m2_rev4_robustez.csv,ventana_pct,sin salario repartido por celdas,,todos,0.75,,,,,,,,-0.0110933009202436,0.0799066859748674,0.1388281942231056
+m2_rev4_robustez.csv,ventana_pct,sin salario repartido por celdas,,formal,0.75,,,,,,,,-0.0451530621175591,0.08914346158610004,0.5065213007680613
+m2_rev4_robustez.csv,ventana_pct,sin salario repartido por celdas,,informal,0.75,,,,,,,,0.0523156710636858,0.07797270657850815,0.6709485069754617
 m2_rev4_robustez.csv,ventana_pct,contrafactual con el ciclo (PIB de enero–septiembre),,todos,0.75,,,,,,,,,,
 m2_rev4_robustez.csv,ventana_pct,contrafactual con el ciclo (PIB de enero–septiembre),,formal,0.75,,,,,,,,,,
 m2_rev4_robustez.csv,ventana_pct,contrafactual con el ciclo (PIB de enero–septiembre),,informal,0.75,,,,,,,,,,
-m2_rev_bogota.csv,diferencia,,,todos,,,,,,,,,0.0046878437555752,0.0723182450137676,0.06482242143296967
-m2_rev_bogota.csv,diferencia,,,formal,,,,,,,,,0.0693386807045828,0.0844684240704197,0.8208828502207698
+m2_rev_bogota.csv,diferencia,,,todos,,,,,,,,,0.0046878437555751,0.0723182450137676,0.06482242143296826
+m2_rev_bogota.csv,diferencia,,,formal,,,,,,,,,0.0693386807045836,0.0844684240704199,0.8208828502207772
 m2_rev_bogota.csv,diferencia,,,informal,,,,,,,,,-0.1137825818733532,0.1974689419732728,0.5762049501878302
-m2_rev_bogota_resumen.csv,efecto_salarial,bogota,,todos,0.75,,,,,,,,0.1215950629841167,0.0224820050685669,5.40855064364896
-m2_rev_bogota_resumen.csv,efecto_salarial,bogota,,formal,0.75,,,,,,,,0.1140208448409726,0.0191970692998018,5.939492276675264
+m2_rev_bogota_resumen.csv,efecto_salarial,bogota,,todos,0.75,,,,,,,,0.121595115560975,0.0224820624251396,5.408539183887617
+m2_rev_bogota_resumen.csv,efecto_salarial,bogota,,formal,0.75,,,,,,,,0.1140201343862312,0.0188643712408833,6.044205392816068
 m2_rev_bogota_resumen.csv,efecto_salarial,bogota,,informal,0.75,,,,,,,,0.1435620131420389,0.069038537272598,2.0794474914088297
-m2_rev_bogota_resumen.csv,efecto_salarial,resto,,todos,0.75,,,,,,,,0.1114993279501361,0.031221619305224,3.5712218146058823
-m2_rev_bogota_resumen.csv,efecto_salarial,resto,,formal,0.75,,,,,,,,0.125212551999501,0.0336214310372821,3.7241886539765487
-m2_rev_bogota_resumen.csv,efecto_salarial,resto,,informal,0.75,,,,,,,,0.1171411200554853,0.0392896252258896,2.9814771554068185
-m2_rev_bogota_resumen.csv,empleo_pct,bogota,,todos,0.75,,,,,,,,-0.007574915718863,0.10368180838364205,0.07305925539834719
-m2_rev_bogota_resumen.csv,empleo_pct,bogota,,formal,0.75,,,,,,,,0.0026770029156076,0.10893156917023625,0.024575088158548686
+m2_rev_bogota_resumen.csv,efecto_salarial,resto,,todos,0.75,,,,,,,,0.1115005499332617,0.0312229523777246,3.571108477647026
+m2_rev_bogota_resumen.csv,efecto_salarial,resto,,formal,0.75,,,,,,,,0.1252133962260047,0.0336223520116497,3.724111751094031
+m2_rev_bogota_resumen.csv,efecto_salarial,resto,,informal,0.75,,,,,,,,0.1171436850430252,0.039292423394115,2.9813301121195375
+m2_rev_bogota_resumen.csv,empleo_pct,bogota,,todos,0.75,,,,,,,,-0.007574915718863,0.103681808383642,0.07305925539834723
+m2_rev_bogota_resumen.csv,empleo_pct,bogota,,formal,0.75,,,,,,,,0.0026770029156082,0.10893156917023644,0.02457508815855415
 m2_rev_bogota_resumen.csv,empleo_pct,bogota,,informal,0.75,,,,,,,,-0.0295900918702927,0.14180737859316467,0.20866397901046166
-m2_rev_bogota_resumen.csv,empleo_pct,resto,,todos,0.75,,,,,,,,-0.0122627594744382,0.05295539667910215,0.23156770118724213
-m2_rev_bogota_resumen.csv,empleo_pct,resto,,formal,0.75,,,,,,,,-0.0666616777889751,0.06795444358941176,0.9809759931484732
-m2_rev_bogota_resumen.csv,empleo_pct,resto,,informal,0.75,,,,,,,,0.0841924900030605,0.06252958903097705,1.346442401234265
-m2_rev_bogota_resumen.csv,ventana_pct,bogota,,todos,0.75,,,,,,,,-0.0061738384328105,0.13463249683081852,0.04585697047993287
-m2_rev_bogota_resumen.csv,ventana_pct,bogota,,formal,0.75,,,,,,,,0.0041765169423269,0.13477648063756698,0.030988470114145097
+m2_rev_bogota_resumen.csv,empleo_pct,resto,,todos,0.75,,,,,,,,-0.0122627594744381,0.0529553966791021,0.23156770118724043
+m2_rev_bogota_resumen.csv,empleo_pct,resto,,formal,0.75,,,,,,,,-0.0666616777889754,0.0679544435894112,0.9809759931484857
+m2_rev_bogota_resumen.csv,empleo_pct,resto,,informal,0.75,,,,,,,,0.0841924900030605,0.062529589030977,1.3464424012342664
+m2_rev_bogota_resumen.csv,ventana_pct,bogota,,todos,0.75,,,,,,,,-0.0061732487326736,0.13463314014005906,0.04585237131252795
+m2_rev_bogota_resumen.csv,ventana_pct,bogota,,formal,0.75,,,,,,,,0.0041776908027636,0.1347752000625452,0.03099747431890182
 m2_rev_bogota_resumen.csv,ventana_pct,bogota,,informal,0.75,,,,,,,,-0.0242328419631488,0.1568009444735798,0.15454525509718414
-m2_rev_bogota_resumen.csv,ventana_pct,resto,,todos,0.75,,,,,,,,-0.019774018284113,0.056270397950784104,0.351410670694172
-m2_rev_bogota_resumen.csv,ventana_pct,resto,,formal,0.75,,,,,,,,-0.0772225155001762,0.09191575478776315,0.8401444962127094
-m2_rev_bogota_resumen.csv,ventana_pct,resto,,informal,0.75,,,,,,,,0.0826004447803946,0.05698956166852194,1.4493960360817932
-m2_rev_sin_comercio.csv,efecto_salarial,sin comercio ni alojamiento,,todos,0.75,,,,,,,,0.1101391043845089,0.0214998466375928,5.122785582662206
-m2_rev_sin_comercio.csv,efecto_salarial,sin comercio ni alojamiento,,formal,0.75,,,,,,,,0.1184944249027684,0.0241995758187575,4.896549666416937
-m2_rev_sin_comercio.csv,efecto_salarial,sin comercio ni alojamiento,,informal,0.75,,,,,,,,0.125733554857384,0.0399466226812416,3.1475390513157646
-m2_rev_sin_comercio.csv,empleo_pct,sin comercio ni alojamiento,,todos,0.75,,,,,,,,-0.0366537742129549,0.04865123967182455,0.7533985662071883
-m2_rev_sin_comercio.csv,empleo_pct,sin comercio ni alojamiento,,formal,0.75,,,,,,,,-0.0852822801744879,0.0737659779445988,1.1561194272858186
-m2_rev_sin_comercio.csv,empleo_pct,sin comercio ni alojamiento,,informal,0.75,,,,,,,,0.0854811957832271,0.0918733954319149,0.9304238227112778
-m2_rev_sin_comercio.csv,ventana_pct,sin comercio ni alojamiento,,todos,0.75,,,,,,,,-0.0380743403358096,0.08563297143758195,0.4446224356883618
-m2_rev_sin_comercio.csv,ventana_pct,sin comercio ni alojamiento,,formal,0.75,,,,,,,,-0.0865114173214507,0.1118161996312776,0.7736930570590725
-m2_rev_sin_comercio.csv,ventana_pct,sin comercio ni alojamiento,,informal,0.75,,,,,,,,0.0857059633600103,0.0799235097243815,1.0723498461913115
-m2_tramos_final.csv,efecto_salarial,principal,,todos,0.75,,,,,,,,0.1154496921080103,0.0213368437923656,5.410813953154525
-m2_tramos_final.csv,efecto_salarial,principal,,formal,0.75,,,,,,,,0.1214513431106575,0.0250869612232772,4.841213809425734
-m2_tramos_final.csv,efecto_salarial,principal,,informal,0.75,,,,,,,,0.1238572221735907,0.0329894186002679,3.7544530164161456
-m2_tramos_final.csv,efecto_salarial,sin composición fija,,todos,0.75,,,,,,,,0.1205139447647829,0.0213368437923656,5.648161740205607
-m2_tramos_final.csv,efecto_salarial,sin composición fija,,formal,0.75,,,,,,,,0.1248283037053269,0.0250869612232772,4.975823998544058
-m2_tramos_final.csv,efecto_salarial,sin composición fija,,informal,0.75,,,,,,,,0.1252406972335846,0.0329894186002679,3.796389950096531
-m2_tramos_final.csv,efecto_salarial,deflactor: percentil 90 del salario formal (desvío del plan),,todos,0.75,,,,,,,,0.0741054299004248,0.0655950417109045,1.129741333606097
-m2_tramos_final.csv,efecto_salarial,deflactor: percentil 90 del salario formal (desvío del plan),,formal,0.75,,,,,,,,0.0819506061114771,0.0632153542539446,1.2963718558353792
-m2_tramos_final.csv,efecto_salarial,deflactor: percentil 90 del salario formal (desvío del plan),,informal,0.75,,,,,,,,0.064760775599785,0.1059472344481233,0.6112549887415409
-m2_tramos_final.csv,efecto_salarial,solo tiempo completo,,todos,0.75,,,,,,,,0.1222328954371422,0.0216528935592113,5.645106743026657
-m2_tramos_final.csv,efecto_salarial,solo tiempo completo,,formal,0.75,,,,,,,,0.1232706043172524,0.0249118077303363,4.948280175072959
-m2_tramos_final.csv,efecto_salarial,solo tiempo completo,,informal,0.75,,,,,,,,0.1385474646261819,0.0260455079986972,5.3194379865085395
-m2_tramos_final.csv,efecto_salarial,contrafactual 2011–2019,,todos,0.75,,,,,,,,0.1185705592362065,0.0083049764011433,14.277049507315104
-m2_tramos_final.csv,efecto_salarial,contrafactual 2011–2019,,formal,0.75,,,,,,,,0.1258494230002446,0.0087608769079687,14.364934506245003
-m2_tramos_final.csv,efecto_salarial,contrafactual 2011–2019,,informal,0.75,,,,,,,,0.1272753507646356,0.0171189762654677,7.434752451954425
+m2_rev_bogota_resumen.csv,ventana_pct,resto,,todos,0.75,,,,,,,,-0.0197740676096716,0.05627034414108375,0.35141188331980155
+m2_rev_bogota_resumen.csv,ventana_pct,resto,,formal,0.75,,,,,,,,-0.0772222750163782,0.0918290866938767,0.8409348039560487
+m2_rev_bogota_resumen.csv,ventana_pct,resto,,informal,0.75,,,,,,,,0.0826004171528732,0.056989531529407694,1.4493963178175941
+m2_rev_sin_comercio.csv,efecto_salarial,sin comercio ni alojamiento,,todos,0.75,,,,,,,,0.1101396723578573,0.021500466244882,5.122664369386645
+m2_rev_sin_comercio.csv,efecto_salarial,sin comercio ni alojamiento,,formal,0.75,,,,,,,,0.118494838008949,0.0242000264800454,4.896475551655128
+m2_rev_sin_comercio.csv,efecto_salarial,sin comercio ni alojamiento,,informal,0.75,,,,,,,,0.1257360688916597,0.0399493652640879,3.1473858986362653
+m2_rev_sin_comercio.csv,empleo_pct,sin comercio ni alojamiento,,todos,0.75,,,,,,,,-0.0366537742129549,0.04865123967182465,0.7533985662071868
+m2_rev_sin_comercio.csv,empleo_pct,sin comercio ni alojamiento,,formal,0.75,,,,,,,,-0.0852822801744877,0.0737659779445994,1.1561194272858066
+m2_rev_sin_comercio.csv,empleo_pct,sin comercio ni alojamiento,,informal,0.75,,,,,,,,0.0854811957832271,0.09187339543191504,0.9304238227112763
+m2_rev_sin_comercio.csv,ventana_pct,sin comercio ni alojamiento,,todos,0.75,,,,,,,,-0.0380741494798106,0.08563317964412635,0.44461912588133284
+m2_rev_sin_comercio.csv,ventana_pct,sin comercio ni alojamiento,,formal,0.75,,,,,,,,-0.0865106135287038,0.1117273000899043,0.774301477428442
+m2_rev_sin_comercio.csv,ventana_pct,sin comercio ni alojamiento,,informal,0.75,,,,,,,,0.0857058564384906,0.07992234844568365,1.0723640897106208
+m2_tramos_final.csv,efecto_salarial,principal,,todos,0.75,,,,,,,,0.1154502723496436,0.0213374767832382,5.410680631195172
+m2_tramos_final.csv,efecto_salarial,principal,,formal,0.75,,,,,,,,0.121452088180569,0.025087774026817,4.841086660408595
+m2_tramos_final.csv,efecto_salarial,principal,,informal,0.75,,,,,,,,0.1238588689261334,0.0329912150575872,3.7542984915812845
+m2_tramos_final.csv,efecto_salarial,sin composición fija,,todos,0.75,,,,,,,,0.1205145250064161,0.0213374767832382,5.648021377161479
+m2_tramos_final.csv,efecto_salarial,sin composición fija,,formal,0.75,,,,,,,,0.1248290487752384,0.025087774026817,4.975692488373231
+m2_tramos_final.csv,efecto_salarial,sin composición fija,,informal,0.75,,,,,,,,0.1252423439861274,0.0329912150575872,3.7962331416867476
+m2_tramos_final.csv,efecto_salarial,deflactor: percentil 90 del salario formal (desvío del plan),,todos,0.75,,,,,,,,0.0741218813162725,0.0656129887100111,1.1296830516876473
+m2_tramos_final.csv,efecto_salarial,deflactor: percentil 90 del salario formal (desvío del plan),,formal,0.75,,,,,,,,0.0819669359923562,0.0632331686694491,1.2962648830843466
+m2_tramos_final.csv,efecto_salarial,deflactor: percentil 90 del salario formal (desvío del plan),,informal,0.75,,,,,,,,0.064788334307051,0.1059772984924135,0.6113416290913374
+m2_tramos_final.csv,efecto_salarial,solo tiempo completo,,todos,0.75,,,,,,,,0.1222330704206439,0.021653084450304,5.645065057644838
+m2_tramos_final.csv,efecto_salarial,solo tiempo completo,,formal,0.75,,,,,,,,0.1232705428539224,0.0249117406794308,4.948291026315347
+m2_tramos_final.csv,efecto_salarial,solo tiempo completo,,informal,0.75,,,,,,,,0.1385496024298985,0.0260478401482061,5.319043791791709
+m2_tramos_final.csv,efecto_salarial,contrafactual 2011–2019,,todos,0.75,,,,,,,,0.1185713328917175,0.0082083422552118,14.445222823942544
+m2_tramos_final.csv,efecto_salarial,contrafactual 2011–2019,,formal,0.75,,,,,,,,0.1258504164267933,0.0075067479251204,16.764971687093755
+m2_tramos_final.csv,efecto_salarial,contrafactual 2011–2019,,informal,0.75,,,,,,,,0.1272775464346925,0.0170827378402373,7.4506526778686695
 m2_tramos_final.csv,efecto_salarial,contrafactual 2023–2025,,todos,0.75,,,,,,,,0.1060870907234219,0.01529425813762,6.936399907000035
 m2_tramos_final.csv,efecto_salarial,contrafactual 2023–2025,,formal,0.75,,,,,,,,0.1082571034418962,0.0147032121788642,7.362819914788095
 m2_tramos_final.csv,efecto_salarial,contrafactual 2023–2025,,informal,0.75,,,,,,,,0.1136028364004562,0.0519612157376468,2.1863005856914346
-m2_tramos_final.csv,empleo_pct,principal,,todos,0.75,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final.csv,empleo_pct,principal,,formal,0.75,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final.csv,empleo_pct,principal,,informal,0.75,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final.csv,empleo_pct,sin composición fija,,todos,0.75,,,,,,,,0.0070348129545684,0.0542751256874876,0.1296139412937404
-m2_tramos_final.csv,empleo_pct,sin composición fija,,formal,0.75,,,,,,,,0.0033781152705464,0.07088446269082749,0.047656639301626974
-m2_tramos_final.csv,empleo_pct,sin composición fija,,informal,0.75,,,,,,,,0.0139429671462535,0.061626727830804445,0.2262487014487249
-m2_tramos_final.csv,empleo_pct,deflactor: percentil 90 del salario formal (desvío del plan),,todos,0.75,,,,,,,,-0.0127052747302522,0.06443016990126454,0.19719449366224376
-m2_tramos_final.csv,empleo_pct,deflactor: percentil 90 del salario formal (desvío del plan),,formal,0.75,,,,,,,,-0.0553911796634511,0.08958658130138435,0.6182977278383449
-m2_tramos_final.csv,empleo_pct,deflactor: percentil 90 del salario formal (desvío del plan),,informal,0.75,,,,,,,,0.0550148926069485,0.0657252306595555,0.837043735790224
-m2_tramos_final.csv,empleo_pct,solo tiempo completo,,todos,0.75,,,,,,,,-0.0283233320531624,0.042648020800178946,0.6641183230018393
-m2_tramos_final.csv,empleo_pct,solo tiempo completo,,formal,0.75,,,,,,,,-0.052056517139559,0.07523215288933385,0.6919450679037976
-m2_tramos_final.csv,empleo_pct,solo tiempo completo,,informal,0.75,,,,,,,,0.0296064492585232,0.052106402443470354,0.5681921581641124
-m2_tramos_final.csv,empleo_pct,contrafactual 2011–2019,,todos,0.75,,,,,,,,-0.0034176414318843,0.044763480601873545,0.07634887604654354
-m2_tramos_final.csv,empleo_pct,contrafactual 2011–2019,,formal,0.75,,,,,,,,-0.0408467904488426,0.0697460764064859,0.5856500114900246
-m2_tramos_final.csv,empleo_pct,contrafactual 2011–2019,,informal,0.75,,,,,,,,0.0669968838333257,0.046213368562052645,1.4497295029113955
+m2_tramos_final.csv,empleo_pct,principal,,todos,0.75,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final.csv,empleo_pct,principal,,formal,0.75,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final.csv,empleo_pct,principal,,informal,0.75,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final.csv,empleo_pct,sin composición fija,,todos,0.75,,,,,,,,0.0070348129545682,0.05427512568748765,0.1296139412937366
+m2_tramos_final.csv,empleo_pct,sin composición fija,,formal,0.75,,,,,,,,0.0033781152705462,0.0708844626908271,0.047656639301624414
+m2_tramos_final.csv,empleo_pct,sin composición fija,,informal,0.75,,,,,,,,0.0139429671462535,0.06162672783080465,0.2262487014487241
+m2_tramos_final.csv,empleo_pct,deflactor: percentil 90 del salario formal (desvío del plan),,todos,0.75,,,,,,,,-0.0127052747302523,0.0644301699012641,0.19719449366224667
+m2_tramos_final.csv,empleo_pct,deflactor: percentil 90 del salario formal (desvío del plan),,formal,0.75,,,,,,,,-0.0553911796634511,0.089586581301384,0.6182977278383474
+m2_tramos_final.csv,empleo_pct,deflactor: percentil 90 del salario formal (desvío del plan),,informal,0.75,,,,,,,,0.0550148926069484,0.06572523065955556,0.8370437357902216
+m2_tramos_final.csv,empleo_pct,solo tiempo completo,,todos,0.75,,,,,,,,-0.0283233320531627,0.0426480208001788,0.6641183230018486
+m2_tramos_final.csv,empleo_pct,solo tiempo completo,,formal,0.75,,,,,,,,-0.0520565171395587,0.0752321528893337,0.6919450679037951
+m2_tramos_final.csv,empleo_pct,solo tiempo completo,,informal,0.75,,,,,,,,0.0296064492585232,0.0521064024434703,0.568192158164113
+m2_tramos_final.csv,empleo_pct,contrafactual 2011–2019,,todos,0.75,,,,,,,,-0.0034176414318842,0.04476348060187315,0.07634887604654199
+m2_tramos_final.csv,empleo_pct,contrafactual 2011–2019,,formal,0.75,,,,,,,,-0.040846790448843,0.06974607640648554,0.5856500114900333
+m2_tramos_final.csv,empleo_pct,contrafactual 2011–2019,,informal,0.75,,,,,,,,0.0669968838333256,0.046213368562052604,1.4497295029113948
 m2_tramos_final.csv,empleo_pct,contrafactual 2023–2025,,todos,0.75,,,,,,,,-0.0325580994179452,0.041845282585977195,0.7780590165940419
 m2_tramos_final.csv,empleo_pct,contrafactual 2023–2025,,formal,0.75,,,,,,,,-0.0527704375365934,0.05852539512712725,0.9016673432441918
 m2_tramos_final.csv,empleo_pct,contrafactual 2023–2025,,informal,0.75,,,,,,,,0.0053464144521181,0.01278823805792485,0.41807279688580207
-m2_tramos_final.csv,ventana_pct,principal,,todos,0.75,,,,,,,,-0.0160900739539663,0.0814820494098294,0.1974677130792112
-m2_tramos_final.csv,ventana_pct,principal,,formal,0.75,,,,,,,,-0.0514111575909477,0.09201966241975026,0.5586975244098839
-m2_tramos_final.csv,ventana_pct,principal,,informal,0.75,,,,,,,,0.0519639760214807,0.07828246299091435,0.6638009847430549
-m2_tramos_final.csv,ventana_pct,sin composición fija,,todos,0.75,,,,,,,,-0.0382071313598976,0.08148204940982945,0.46890243478938015
-m2_tramos_final.csv,ventana_pct,sin composición fija,,formal,0.75,,,,,,,,-0.0650040722543186,0.09201966241975025,0.7064150263646993
-m2_tramos_final.csv,ventana_pct,sin composición fija,,informal,0.75,,,,,,,,0.0135902741819302,0.07828246299091435,0.17360560287311758
-m2_tramos_final.csv,ventana_pct,deflactor: percentil 90 del salario formal (desvío del plan),,todos,0.75,,,,,,,,0.0093192857430484,0.0819194356040801,0.11376159606480787
-m2_tramos_final.csv,ventana_pct,deflactor: percentil 90 del salario formal (desvío del plan),,formal,0.75,,,,,,,,-0.0171861636440986,0.09997190689636509,0.17190993127613813
-m2_tramos_final.csv,ventana_pct,deflactor: percentil 90 del salario formal (desvío del plan),,informal,0.75,,,,,,,,0.0533492138684042,0.0779075639350547,0.6847757929239986
-m2_tramos_final.csv,ventana_pct,solo tiempo completo,,todos,0.75,,,,,,,,-0.0327766357033082,0.0740240287520762,0.4427837319295985
-m2_tramos_final.csv,ventana_pct,solo tiempo completo,,formal,0.75,,,,,,,,-0.0590232545331932,0.09121488789341245,0.6470791763967718
-m2_tramos_final.csv,ventana_pct,solo tiempo completo,,informal,0.75,,,,,,,,0.0328518117594117,0.056027393023093904,0.5863526747687605
-m2_tramos_final.csv,ventana_pct,contrafactual 2011–2019,,todos,0.75,,,,,,,,-0.0079787590981153,0.0554765403438194,0.1438222183406974
-m2_tramos_final.csv,ventana_pct,contrafactual 2011–2019,,formal,0.75,,,,,,,,-0.0474984196493756,0.0904934466860987,0.5248824239631061
-m2_tramos_final.csv,ventana_pct,contrafactual 2011–2019,,informal,0.75,,,,,,,,0.0681374167808115,0.033849012390624655,2.0129809400195056
+m2_tramos_final.csv,ventana_pct,principal,,todos,0.75,,,,,,,,-0.0160899624713082,0.0814821710272745,0.19746605016111332
+m2_tramos_final.csv,ventana_pct,principal,,formal,0.75,,,,,,,,-0.0514106663993326,0.0919578594081171,0.5590676721950163
+m2_tramos_final.csv,ventana_pct,principal,,informal,0.75,,,,,,,,0.051963952742167,0.07828243759529945,0.6638009027108686
+m2_tramos_final.csv,ventana_pct,sin composición fija,,todos,0.75,,,,,,,,-0.0382070198772397,0.08148217102727451,0.4689003667372912
+m2_tramos_final.csv,ventana_pct,sin composición fija,,formal,0.75,,,,,,,,-0.0650035810627037,0.0919578594081171,0.7068844520859502
+m2_tramos_final.csv,ventana_pct,sin composición fija,,informal,0.75,,,,,,,,0.0135902509026166,0.0782824375952994,0.17360536181659025
+m2_tramos_final.csv,ventana_pct,deflactor: percentil 90 del salario formal (desvío del plan),,todos,0.75,,,,,,,,0.0093015125311215,0.08190004664561405,0.11357151689265392
+m2_tramos_final.csv,ventana_pct,deflactor: percentil 90 del salario formal (desvío del plan),,formal,0.75,,,,,,,,-0.0172114607676882,0.09987453137323954,0.17233082880126385
+m2_tramos_final.csv,ventana_pct,deflactor: percentil 90 del salario formal (desvío del plan),,informal,0.75,,,,,,,,0.0533447052352996,0.0779026454262135,0.6847611521206391
+m2_tramos_final.csv,ventana_pct,solo tiempo completo,,todos,0.75,,,,,,,,-0.0327763356709132,0.07402435606014379,0.44277772094745227
+m2_tramos_final.csv,ventana_pct,solo tiempo completo,,formal,0.75,,,,,,,,-0.0590224400670409,0.091152487711847,0.6475132116374462
+m2_tramos_final.csv,ventana_pct,solo tiempo completo,,informal,0.75,,,,,,,,0.0328517813473449,0.05602735984629365,0.5863524791721579
+m2_tramos_final.csv,ventana_pct,contrafactual 2011–2019,,todos,0.75,,,,,,,,-0.0079786104545712,0.055442918860832704,0.14390675344128823
+m2_tramos_final.csv,ventana_pct,contrafactual 2011–2019,,formal,0.75,,,,,,,,-0.0474977647272221,0.0904295281334963,0.5252461857050019
+m2_tramos_final.csv,ventana_pct,contrafactual 2011–2019,,informal,0.75,,,,,,,,0.0681373857417266,0.0338490473095952,2.012977946425443
 m2_tramos_final.csv,ventana_pct,contrafactual 2023–2025,,todos,0.75,,,,,,,,-0.0404240185215189,0.07553690108718636,0.5351559031374692
 m2_tramos_final.csv,ventana_pct,contrafactual 2023–2025,,formal,0.75,,,,,,,,-0.0631493714156644,0.09641434842782964,0.6549789781853317
 m2_tramos_final.csv,ventana_pct,contrafactual 2023–2025,,informal,0.75,,,,,,,,0.003443653743488,0.034857903195518194,0.09879119016919993
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.0,completa,-0.0096233147749712,0.107314394487891,0.08967403507138143
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.25,completa,0.022932700975733,0.0129875108264674,1.7657502874991398
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.5,completa,0.0040734971840028,0.0107239358156937,0.379850947824728
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.75,completa,-0.0013517323965602,0.0091415439165122,0.1478669696175272
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.0,completa,-0.0035894362285793,0.0116406014829478,0.30835487614943513
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.25,completa,0.0005183834349568,0.0063422788273789,0.08173457034386401
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.5,completa,-2.4218240967967264e-05,0.0063356443397396,0.0038225379565675955
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.75,completa,0.0059442147041564,0.0050862097910572,1.1686923953879726
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.0,completa,-0.0050958888829137,0.0048468543035163,1.0513806613119627
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.25,completa,0.004600836627667,0.0046370078447006,0.9921994488159129
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.5,completa,-0.0032432017884284,0.0040310583376683,0.8045534241274159
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.75,completa,0.0023719689541666,0.004877775341858,0.4862808940403331
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,4.0,completa,0.0009436387290319,0.0054312313079429,0.1737430566899031
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.0,sin salarios múltiplos de 500.000,-0.0478765099640397,0.1081262865412476,0.4427832629374167
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.25,sin salarios múltiplos de 500.000,0.0108837839116166,0.0232413880589165,0.4682931967757865
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.5,sin salarios múltiplos de 500.000,-0.0005798375285681,0.014302984278192,0.04053961867609601
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.75,sin salarios múltiplos de 500.000,0.0008012805340733,0.0093742383877643,0.08547686765883503
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.0,sin salarios múltiplos de 500.000,0.001520311138297,0.0108587656845073,0.14000773038745076
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.25,sin salarios múltiplos de 500.000,-0.0004593128894804,0.0062209121590074,0.07383368833063339
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.5,sin salarios múltiplos de 500.000,0.0006509739836969,0.0036255120087191,0.1795536691455865
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.75,sin salarios múltiplos de 500.000,-0.0010201169611709,0.0043934767990272,0.232188994692489
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.0,sin salarios múltiplos de 500.000,0.0003602558921958,0.0025058820792582,0.14376410413631444
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.25,sin salarios múltiplos de 500.000,-0.0001857722607984,0.0028260069582524,0.06573666078772905
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.5,sin salarios múltiplos de 500.000,-0.0002206329260233,0.0014461203097523,0.15256885926807245
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.75,sin salarios múltiplos de 500.000,0.0003279183910675,0.0012508922779658,0.26214758604214955
-m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,4.0,sin salarios múltiplos de 500.000,-0.0001095594486236,0.0031809715715575,0.03444213384464684
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,0.25,,,,,,,,0.0705413344684551,0.0181042878441869,3.8963882520849995
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,0.25,,,,,,,,0.09036581291702,0.0153233186011828,5.89727429605521
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,0.25,,,,,,,,0.0660895814076608,0.0285487152318681,2.314975678271046
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,0.5,,,,,,,,0.1117548865145656,0.0298632613251545,3.7422197561668167
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,0.5,,,,,,,,0.1214076160192936,0.0235277311744885,5.160192247985979
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,0.5,,,,,,,,0.1107586490600305,0.0345388107806903,3.206788148072331
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,0.75,,,,,,,,0.1154496921080103,0.0213368437923656,5.410813953154525
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,0.75,,,,,,,,0.1214513431106575,0.0250869612232772,4.841213809425734
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,0.75,,,,,,,,0.1238572221735907,0.0329894186002679,3.7544530164161456
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,1.0,,,,,,,,0.1061095056992448,0.027716080847353,3.8284455253123815
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,1.0,,,,,,,,0.1114961754114982,0.0294728342498854,3.7830150458614864
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,1.0,,,,,,,,0.1207006421799365,0.0440307852717551,2.7412784358711773
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,1.25,,,,,,,,0.0900127024749084,0.0342047760523819,2.6315828624944393
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,1.25,,,,,,,,0.0947380173904377,0.0335836410347539,2.8209573015742526
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,1.25,,,,,,,,0.1130642032269679,0.0378259738504221,2.9890625863081706
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,1.5,,,,,,,,0.0837505933538673,0.0314481240103907,2.6631347970453008
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,1.5,,,,,,,,0.0879041064914848,0.0350373465719913,2.5088688240380326
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,1.5,,,,,,,,0.1093410884992748,0.0450400041994727,2.4276438344682685
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,2.0,,,,,,,,0.1073295340157194,0.0310513898615453,3.4565130415833196
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,2.0,,,,,,,,0.1130469135555384,0.0217601517718333,5.195134424653609
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,2.0,,,,,,,,0.1139934291290849,0.0491184752622513,2.3207851734089053
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,3.0,,,,,,,,0.0943505220699557,0.030002668937438,3.1447376320652265
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,3.0,,,,,,,,0.0987455865452526,0.0350608211256306,2.8164082692594543
-m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,3.0,,,,,,,,0.1178317947145122,0.0562675483539185,2.09413415301764
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,0.25,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,0.25,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,0.25,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,0.5,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,0.5,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,0.5,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,0.75,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,0.75,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,0.75,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,1.0,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,1.0,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,1.0,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,1.25,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,1.25,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,1.25,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,1.5,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,1.5,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,1.5,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,2.0,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,2.0,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,2.0,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,3.0,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,3.0,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,3.0,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,0.25,,,,,,,,-0.1514853176024151,0.07639059975806756,1.9830361076124008
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,0.25,,,,,,,,-0.2236722342238207,0.1054444174109695,2.121233534365868
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,0.25,,,,,,,,-0.0140462182223069,0.07133771444882896,0.19689750829320934
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,0.5,,,,,,,,-0.0365125021857056,0.06663548869404169,0.5479437894325883
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,0.5,,,,,,,,-0.0753916029833171,0.10174181350946801,0.741009034366202
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,0.5,,,,,,,,0.0385235618912034,0.0696636442716804,0.5529937788061421
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,0.75,,,,,,,,-0.0160900739539663,0.0814820494098294,0.1974677130792112
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,0.75,,,,,,,,-0.0514111575909477,0.09201966241975026,0.5586975244098839
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,0.75,,,,,,,,0.0519639760214807,0.07828246299091435,0.6638009847430549
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,1.0,,,,,,,,-0.022866967765426,0.062259213249169054,0.36728648776703254
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,1.0,,,,,,,,-0.0609880075686973,0.11034135623664035,0.5527212067060437
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,1.0,,,,,,,,0.0501381635184752,0.06500216361405076,0.7713306870240457
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,1.25,,,,,,,,-0.0408625623268863,0.06493861466111515,0.6292490614425527
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,1.25,,,,,,,,-0.0864903175095866,0.09827858334252561,0.8800525462210426
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,1.25,,,,,,,,0.045993677205021,0.0684011624299901,0.6724107540145448
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,1.5,,,,,,,,-0.0382636533259172,0.0594701240203956,0.6434096776525045
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,1.5,,,,,,,,-0.0822769227480278,0.09022806164732976,0.9118773167223717
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,1.5,,,,,,,,0.0453734596018863,0.06601976464728054,0.6872708475151359
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,2.0,,,,,,,,-0.0085838235775597,0.05322540403136415,0.16127305623648264
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,2.0,,,,,,,,-0.0380073789999989,0.081716509931456,0.4651126073773779
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,2.0,,,,,,,,0.0475851415192486,0.06369385453324221,0.7470915658654891
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,3.0,,,,,,,,-0.0154336771368455,0.0520307445895362,0.2966261055573926
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,3.0,,,,,,,,-0.0493720950254548,0.08121504082956535,0.6079181210912042
-m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,3.0,,,,,,,,0.0488205234322346,0.06338606232110511,0.7702091223921833
-m2_zonas.csv,efecto_salarial,23_ciudades,,todos,0.75,,,,,,,,0.1154496921080103,0.0213368437923656,5.410813953154525
-m2_zonas.csv,efecto_salarial,23_ciudades,,formal,0.75,,,,,,,,0.1214513431106575,0.0250869612232772,4.841213809425734
-m2_zonas.csv,efecto_salarial,23_ciudades,,informal,0.75,,,,,,,,0.1238572221735907,0.0329894186002679,3.7544530164161456
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.0,completa,-0.0096293502300783,0.1073349374541167,0.08971310235490317
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.25,completa,0.0229330164833188,0.0130090610398571,1.7628494795325143
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.5,completa,0.0040734603073603,0.0107213079904741,0.37994061088251324
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.75,completa,-0.0013516575856372,0.0091439650407809,0.1478196361872538
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.0,completa,-0.00358953426804,0.0116364466273858,0.30847340111475346
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.25,completa,0.0005183528876732,0.0063496348134042,0.08163507081997018
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.5,completa,-2.411894247053765e-05,0.0063357526653731,0.0038067998775197344
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.75,completa,0.005944156174386,0.0050862736417159,1.1686662167827617
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.0,completa,-0.0050959109331072,0.0048478632384055,1.0511663969265117
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.25,completa,0.0046008612558566,0.0046370347118166,0.9921990111767292
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.5,completa,-0.0032432120182104,0.0040321155539023,0.8043450081859892
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.75,completa,0.0023719880096096,0.0048777961296141,0.4862827282199792
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,4.0,completa,0.0009436180959215,0.0054438307010698,0.17333714947014497
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.0,sin salarios múltiplos de 500.000,-0.047883615377154,0.1081496411161314,0.44275334511500075
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.25,sin salarios múltiplos de 500.000,0.0108842903014016,0.0232490405008599,0.46816083876661607
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.5,sin salarios múltiplos de 500.000,-0.0005799039801909,0.0143045655998158,0.04053978264103088
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,1.75,sin salarios múltiplos de 500.000,0.0008013618821192,0.0093769777586373,0.08546057191839357
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.0,sin salarios múltiplos de 500.000,0.0015202129464431,0.0108539606045217,0.14006066557951094
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.25,sin salarios múltiplos de 500.000,-0.0004594015699969,0.0062218187896885,0.07383718258691045
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.5,sin salarios múltiplos de 500.000,0.0006510592020164,0.0036266225066556,0.17952218650316432
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,2.75,sin salarios múltiplos de 500.000,-0.0010201092028786,0.0043945533956789,0.23213034659714418
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.0,sin salarios múltiplos de 500.000,0.0003602321597662,0.0025061695823932,0.1437381421819851
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.25,sin salarios múltiplos de 500.000,-0.0001857530868032,0.0028269382679294,0.06570822182801163
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.5,sin salarios múltiplos de 500.000,-0.0002206647954901,0.0014465064257777,0.15255016608133057
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,3.75,sin salarios múltiplos de 500.000,0.0003279571877451,0.0012520498448853,0.26193620732019984
+m2_tramos_final_derrames.csv,cambio_2026,,,,,,,,,,4.0,sin salarios múltiplos de 500.000,-0.0001095866239137,0.0031817178822059,0.034442596097716584
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,0.25,,,,,,,,0.0705451022535717,0.0182340198158593,3.8688727425981013
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,0.25,,,,,,,,0.0903717511191874,0.0149372503395756,6.050092825970209
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,0.25,,,,,,,,0.0660912822413624,0.0285468597769209,2.3151857247288126
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,0.5,,,,,,,,0.1117530853616325,0.0300901806342684,3.7139386672329167
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,0.5,,,,,,,,0.1214046651470353,0.023953715778062,5.068301981700213
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,0.5,,,,,,,,0.1107603757226025,0.0345369271487935,3.207013039852092
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,0.75,,,,,,,,0.1154502723496436,0.0213374767832382,5.410680631195172
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,0.75,,,,,,,,0.121452088180569,0.025087774026817,4.841086660408595
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,0.75,,,,,,,,0.1238588689261334,0.0329912150575872,3.7542984915812845
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,1.0,,,,,,,,0.1061078398476983,0.0284730356459353,3.7266079095730644
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,1.0,,,,,,,,0.1114933247966704,0.0295985613505818,3.766849458528796
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,1.0,,,,,,,,0.1207022985808913,0.0440289782888953,2.7414285607289246
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,1.25,,,,,,,,0.0900132239232042,0.0343995391610829,2.6166985406897116
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,1.25,,,,,,,,0.0947384049721001,0.0339141400947719,2.793478021478854
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,1.25,,,,,,,,0.1130659126294015,0.0378241090477672,2.9892551464097448
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,1.5,,,,,,,,0.0837505803256895,0.0314481382229483,2.663133179202803
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,1.5,,,,,,,,0.0879039317001016,0.0350371558904824,2.5088774892250916
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,1.5,,,,,,,,0.1093427491529835,0.0450381925772451,2.427778356457123
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,2.0,,,,,,,,0.1073294834138049,0.0310514450636338,3.456505267109287
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,2.0,,,,,,,,0.1130465202747489,0.0217605808054219,5.1950139238279
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,2.0,,,,,,,,0.1139950994564946,0.0491166530868952,2.320905279413462
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,todos,3.0,,,,,,,,0.0943513868156881,0.0300679000507011,3.137944008613534
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,formal,3.0,,,,,,,,0.0987466626039805,0.0351552104773938,2.808877013194916
+m2_tramos_final_wbar.csv,efecto_salarial,estabilidad,,informal,3.0,,,,,,,,0.1178334317542503,0.056265762492386,2.0942297150988716
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,0.25,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,0.25,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,0.25,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,0.5,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,0.5,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,0.5,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,0.75,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,0.75,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,0.75,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,1.0,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,1.0,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,1.0,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,1.25,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,1.25,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,1.25,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,1.5,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,1.5,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,1.5,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,2.0,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,2.0,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,2.0,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,todos,3.0,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,formal,3.0,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_tramos_final_wbar.csv,empleo_pct,estabilidad,,informal,3.0,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,0.25,,,,,,,,-0.1514866030325777,0.07673121272196284,1.9742500823164697
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,0.25,,,,,,,,-0.2236736516645347,0.10556570122523344,2.1188098887090976
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,0.25,,,,,,,,-0.0140464175299432,0.0713374970223167,0.19690090227792856
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,0.5,,,,,,,,-0.0365122058224518,0.0665964898101678,0.5482602150132724
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,0.5,,,,,,,,-0.0753906691757446,0.10110394877852834,0.7456748236499688
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,0.5,,,,,,,,0.0385234292410118,0.06966349956238055,0.5529930233624826
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,0.75,,,,,,,,-0.0160899624713082,0.0814821710272745,0.19746605016111332
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,0.75,,,,,,,,-0.0514106663993326,0.0919578594081171,0.5590676721950163
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,0.75,,,,,,,,0.051963952742167,0.07828243759529945,0.6638009027108686
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,1.0,,,,,,,,-0.022866481219122,0.06205157629785185,0.36850766061705365
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,1.0,,,,,,,,-0.060986752979139,0.10991734282813939,0.554841951324228
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,1.0,,,,,,,,0.0501381102272552,0.0650021054781745,0.7713305570400312
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,1.25,,,,,,,,-0.0408625673002177,0.0649166537642489,0.6294620090649474
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,1.25,,,,,,,,-0.086490065218225,0.09823636589942135,0.8804281838639805
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,1.25,,,,,,,,0.0459936267090604,0.06840110734348775,0.6724105573042204
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,1.5,,,,,,,,-0.0382638114476802,0.059452332567335744,0.6436048813449428
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,1.5,,,,,,,,-0.0822770306630994,0.0901937265138575,0.9122256485372985
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,1.5,,,,,,,,0.045373430076677,0.0660197968565997,0.6872700649962878
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,2.0,,,,,,,,-0.0085837773058095,0.053210391012122604,0.16131768894263357
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,2.0,,,,,,,,-0.0380071133465539,0.08168749564805175,0.4652745569567522
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,2.0,,,,,,,,0.047585123667612,0.0636938350587296,0.7470915140175751
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,todos,3.0,,,,,,,,-0.0154335736929997,0.05203875874201625,0.29657843626732366
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,formal,3.0,,,,,,,,-0.0493717879276377,0.08123020471048815,0.6078008556497334
+m2_tramos_final_wbar.csv,ventana_pct,estabilidad,,informal,3.0,,,,,,,,0.0488205153814042,0.06338607110382945,0.7702088886599997
+m2_zonas.csv,efecto_salarial,23_ciudades,,todos,0.75,,,,,,,,0.1154502723496436,0.0213374767832382,5.410680631195172
+m2_zonas.csv,efecto_salarial,23_ciudades,,formal,0.75,,,,,,,,0.121452088180569,0.025087774026817,4.841086660408595
+m2_zonas.csv,efecto_salarial,23_ciudades,,informal,0.75,,,,,,,,0.1238588689261334,0.0329912150575872,3.7542984915812845
 m2_zonas.csv,efecto_salarial,otras_cabeceras,,todos,0.75,,,,,,,,0.1209891484817537,0.036501785458308,3.3146090516571136
 m2_zonas.csv,efecto_salarial,otras_cabeceras,,formal,0.75,,,,,,,,0.1319842839756345,0.0254172882503479,5.192697296251812
 m2_zonas.csv,efecto_salarial,otras_cabeceras,,informal,0.75,,,,,,,,0.0922778617362463,0.0624619802356388,1.4773444804043454
 m2_zonas.csv,efecto_salarial,rural,,todos,0.75,,,,,,,,0.1171610241032051,0.050862297125821,2.303494547510843
 m2_zonas.csv,efecto_salarial,rural,,formal,0.75,,,,,,,,0.1242779896499794,0.0355300090526972,3.497831634820398
 m2_zonas.csv,efecto_salarial,rural,,informal,0.75,,,,,,,,0.1238417190290731,0.0634154668680246,1.9528630024407605
-m2_zonas.csv,empleo_pct,23_ciudades,,todos,0.75,,,,,,,,-0.0107027559283995,0.0542751256874876,0.19719449366225741
-m2_zonas.csv,empleo_pct,23_ciudades,,formal,0.75,,,,,,,,-0.0438277022207804,0.0708844626908275,0.6182977278383424
-m2_zonas.csv,empleo_pct,23_ciudades,,informal,0.75,,,,,,,,0.0515842664880238,0.06162672783080445,0.837043735790222
+m2_zonas.csv,empleo_pct,23_ciudades,,todos,0.75,,,,,,,,-0.0107027559283996,0.05427512568748765,0.1971944936622591
+m2_zonas.csv,empleo_pct,23_ciudades,,formal,0.75,,,,,,,,-0.0438277022207804,0.0708844626908271,0.6182977278383459
+m2_zonas.csv,empleo_pct,23_ciudades,,informal,0.75,,,,,,,,0.0515842664880238,0.06162672783080465,0.8370437357902192
 m2_zonas.csv,empleo_pct,otras_cabeceras,,todos,0.75,,,,,,,,-0.0154857701193241,0.0571844793238077,0.27080372685804777
 m2_zonas.csv,empleo_pct,otras_cabeceras,,formal,0.75,,,,,,,,-0.0159345044956905,0.08153963817998719,0.19542034832822464
 m2_zonas.csv,empleo_pct,otras_cabeceras,,informal,0.75,,,,,,,,-0.0150669578174996,0.10138066932915954,0.14861765972939753
 m2_zonas.csv,empleo_pct,rural,,todos,0.75,,,,,,,,-0.0259612847967755,0.06647899367759395,0.3905186188990926
 m2_zonas.csv,empleo_pct,rural,,formal,0.75,,,,,,,,-0.0681012885036295,0.13984258973950758,0.48698532135657296
 m2_zonas.csv,empleo_pct,rural,,informal,0.75,,,,,,,,-0.0069642065323306,0.12582936759794405,0.055346431960009226
-m2_zonas.csv,ventana_pct,23_ciudades,,todos,0.75,,,,,,,,-0.0160900739539663,0.0814820494098294,0.1974677130792112
-m2_zonas.csv,ventana_pct,23_ciudades,,formal,0.75,,,,,,,,-0.0514111575909477,0.09201966241975026,0.5586975244098839
-m2_zonas.csv,ventana_pct,23_ciudades,,informal,0.75,,,,,,,,0.0519639760214807,0.07828246299091435,0.6638009847430549
+m2_zonas.csv,ventana_pct,23_ciudades,,todos,0.75,,,,,,,,-0.0160899624713082,0.0814821710272745,0.19746605016111332
+m2_zonas.csv,ventana_pct,23_ciudades,,formal,0.75,,,,,,,,-0.0514106663993326,0.0919578594081171,0.5590676721950163
+m2_zonas.csv,ventana_pct,23_ciudades,,informal,0.75,,,,,,,,0.051963952742167,0.07828243759529945,0.6638009027108686
 m2_zonas.csv,ventana_pct,otras_cabeceras,,todos,0.75,,,,,,,,-0.0034024113352395,0.0485500251776894,0.07008052668946994
 m2_zonas.csv,ventana_pct,otras_cabeceras,,formal,0.75,,,,,,,,0.0091291665286225,0.0934191965543872,0.0977225973390559
 m2_zonas.csv,ventana_pct,otras_cabeceras,,informal,0.75,,,,,,,,-0.0151059681467866,0.09536095810408515,0.15840830930304461
 m2_zonas.csv,ventana_pct,rural,,todos,0.75,,,,,,,,-0.0288082741954472,0.0658871509129071,0.4372366052605219
 m2_zonas.csv,ventana_pct,rural,,formal,0.75,,,,,,,,-0.0722565376039316,0.1254342151320762,0.5760512594418431
 m2_zonas.csv,ventana_pct,rural,,informal,0.75,,,,,,,,-0.0092185826698197,0.12647151796325068,0.07289058294135743
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,1.0,,-0.0096233147749712,0.107314394487891,0.08967403507138143
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,1.25,,0.022932700975733,0.0129875108264674,1.7657502874991398
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,1.5,,0.0040734971840028,0.0107239358156937,0.379850947824728
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,1.75,,-0.0013517323965602,0.0091415439165122,0.1478669696175272
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,2.0,,-0.0035894362285793,0.0116406014829478,0.30835487614943513
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,2.25,,0.0005183834349568,0.0063422788273789,0.08173457034386401
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,2.5,,-2.4218240967967264e-05,0.0063356443397396,0.0038225379565675955
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,2.75,,0.0059442147041564,0.0050862097910572,1.1686923953879726
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,3.0,,-0.0050958888829137,0.0048468543035163,1.0513806613119627
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,3.25,,0.004600836627667,0.0046370078447006,0.9921994488159129
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,3.5,,-0.0032432017884284,0.0040310583376683,0.8045534241274159
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,3.75,,0.0023719689541666,0.004877775341858,0.4862808940403331
-m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,4.0,,0.0009436387290319,0.0054312313079429,0.1737430566899031
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,1.0,,-0.0096293502300783,0.1073349374541167,0.08971310235490317
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,1.25,,0.0229330164833188,0.0130090610398571,1.7628494795325143
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,1.5,,0.0040734603073603,0.0107213079904741,0.37994061088251324
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,1.75,,-0.0013516575856372,0.0091439650407809,0.1478196361872538
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,2.0,,-0.00358953426804,0.0116364466273858,0.30847340111475346
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,2.25,,0.0005183528876732,0.0063496348134042,0.08163507081997018
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,2.5,,-2.411894247053765e-05,0.0063357526653731,0.0038067998775197344
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,2.75,,0.005944156174386,0.0050862736417159,1.1686662167827617
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,3.0,,-0.0050959109331072,0.0048478632384055,1.0511663969265117
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,3.25,,0.0046008612558566,0.0046370347118166,0.9921990111767292
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,3.5,,-0.0032432120182104,0.0040321155539023,0.8043450081859892
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,3.75,,0.0023719880096096,0.0048777961296141,0.4862827282199792
+m2_zonas_derrames.csv,cambio_2026,,23_ciudades,,,,,,,,4.0,,0.0009436180959215,0.0054438307010698,0.17333714947014497
 m2_zonas_derrames.csv,cambio_2026,,otras_cabeceras,,,,,,,,1.0,,0.0149580768865649,0.0702296471309956,0.21298806839602086
 m2_zonas_derrames.csv,cambio_2026,,otras_cabeceras,,,,,,,,1.25,,0.0151311453690335,0.009050740813895,1.6718129134582729
 m2_zonas_derrames.csv,cambio_2026,,otras_cabeceras,,,,,,,,1.5,,0.0021921324580265,0.006202230590946,0.3534425922871312
@@ -551,9 +551,9 @@ m2_zonas_derrames.csv,cambio_2026,,rural,,,,,,,,3.25,,0.0003482927588926,0.00088
 m2_zonas_derrames.csv,cambio_2026,,rural,,,,,,,,3.5,,-7.299874406447717e-05,0.0005481936738392,0.1331623248280856
 m2_zonas_derrames.csv,cambio_2026,,rural,,,,,,,,3.75,,0.0002129137167473,0.0004803695811761,0.44322897429520497
 m2_zonas_derrames.csv,cambio_2026,,rural,,,,,,,,4.0,,0.0001402095478161,0.0011463493165041,0.12230961871524659
-m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,todos,,,,,,,,,-0.0047830141909246,0.0637182905187889,0.07506501119194671
-m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,formal,,,,,,,,,0.0278931977250899,0.045703984745909,0.6103012216585042
-m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,informal,,,,,,,,,-0.0666512243055234,0.0963257673650977,0.6919355654121011
-m2_zonas_diferencias.csv,diferencia,,rural,todos,,,,,,,,,-0.0152585288683759,0.0997073418174459,0.15303315272723578
-m2_zonas_diferencias.csv,diferencia,,rural,formal,,,,,,,,,-0.024273586282849,0.1454541790838532,0.16688132603502212
-m2_zonas_diferencias.csv,diferencia,,rural,informal,,,,,,,,,-0.0585484730203544,0.1207744656338822,0.4847752603421923
+m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,todos,,,,,,,,,-0.0047830141909245,0.0637182905187887,0.07506501119194535
+m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,formal,,,,,,,,,0.0278931977250899,0.0457039847459091,0.6103012216585028
+m2_zonas_diferencias.csv,diferencia,,otras_cabeceras,informal,,,,,,,,,-0.0666512243055234,0.096325767365098,0.691935565412099
+m2_zonas_diferencias.csv,diferencia,,rural,todos,,,,,,,,,-0.0152585288683759,0.0997073418174457,0.15303315272723608
+m2_zonas_diferencias.csv,diferencia,,rural,formal,,,,,,,,,-0.024273586282849,0.1454541790838537,0.16688132603502157
+m2_zonas_diferencias.csv,diferencia,,rural,informal,,,,,,,,,-0.0585484730203544,0.1207744656338824,0.4847752603421915

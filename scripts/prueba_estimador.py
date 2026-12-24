@@ -151,6 +151,7 @@ FILAS = [  # (mes, P6430, P6920, P6500): ocupadas de Bogotá
     (5, 1, 1, 98), (5, 1, 1, 99), (5, 1, 1, 999_999_999), (5, 1, 1, 100_000_000),  # 0–2 «no sabe/no informa»; 3 salario alto
     (5, 1, 3, 2_000_000), (5, 1, 2, 2_000_000),                                    # 4 pensionada: formal; 5 no cotiza
     (5, 8, 1, 2_000_000), (5, 7, 1, 2_000_000),                                    # jornalero: 8 hasta 2021, 7 desde 2022
+    (5, 1, 1, 999), (5, 1, 1, 9_999), (5, 1, 1, 99_999),                           # 8–10 otros «no informa»
     *((m, 1, 1, 2_000_000) for m in range(1, 10))]                                 # los meses que exige leer
 RURAL = "Rural (centros poblados y disperso)"
 
@@ -165,7 +166,7 @@ def geih_falsa(a, **_):
 with mock.patch.object(funciones.dd.geih, "load", geih_falsa):
     c = {a: funciones.leer(a) for a in (2015, 2021, 2022)}   # leer y no cargar: sin tocar data/cache/
 for v in ("salario", "INGLABO"):
-    assert c[2021][v].iloc[:4].isna().tolist() == [True, True, True, False], v
+    assert c[2021][v].iloc[:4].isna().tolist() == [True, True, True, False] and c[2021][v].iloc[8:].isna().tolist() == [True] * 3 + [False] * 9, v
 assert c[2021]["estado"].iloc[4:6].tolist() == ["formal", "informal"] and c[2021]["asal_formal"].iloc[4]
 assert c[2021]["asalariado"].iloc[6:8].tolist() == [True, False]
 assert c[2022]["asalariado"].iloc[6:8].tolist() == [False, True]
