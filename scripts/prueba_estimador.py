@@ -94,6 +94,7 @@ assert all(np.isclose(m11.razon({k: s * v for k, v in c.items()}, 2016), 1 / 11)
 p90 = m02.indice_p90({a: d.assign(salario=d["salario"].where(d["asal_formal"], d["salario"] * (1 + d["anio"] % 3))) for a, d in QUIETO.items()}
                      | {2026: anio(2026, 2 * R)})
 assert all(np.isclose(p90[t] / p90[t - 1], SMLV[t] / SMLV[t - 1]) for t in [*NORMALES, 2026])
+assert np.isclose(np.mean(R * SMLV[2024] <= m02.p90_formal(anio(2024))), 0.9, atol=0.021)   # deja debajo a 9 de cada 10
 
 # 3e. Un salario justo en el borde de un tramo cae en el que empieza ahí (780.000 en 2024 son 0,6 mínimos)
 borde = m02.tramos(anio(2024, np.array([0.6])), 1.0, SMLV[2024]).query("grupo == 'todos' and empleos > 0")["tramo"]
@@ -145,6 +146,14 @@ assert np.isclose(np.average(r26["P3042"].eq(10), weights=r26["fex"]), 0.4)
 d = pd.concat([gente(2025, 4), gente(2026, 6).query("mes % 2 or P3042 == 3")], ignore_index=True)
 k = ["anio", "area", "mujer", "edad", "mes"]
 assert np.allclose(reponderar(d).groupby(k)["fex"].sum(), d.groupby(k)["fex"].sum())
+# quien tiene en 2026 una educación que no hay en su celda en 2025 conserva su peso antes de ajustar el total: 4 + 6 + 1 pasan a 10
+d = pd.concat([gente(2025, 4), gente(2026, 5)], ignore_index=True)
+d.loc[d.index[-len(celdas):], "P3042"] = 7   # la última persona de cada celda
+r26 = reponderar(d).query("anio == 2026")
+assert np.isclose(np.average(r26["P3042"].eq(7), weights=r26["fex"]), 1 / 11)
+# los grupos de edad: 15–24, 25–34, 35–44, 45–54 y 55 o más
+x = funciones.celda(pd.DataFrame({"area": 11, "mujer": 0, "edad": [15, 24, 25, 34, 35, 44, 45, 54, 55, 99]}))
+assert (x - 1100).tolist() == [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]
 
 # 6. Las reglas por año de funciones.leer, con filas inventadas en lugar de la GEIH: ningún assert de la corrida
 # completa falla si una se rompe (las bandas y los estados siguen sumando 1)
@@ -282,7 +291,7 @@ assert np.allclose(m01.deciles(d)[1][[0, 9]] / SMLV[2024], [R[[0, 4]], R[[-5, -1
 # un desempleado y un inactivo en mayo, y un asalariado de enero que no cuenta
 m0, m = SMLV[2023], SMLV[2024]
 d = pd.DataFrame([  # mes, fex, estado, P6430, P6920, salario, horas, meses en la empresa
-    (5, 1, "formal", 1, 1, 0.5 * m0, 40, 1), (5, 2, "formal", 1, 1, m0, 40, 12), (5, 3, "formal", 1, 1, m, 40, 12),
+    (5, 1, "formal", 1, 1, 0.5 * m0, 40, 1), (5, 2, "formal", 1, 1, m0, 40, 5), (5, 3, "formal", 1, 1, m, 40, 12),
     (5, 4, "formal", 1, 1, 2 * m, 40, 12), (5, 10, "formal", 1, 1, m, 20, 1), (5, 2, "informal", 1, 2, m, 40, 12),
     (5, 3, "formal", 4, 1, np.nan, 40, 12), (5, 1, "informal", 5, 2, np.nan, 40, 12), (5, 4, "desempleo", *[np.nan] * 5),
     (5, 10, "inactividad", *[np.nan] * 5), (1, 100, "formal", 1, 1, 0.5 * m0, 40, 12)],
@@ -300,9 +309,13 @@ assert np.allclose(m08.estados(d), np.array([20, 2, 3, 1, 4, 10]) / 40)
 assert m02.grupos(d)["informal"].nonzero()[0].tolist() == [5]
 x = m08.como_cuenta_propia(d.assign(INGLABO=1e6))
 assert all(x.index[x[v]].tolist() == [6] for v in ("asalariado", "asal_formal")) and x.index[x["salario"].notna()].tolist() == [6]
+assert m08.como_cuenta_propia(d.assign(INGLABO=0.0))["salario"].isna().all()   # quien reporta cero se reparte como quien no reporta
 
 # 16. La simulación de § 8 (12): sin correlación entre años, 2026 queda como el más extremo una de cada 13 veces, más o menos
 # (no es exacto: su contrafactual promedia 12 años y no 11), y con correlación, más
 assert np.isclose(m12.falso_extremo(0.0, 50_000), 1 / 13, atol=0.01) and m12.falso_extremo(0.6, 50_000) > 0.1
+z = np.random.default_rng(0).standard_normal((2_000, 13))   # la misma cuenta, simulación por simulación
+assert np.isclose(m12.falso_extremo(0.0, 2_000), np.mean([
+    abs(v[-1] - v[:-1].mean()) > max(abs(v[i] - np.delete(v[:-1], i).mean()) for i in range(12)) for v in z]))
 
 print("prueba_estimador: todo bien")
