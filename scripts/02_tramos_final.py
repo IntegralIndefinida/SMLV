@@ -50,7 +50,7 @@ def tramos(d: pd.DataFrame, factor: float, minimo: float) -> pd.DataFrame:
     for g, todos_g in grupos(d).items():
         m = todos_g & con_salario
         x = d[m]
-        # Los asalariados sin salario reportado (de 0,5 % a 8 % según el año) se reparten en proporción a los que sí
+        # Los asalariados sin salario reportado (de 0,6 % a 8 % según el año) se reparten en proporción a los que sí
         sin[g] = 1 - x["fex"].sum() / d.loc[todos_g, "fex"].sum()
         escala = 1 / (1 - sin[g])
         r = x["salario"].to_numpy() * factor / minimo
