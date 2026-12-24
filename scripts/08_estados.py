@@ -1,4 +1,4 @@
-"""§ 6.3 y § 6.5 del artículo: adónde fueron los empleos (seis estados de la población) y efecto faro en los cuenta
+"""§ 6.3, § 6.5 y § 6.7 del artículo: adónde fueron los empleos (seis estados de la población) y efecto faro en los cuenta
 propia (§ 6.1).
 
 Estados: la población de 15 años o más de las 23 ciudades, febrero–septiembre, se reparte en seis estados que suman uno:
