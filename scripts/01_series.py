@@ -24,7 +24,6 @@ from funciones import EDADES, MESES, NORMALES, SALIDA, SMLV, TOL, b, cargar, ipc
 ANIOS = [*range(2010, 2020), *range(2021, 2027)]
 # Ventana febrero–septiembre (MESES), la de todo el artículo: P6500 es el salario del mes anterior. Tiempo completo es 40
 # horas o más a la semana
-ESTADOS = ["formal", "informal", "desempleo", "inactividad"]
 BANDAS = ["bajo_ant", "entre", "en_min", "sobre"]
 
 
@@ -54,10 +53,6 @@ def indicadores(d: pd.DataFrame) -> dict:
     ind["horas_formal"] = (af & b(horas.notna()), horas.fillna(0).to_numpy(dtype=float))
     ind["contratado_en_el_anio"] = (af & b(d["P6426"].notna()), b(d["P6426"] < d["mes"]))
 
-    # Estados laborales de toda la población en edad de trabajar
-    todos = np.ones(len(d), dtype=bool)
-    for e in ESTADOS:
-        ind[e] = (todos, b(d["estado"].eq(e)))
     ind["ocupados_cotizan"] = (ocupado & b(d["P6920"].isin([1, 2])), b(d["P6920"].eq(1)))     # § 1: los que no cotizan
     return ind
 
@@ -186,11 +181,10 @@ def main():
                             "máximo de los 12 años normales": o2.loc[NORMALES].max(),
                             "2026": t2.loc[("composicion_fija", 2026)], "2026 sin reponderar": o2.loc[2026]}).T
 
-    # Autoverificación: bandas y estados suman 1
+    # Autoverificación: las bandas suman 1
     t = niv.pivot_table(index=["variante", "anio"], columns="indicador", values="valor")
     for g in ("asalariados", "formal", "informal"):
         assert np.allclose(t[[f"{k}_{g}" for k in BANDAS]].sum(axis=1), 1.0), f"las bandas de {g} no suman 1"
-    assert np.allclose(t[ESTADOS].sum(axis=1), 1.0), "los estados no suman 1"
 
     # Vara del ruido: cambio de 2026 frente a los cambios anuales entre años comparables (mismo marco y sin
     # pandemia): 2011–2019 dentro del empalme y 2023–2025 dentro del marco 2018

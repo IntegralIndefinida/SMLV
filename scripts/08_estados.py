@@ -122,7 +122,6 @@ def main():
                 "max_placebos": nor.max(), "p": m02.p_rango(nor, v)}
     acum = pd.DataFrame([acumulacion(asal, "informal", 0.95, 1.05, "asalariados informales"),
                          acumulacion(perfil, "todos", 0.95, 1.05, "cuenta propia"),
-                         acumulacion(perfil, "informal", 0.95, 1.05, "cuenta propia que no cotizan"),
                          acumulacion(perfil, "todos", 0.0, 0.5, "cuenta propia"),
                          acumulacion(perfil, "todos", 1.25, 1.75, "cuenta propia")])
     # Prueba del deflactor de § 6.6: el crecimiento del percentil 90 del salario de los asalariados formales en lugar

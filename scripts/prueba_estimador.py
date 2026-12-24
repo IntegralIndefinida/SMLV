@@ -78,7 +78,7 @@ assert np.allclose([x["min_normales"], x["max_normales"]], [-MASA * 12 / 11, MAS
 sale = np.where((R >= 0.8) & (R < 1), 2.025, R)
 g = sale[sale < 1 + m02.WBAR].mean() / R[R < 1 + m02.WBAR].mean() - 1
 res, _ = m02.estimar(QUIETO | {2015: anio(2015, sale)}, PRECIOS)
-assert np.isclose(m02.efectos(res, "todos")["salarial"]["2015"], g - (1 / (1 + g) - 1) / 11)
+assert np.isclose(res[res["grupo"].eq("todos") & res["wbar"].eq(m02.WBAR)].set_index("evento")["efecto_salarial"]["2015"], g - (1 / (1 + g) - 1) / 11)
 
 # 3c. contra_normales (08 y 09) y efecto (11 y 12) también comparan cada año normal con los otros once: un cambio de 1
 # solo en 2015
@@ -128,7 +128,7 @@ assert all((bajo <= t <= alto) == (m02.p_rango(nor, 0.3 - t) > 1 / 13) for t in 
 # 4b. La diferencia entre zonas (04 y 05) mide todos los eventos con el b₋₁ de 2026, no cada uno con el suyo
 x = pd.DataFrame({"evento": ["2015", "2026_cf"], "grupo": "todos", "wbar": m02.WBAR, "total": 0.02,
                   "bajo_minimo_antes": [0.01, 0.4], "efecto_salarial": 0.0})
-assert np.allclose(m02.efectos(x, "todos")["empleo"], 0.05)
+assert np.allclose(m02.efectos(x, "todos"), 0.05)
 x = m02.frente_a_placebos(pd.Series({**dict.fromkeys(map(str, NORMALES), 0.0), "2015": -1.0, "2016": 2.0, "2026_cf": 0.5}))
 assert np.allclose([x["diferencia"], x["min_normales"], x["max_normales"], x["p_rango"]], [0.5, -1, 2, 3 / 13])
 
@@ -224,7 +224,7 @@ def escalera(a):
 
 
 sube = {a: escalera(a) for a in ANIOS}
-total = lambda res: m02.efectos(res, "formal")["empleo"]["2026_cf"] * res.query("evento == '2026_cf' and grupo == 'formal'")["bajo_minimo_antes"].iloc[0]
+total = lambda res: m02.efectos(res, "formal")["2026_cf"] * res.query("evento == '2026_cf' and grupo == 'formal'")["bajo_minimo_antes"].iloc[0]
 with np.errstate(invalid="ignore", divide="ignore"):   # no hay informales: su salario medio es 0 / 0
     fija = m02.con_composicion_fija(sube)
     assert fija["2026_cf"]["anio"].eq(2026).all()   # con 2025 en su lugar los efectos de aquí serían los mismos
@@ -290,7 +290,7 @@ ind = m01.indicadores(d)
 v = m01.niveles(m01.sumas(d, ind), ind, "").set_index("indicador")["valor"]
 espera = {"bajo_min_formal": 0.3, "bajo_ant_formal": 0.1, "entre_formal": 0.2, "en_min_formal": 0.3, "sobre_formal": 0.4,
           "en_min_asalariados": 5 / 12, "en_min_informal": 1, "cotiza_indep": 3 / 4, "horas_formal": 30, "contratado_en_el_anio": 11 / 20,
-          "formal": 23 / 40, "informal": 3 / 40, "desempleo": 4 / 40, "inactividad": 10 / 40, "ocupados_cotizan": 23 / 26}
+          "ocupados_cotizan": 23 / 26}
 assert np.allclose(v[list(espera)], list(espera.values()))
 # los seis estados de 08 (tabla 8) con la misma gente; el patrón va en otros ocupados
 assert np.allclose(m08.estados(d), np.array([20, 2, 3, 1, 4, 10]) / 40)

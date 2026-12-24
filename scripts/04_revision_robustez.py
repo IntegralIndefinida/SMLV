@@ -154,7 +154,7 @@ def main():
         res, _ = m02.estimar(dd, precios)
         resumen += m02.resumir(res, NOR, WBAR, "2026_cf", nombre)
         for g in m02.GRUPOS:
-            efectos[(nombre, g)] = m02.efectos(res, g)["empleo"]
+            efectos[(nombre, g)] = m02.efectos(res, g)
     pd.DataFrame(resumen).to_csv(SALIDA / "m2_rev_bogota_resumen.csv", index=False)
     desc = pd.DataFrame([describir(dd[2025], nombre, precios[2026] / precios[2025]) for nombre, dd in sub.items()])
     desc.to_csv(SALIDA / "m2_rev_bogota_descriptivos.csv", index=False)

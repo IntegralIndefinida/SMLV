@@ -6,7 +6,7 @@ composición educativa. Por zona:
 - los estadísticos de 02: efecto salarial, efecto sobre el empleo y su banda, elasticidad de la ventana;
 - el perfil de derrames de la zona (bandas de 0,25 desde el mínimo), para ver si la ventana del salario basta fuera de
   las ciudades;
-- la diferencia con las 23 ciudades y su posición entre esa misma diferencia en los 12 años normales (como Bogotá en 04);
+- la diferencia de empleo con las 23 ciudades y su posición entre esa misma diferencia en los 12 años normales (como Bogotá en 04);
 - la mordida del mínimo en 2025: razón mínimo / mediana y fracción de asalariados bajo el mínimo.
 Las otras cabeceras usan solo los departamentos que la encuesta cubre todos los años: las capitales de Arauca, Casanare,
 Putumayo y la Amazonía entran en 2014 y moverían el año normal 2014. La zona rural tiene los mismos 24 departamentos
@@ -60,10 +60,9 @@ def main():
     dif = []
     for zona in ZONAS[1:]:
         for g in m02.GRUPOS:
-            for medida in ("empleo", "salarial"):
-                dif.append({"zona": zona, "grupo": g, "medida": medida, "zona_2026": ef[(zona, g)][medida]["2026_cf"],
-                            "ciudades_2026": ef[("23_ciudades", g)][medida]["2026_cf"],
-                            **m02.frente_a_placebos(ef[(zona, g)][medida] - ef[("23_ciudades", g)][medida])})
+            dif.append({"zona": zona, "grupo": g, "zona_2026": ef[(zona, g)]["2026_cf"],
+                        "ciudades_2026": ef[("23_ciudades", g)]["2026_cf"],
+                        **m02.frente_a_placebos(ef[(zona, g)] - ef[("23_ciudades", g)])})
     dif, der, muestra = pd.DataFrame(dif), pd.concat(der, ignore_index=True), pd.DataFrame(muestra)
 
     final.to_csv(SALIDA / "m2_zonas.csv", index=False)

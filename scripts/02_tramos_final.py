@@ -150,11 +150,11 @@ def contra_normales(cambio: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({ev: c - cambio[[n for n in nor if n != ev]].mean(axis=1) for ev, c in cambio.items()})
 
 
-def efectos(res: pd.DataFrame, grupo: str) -> pd.DataFrame:
+def efectos(res: pd.DataFrame, grupo: str) -> pd.Series:
     """Por evento, con W̄ = WBAR: efecto sobre el empleo asalariado total, en fracción del b₋₁ de 2026 como en `resumir`
-    (el de cada año normal puede ser casi cero e inflar su efecto), y efecto salarial."""
+    (el de cada año normal puede ser casi cero e inflar su efecto)."""
     x = res[(res["grupo"] == grupo) & (res["wbar"] == WBAR)].set_index("evento")
-    return pd.DataFrame({"empleo": x["total"] / x["bajo_minimo_antes"]["2026_cf"], "salarial": x["efecto_salarial"]})
+    return x["total"] / x["bajo_minimo_antes"]["2026_cf"]
 
 
 def frente_a_placebos(s: pd.Series) -> dict:

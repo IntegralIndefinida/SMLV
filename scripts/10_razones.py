@@ -13,7 +13,7 @@ import pandas as pd
 
 from funciones import SALIDA
 
-IDS = ["variante", "zona", "grupo", "wbar", "estado", "quien", "desde", "hasta", "indicador", "banda", "medida",
+IDS = ["variante", "zona", "grupo", "wbar", "estado", "quien", "desde", "hasta", "indicador", "banda",
        "muestra"]
 
 # (columna del efecto, cómo sacar el mayor |falso 2026|, columna del p de rango) según las columnas de cada salida
