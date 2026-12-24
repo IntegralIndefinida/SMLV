@@ -87,7 +87,7 @@ uno = pd.DataFrame(0.0, index=[0], columns=[*map(str, NORMALES), "2026_cf"]).ass
 assert np.allclose(m02.contra_normales(uno)[["2015", "2016", "2026_cf"]], [[1, -1 / 11, -1 / 12]])
 c = {**dict.fromkeys(NORMALES, 0.0), 2015: 1.0, "2026_cf": 0.0}
 assert np.allclose([m11.efecto(c, ev) for ev in (2015, 2016, "2026_cf")], [1, -1 / 11, -1 / 12])
-assert all(np.isclose(m11.razon({k: s * v for k, v in c.items()}, 2016), 1 / 11) for s in (1, -1))   # el mayor en valor absoluto
+assert all(np.isclose(m11.razon({k: s * v for k, v in c.items()}, 2016), 1 / 11) for s in (2, -2))   # el mayor en valor absoluto
 
 # 3d. El índice del percentil 90 (02): si los salarios formales siguen al mínimo, crece lo mismo que él, hagan lo que hagan los
 # informales; 2026 sale de «2026_cf»
@@ -274,10 +274,12 @@ assert (m02.sin_comercio(d)[["asalariado", "asal_formal"]].to_numpy() == np.c_[q
 with mock.patch.object(funciones, "ipc", lambda: pd.Series({(2024, k): float(k) for k in range(1, 13)})):
     assert funciones.ipc_ene_ago([2024]) == {2024: 4.5}
 
-# 13. Quien no reporta ingreso se reparte como los que sí, y el familiar sin remuneración no gana el mínimo (06)
-d = pd.DataFrame({"estado": "informal", "mes": [5, 5, 6, 6], "fex": 1.0, "P6430": [4, 4, 4, 6], "INGLABO": [SMLV[2026], 3e6, np.nan, np.nan]})
+# 13. Quien no reporta ingreso se reparte como los que sí, y el familiar sin remuneración no gana el mínimo (06); no cuentan
+# quien gana más o menos que el mínimo, el de enero ni el inactivo
+d = pd.DataFrame({"estado": [*["informal"] * 6, "inactividad"], "mes": [5, 5, 6, 6, 6, 1, 5], "fex": 1.0, "P6430": [4, 4, 4, 6, 4, 4, np.nan],
+                  "INGLABO": [SMLV[2026], 3e6, np.nan, np.nan, 1e6, SMLV[2026], np.nan]})
 x = m06.fila(d, 2026)
-assert np.allclose([x["gana_minimo"], x["ocupados_millones"]], [1 / 3, 2e-6])
+assert np.allclose([x["gana_minimo"], x["ocupados_millones"]], [1 / 4, 2.5e-6])
 
 # 14. Los deciles de 01 (tablas 2, 3 y A2): con pesos, el decil sale de la masa acumulada y no del número de personas
 x, w = np.arange(1.0, 12), np.array([1.0] * 9 + [0.5, 0.5])   # las dos últimas personas suman el décimo decil
@@ -287,14 +289,15 @@ d = pd.concat([anio(2024), anio(2024, 3 * R).assign(mes=1)])   # solo cuentan lo
 d["salario"] = d["salario"].where(d["asal_formal"], 3 * d["salario"])
 assert np.allclose(m01.deciles(d)[1][[0, 9]] / SMLV[2024], [R[[0, 4]], R[[-5, -1]]])
 
-# 15. Los indicadores de 01 (figura 2 y tablas 2 y 3), con seis asalariados de tiempo completo o parcial, dos independientes,
+# 15. Los indicadores de 01 (figura 2 y tablas 2 y 3), con seis asalariados de tiempo completo o parcial, tres independientes,
 # un desempleado y un inactivo en mayo, y un asalariado de enero que no cuenta
 m0, m = SMLV[2023], SMLV[2024]
 d = pd.DataFrame([  # mes, fex, estado, P6430, P6920, salario, horas, meses en la empresa
-    (5, 1, "formal", 1, 1, 0.5 * m0, 40, 1), (5, 2, "formal", 1, 1, m0, 40, 5), (5, 3, "formal", 1, 1, m, 40, 12),
+    (5, 1, "formal", 1, 1, 0.9 * m0, 40, 1), (5, 2, "formal", 1, 1, m0, 40, 5), (5, 3, "formal", 1, 1, m, 40, 12),
     (5, 4, "formal", 1, 1, 2 * m, 40, 12), (5, 10, "formal", 1, 1, m, 20, 1), (5, 2, "informal", 1, 2, m, 40, 12),
     (5, 3, "formal", 4, 1, np.nan, 40, 12), (5, 1, "informal", 5, 2, np.nan, 40, 12), (5, 4, "desempleo", *[np.nan] * 5),
-    (5, 10, "inactividad", *[np.nan] * 5), (1, 100, "formal", 1, 1, 0.5 * m0, 40, 12)],
+    (5, 10, "inactividad", *[np.nan] * 5), (1, 100, "formal", 1, 1, 0.5 * m0, 40, 12),
+    (5, 6, "formal", 5, 3, np.nan, 40, 12)],   # un independiente pensionado: no cotiza ni deja de cotizar
     columns=["mes", "fex", "estado", "P6430", "P6920", "salario", "P6800", "P6426"]).assign(anio=2024)
 d["asalariado"], d["asal_formal"] = d["P6430"].eq(1), d["P6430"].eq(1) & d["P6920"].eq(1)
 ind = m01.indicadores(d)
@@ -304,7 +307,7 @@ espera = {"bajo_min_formal": 0.3, "bajo_ant_formal": 0.1, "entre_formal": 0.2, "
           "ocupados_cotizan": 23 / 26}
 assert np.allclose(v[list(espera)], list(espera.values()))
 # los seis estados de 08 (tabla 8) con la misma gente; el patrón va en otros ocupados
-assert np.allclose(m08.estados(d), np.array([20, 2, 3, 1, 4, 10]) / 40)
+assert np.allclose(m08.estados(d), np.array([20, 2, 3, 7, 4, 10]) / 46)
 # solo el sexto es asalariado informal, y solo el séptimo es cuenta propia (§ 6.1)
 assert m02.grupos(d)["informal"].nonzero()[0].tolist() == [5]
 x = m08.como_cuenta_propia(d.assign(INGLABO=1e6))
