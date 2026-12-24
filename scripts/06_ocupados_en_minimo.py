@@ -9,7 +9,7 @@ Los informales (ocupados que no cotizan a pensión ni están pensionados) van en
 según la prensa, y febrero–septiembre, el del artículo. Los que no reportan ingreso se reparten igual.
 
 Uso: python scripts/06_ocupados_en_minimo.py
-Salidas: output/m2_ocupados_en_minimo.csv (año, ocupados en millones, fracción que gana el mínimo, sin ingreso),
+Salidas: output/m2_ocupados_en_minimo.csv (año, ocupados en millones, fracción que gana el mínimo),
 output/m2_informales_en_minimo.csv (miles de informales que ganan el mínimo, por año y periodo)
 """
 import numpy as np
