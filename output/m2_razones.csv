@@ -217,11 +217,11 @@ m2_grupos.csv,ventana_pct,mordida alta,,informal,0.75,,,,,,,,,0.0837726941960456
 m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,todos,0.75,,,,,,,,,0.1203363475501244,0.0213368437923656,5.639838240423411
 m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,formal,0.75,,,,,,,,,0.1247790099626845,0.0250869612232772,4.973859083694321
 m2_rev2_reponderar_ase.csv,efecto_salarial,solo área × sexo × edad,,informal,0.75,,,,,,,,,0.125037056476988,0.0329894186002679,3.79021703874383
-m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,,0.0098195009585264,0.0542751256874876,0.18092083314677895
-m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,,0.0053341150429093,0.07088446269082754,0.07525083552053975
+m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,,0.0098195009585264,0.05427512568748766,0.18092083314677876
+m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,,0.005334115042909,0.07088446269082754,0.07525083552053552
 m2_rev2_reponderar_ase.csv,empleo_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,,0.0182978639460173,0.06162672783080445,0.2969144166838437
-m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,,-0.0337695473659999,0.0814820494098294,0.4144415562763962
-m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,,-0.0605542960102242,0.09201966241975025,0.6580582281861033
+m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,todos,0.75,,,,,,,,,-0.033769547366,0.0814820494098294,0.41444155627639734
+m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,formal,0.75,,,,,,,,,-0.0605542960102244,0.09201966241975025,0.6580582281861054
 m2_rev2_reponderar_ase.csv,ventana_pct,solo área × sexo × edad,,informal,0.75,,,,,,,,,0.0180169429993456,0.07828246299091435,0.23015299098901232
 m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,todos,0.75,,,,,,,,,0.1155729124281437,0.0213368437923656,5.416588955368184
 m2_rev3_reponderar_estrato.csv,efecto_salarial,educación en 3 niveles,,formal,0.75,,,,,,,,,0.1218068104037565,0.0250869612232772,4.855383213600887
