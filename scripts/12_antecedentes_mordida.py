@@ -64,7 +64,7 @@ def main():
             auto.append({"zona": zona, "grupo": g, "pares": len(seguidos), "correlacion": np.corrcoef(*zip(*seguidos))[0, 1]})
             reciente += [{"zona": zona, "grupo": g, "parte": p, "composicion_2026": comp, "contrafactual": k,
                           "efecto_pct": efecto(x, ev, v), "razon": razon(x, ev, v)}
-                         for p, x in c.items() for ev, comp in ((CF, "fija en 2025"), (2026, "sin fijar"))
+                         for p, x in c.items() if zona == "sin Bogotá" for ev, comp in ((CF, "fija en 2025"), (2026, "sin fijar"))
                          for k, v in (("12 años", NOR), ("2023-2025", RECIENTES))]
     falsos, auto, reciente = map(pd.DataFrame, (falsos, auto, reciente))
     rho = auto.set_index(["zona", "grupo"]).loc[("23 ciudades", "todos"), "correlacion"]
