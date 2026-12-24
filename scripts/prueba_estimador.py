@@ -19,8 +19,9 @@ import pandas as pd
 import funciones
 from funciones import MESES, NORMALES, SMLV, reponderar
 
-m01, m02, m04, m06, m08, m11 = (importlib.import_module(m) for m in (
-    "01_series", "02_tramos_final", "04_revision_robustez", "06_ocupados_en_minimo", "08_estados", "11_educacion_trayectoria"))
+m01, m02, m04, m06, m08, m11, m12 = (importlib.import_module(m) for m in (
+    "01_series", "02_tramos_final", "04_revision_robustez", "06_ocupados_en_minimo", "08_estados", "11_educacion_trayectoria",
+    "12_antecedentes_mordida"))
 R = np.arange(0.525, 3.0, 0.05)   # salarios en múltiplos del mínimo, en el centro de cada tramo de 0,05
 ANIOS = [*range(2010, 2020), *range(2022, 2027)]
 PRECIOS = {a: float(SMLV[a]) for a in ANIOS}   # el IPC sube como el mínimo: el salario real en mínimos no cambia
@@ -69,6 +70,8 @@ assert der.index[der["fuera"]].tolist() == [0.75, 1] and m02.derrames(perfil)["b
 _, perfil = m02.estimar(QUIETO | {2015: anio(2015, alza(R))}, PRECIOS)
 en_1 = perfil[(perfil["grupo"] == "todos") & perfil["tramo"].between(0.99, 1.01)].set_index("evento")["cambio"]
 assert np.isclose(en_1["2015"], MASA * 12 / 11) and np.isclose(en_1["2026_cf"], 0)
+x = m02.derrames(perfil).iloc[0]
+assert np.allclose([x["min_normales"], x["max_normales"]], [-MASA * 12 / 11, MASA * 12 / 11])
 
 # 3b. El efecto salarial descuenta el crecimiento medio de los otros años: en 2015 cuatro salarios salen de la ventana, que
 # crece g en 2015 y vuelve a su nivel en 2016
@@ -83,7 +86,7 @@ uno = pd.DataFrame(0.0, index=[0], columns=[*map(str, NORMALES), "2026_cf"]).ass
 assert np.allclose(m02.contra_normales(uno)[["2015", "2016", "2026_cf"]], [[1, -1 / 11, -1 / 12]])
 c = {**dict.fromkeys(NORMALES, 0.0), 2015: 1.0, "2026_cf": 0.0}
 assert np.allclose([m11.efecto(c, ev) for ev in (2015, 2016, "2026_cf")], [1, -1 / 11, -1 / 12])
-assert np.isclose(m11.razon(c, 2016), 1 / 11)
+assert all(np.isclose(m11.razon({k: s * v for k, v in c.items()}, 2016), 1 / 11) for s in (1, -1))   # el mayor en valor absoluto
 
 # 3d. El índice del percentil 90 (02): si los salarios formales siguen al mínimo, crece lo mismo que él, hagan lo que hagan los
 # informales; 2026 sale de «2026_cf»
@@ -101,21 +104,24 @@ d.loc[d["asal_formal"] & (d["salario"] > 0.7 * SMLV[2024]), "salario"] = np.nan
 t = m02.tramos(d, 1.0, SMLV[2024]).groupby("grupo")[["empleos", "suma_r"]].sum()
 assert np.allclose(t.loc[["todos", "formal"]], [[1, (2 * 0.625 + 0.875) / 3], [0.5, 0.5 * 0.625]])
 
-# 3g. Lo que publica resumir: en 2026 pierden el empleo 2 de los 10 salarios bajo el mínimo y 3 sobre la ventana; en 2015, los
-# 2 primeros, así que el mayor año normal es 2 / 10 × 12 / 11
+# 3g. Lo que publica resumir: en 2026 pierden el empleo 2 de los 10 salarios bajo el mínimo y 3 sobre la ventana, y en 2015 lo
+# mismo (2016 los recupera): los años normales llegan a ± 12 / 11 de ese cambio
 def pierden(a, quienes):
     return anio(a).assign(asalariado=lambda d: ~quienes(d["salario"] / SMLV[a]), asal_formal=lambda d: d["asal_formal"] & d["asalariado"])
 
 
-bajos = lambda r: r < 0.6
-f = principal(m02.estimar(QUIETO | {2015: pierden(2015, bajos), "2026_cf": pierden(2026, lambda r: bajos(r) | r.between(1.8, 1.95))}, PRECIOS)[0])
-assert np.allclose([f["b1"], f["empleo_pct"], f["empleo_pct_bajo"], f["empleo_pct_alto"]], [0.2, -0.5, -0.5 - 0.2 * 12 / 11, -0.5 + 0.2 * 12 / 11])
+cinco = lambda r: (r < 0.6) | r.between(1.8, 1.95)
+f = principal(m02.estimar(QUIETO | {2015: pierden(2015, cinco), "2026_cf": pierden(2026, cinco)}, PRECIOS)[0])
+assert np.allclose([f["b1"], f["empleo_pct"], f["empleo_pct_bajo"], f["empleo_pct_alto"]], [0.2, -0.5, -0.5 - 0.5 * 12 / 11, -0.5 + 0.5 * 12 / 11])
 assert np.allclose([f["ventana_pct"], f["ventana_pct_bajo"], f["arriba_pp"]], [-0.2, -0.2 - 0.2 * 12 / 11, -0.06])
+assert np.allclose([f["arriba_min_normales"], f["arriba_max_normales"]], [-0.06 * 12 / 11, 0.06 * 12 / 11])
 g = R[(R > 0.6) & (R < 1.75)].mean() / R[R < 1.75].mean() - 1   # sube g en 2026 y en 2015, y en 2016 vuelve a su nivel
-assert np.isclose(f["efecto_salarial"], g - (g + 1 / (1 + g) - 1) / 12) and np.isclose(f["elasticidad"], -0.2 / f["efecto_salarial"])
+h = 1 / (1 + g) - 1
+assert np.isclose(f["efecto_salarial"], g - (g + h) / 12) and np.isclose(f["elasticidad"], -0.2 / f["efecto_salarial"])
+assert np.allclose([f["salarial_min_normales"], f["salarial_max_normales"]], [h - g / 11, g - h / 11])
 
 # 4. La banda es el conjunto de θ con los que el p de rango no da el mínimo
-nor = pd.Series(np.random.default_rng(0).normal(size=12))
+nor = -pd.Series(np.random.default_rng(0).normal(size=12))   # el mayor en valor absoluto es negativo
 bajo, alto = m02.banda(nor, 0.3)
 assert all((bajo <= t <= alto) == (m02.p_rango(nor, 0.3 - t) > 1 / 13) for t in np.linspace(-4, 4, 81))
 
@@ -123,6 +129,8 @@ assert all((bajo <= t <= alto) == (m02.p_rango(nor, 0.3 - t) > 1 / 13) for t in 
 x = pd.DataFrame({"evento": ["2015", "2026_cf"], "grupo": "todos", "wbar": m02.WBAR, "total": 0.02,
                   "bajo_minimo_antes": [0.01, 0.4], "efecto_salarial": 0.0})
 assert np.allclose(m02.efectos(x, "todos")["empleo"], 0.05)
+x = m02.frente_a_placebos(pd.Series({**dict.fromkeys(map(str, NORMALES), 0.0), "2015": -1.0, "2016": 2.0, "2026_cf": 0.5}))
+assert np.allclose([x["diferencia"], x["min_normales"], x["max_normales"], x["p_rango"]], [0.5, -1, 2, 3 / 13])
 
 # 5. La reponderación conserva el total de cada área × sexo × edad × mes y lleva 2026 a la educación de 2025
 celdas = pd.MultiIndex.from_product([[11, 5], [0, 1], [20, 40], range(1, 10)],
@@ -234,6 +242,7 @@ assert np.allclose(m11.banda_elasticidad(emp, sal), (-0.7, 0.3), atol=0.002)
 assert np.isnan(m11.banda_elasticidad(emp, {**sal, 2015: 0.2})).all()
 emp, sal = {**dict.fromkeys(NORMALES, 0.05), "2026_cf": -0.02}, {**dict.fromkeys(NORMALES, 0.02), "2026_cf": 0.1}
 assert np.allclose(m11.banda_elasticidad(emp, sal), (-0.875, 0.25), atol=0.002)   # |0,02 + 0,1 t| <= |0,05 − 0,02 t|
+assert np.allclose(m11.banda_elasticidad({k: -v for k, v in emp.items()}, sal), (-0.25, 0.875), atol=0.002)
 
 # 11b. Las partes por educación (11): los de superior pasan de 50 a 60 %, y trabajan 60 y 70 % de ellos y 20 y 10 % del resto
 d0, d1 = (pd.DataFrame([(5, e, y, "informal", False, p) for e, y, p in (("superior", True, s * u), ("superior", False, s * (1 - u)),
@@ -289,5 +298,9 @@ assert np.allclose(m08.estados(d), np.array([20, 2, 3, 1, 4, 10]) / 40)
 assert m02.grupos(d)["informal"].nonzero()[0].tolist() == [5]
 x = m08.como_cuenta_propia(d.assign(INGLABO=1e6))
 assert all(x.index[x[v]].tolist() == [6] for v in ("asalariado", "asal_formal")) and x.index[x["salario"].notna()].tolist() == [6]
+
+# 16. La simulación de § 8 (12): sin correlación entre años, 2026 queda como el más extremo una de cada 13 veces, más o menos
+# (no es exacto: su contrafactual promedia 12 años y no 11), y con correlación, más
+assert np.isclose(m12.falso_extremo(0.0, 50_000), 1 / 13, atol=0.01) and m12.falso_extremo(0.6, 50_000) > 0.1
 
 print("prueba_estimador: todo bien")
