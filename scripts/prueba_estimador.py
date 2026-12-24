@@ -314,7 +314,7 @@ d = pd.concat([anio(2024), anio(2024, 3 * R).assign(mes=1)])   # solo cuentan lo
 d["salario"] = d["salario"].where(d["asal_formal"], 3 * d["salario"])
 assert np.allclose(m01.deciles(d)[1][[0, 9]] / SMLV[2024], [R[[0, 4]], R[[-5, -1]]])
 
-# 15. Los indicadores de 01 (figura 2 y tablas 2 y 3), con nueve asalariados de tiempo completo o parcial, cuatro independientes,
+# 15. Los indicadores de 01 (figura 2, § 2.4 y tabla A1), con nueve asalariados de tiempo completo o parcial, cuatro independientes,
 # un desempleado y un inactivo en mayo, y un asalariado de enero que no cuenta
 m0, m = SMLV[2023], SMLV[2024]
 d = pd.DataFrame([  # mes, fex, estado, P6430, P6920, salario, horas, meses en la empresa
