@@ -195,16 +195,9 @@ def main():
     cam.to_csv(SALIDA / "m2_series_cambios.csv")
 
     niv.to_csv(SALIDA / "m2_series_niveles.csv", index=False)
-    jer.to_csv(SALIDA / "m2_series_jerarquia.csv", index=False)
+    jer.drop(columns=["crecimiento", "alza"]).to_csv(SALIDA / "m2_series_jerarquia.csv", index=False)
     resumen.rename_axis("periodo").to_csv(SALIDA / "m2_series_jerarquia_resumen.csv")
 
-    pd.set_option("display.width", 250, "display.max_rows", 400, "display.max_columns", 30)
-    print((t.loc["original"].T * 100).round(1).to_string())
-    print((t.loc["composicion_fija"].T * 100).round(1).to_string())
-    for c, alza in (("crecimiento", "alza"), ("crecimiento_real", "alza_real")):
-        print((j.pivot_table(index=["variante", "anio"], columns="grupo", values=c, observed=True) * 100).round(1)
-              .join(jer.groupby(["variante", "anio"])[alza].first().mul(100).round(1)).to_string())
-    print(cam.round(4).to_string())
     salto_educativo(salto)
 
 
