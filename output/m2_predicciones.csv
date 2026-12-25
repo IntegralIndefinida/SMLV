@@ -1,8 +1,9 @@
 fuente,mide,horizonte,unidad,eps_baja,eps_alta,eps_max_compatible,prediccion_baja,prediccion_alta,compatible
 Bell (1997),"empleo no calificado, manufactura","anual, con rezagos",empleo,0.15,0.33,0.43862953130549687,-0.03922860525493648,-0.08630293156086026,sí
 Bell (1997),"trabajadores del mínimo, manufactura","anual, con rezagos",b1,0.55,1.22,0.8819645846974439,-0.0715354015297878,-0.15867852702971108,en parte
-Arango y Rivera (2020),"empleo formal, manufactura",1 a 2 años,empleo,0.615,0.715,0.43862953130549687,-0.16083728154523957,-0.18698968504853056,no
+Arango y Rivera (2020),"empleo formal, manufactura",1 a 2 años,empleo,0.686,0.741,0.43862953130549687,-0.1794054880325762,-0.19378930995938623,no
 Flórez et al. (2022),empleo formal (PILA),febrero–septiembre,empleo,0.501711,0.8015420000000001,0.43862953130549687,-0.13120948514039624,-0.20962249808834868,no
 Flórez et al. (2022),empleo formal (PILA),un año,empleo,0.984312,0.984312,0.43862953130549687,-0.2574212459713136,-0.2574212459713136,no
 Ávila-Montealegre et al. (2026),horas formales de baja calificación,impacto,b1,0.5813953488372093,0.5813953488372093,0.8819645846974439,-0.07561881768476511,-0.07561881768476511,sí
+Ávila-Montealegre et al. (2026),horas formales de baja calificación,febrero–septiembre,b1,1.0915697674418605,1.0915697674418605,0.8819645846974439,-0.14197433020314648,-0.14197433020314648,no
 Ávila-Montealegre et al. (2026),horas formales de baja calificación,largo plazo,b1,1.1627906976744187,1.1627906976744187,0.8819645846974439,-0.15123763536953022,-0.15123763536953022,no

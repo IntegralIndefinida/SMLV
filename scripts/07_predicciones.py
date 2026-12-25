@@ -28,18 +28,24 @@ m02 = importlib.import_module("02_tramos_final")
 # Flórez et al. (2022, tabla 1) dan el efecto por 1 % de costo de cumplimiento; Arango et al. (2022, p. 21) lo llevan a
 # 1 % del mínimo real multiplicando por 0,49, la fracción media de empleados en el mínimo por establecimiento.
 CC_A_MINIMO = 0.49
+# Ávila-Montealegre et al. (2026, recuadro 1, p. 43): caída de las horas formales de baja calificación (en el modelo ganan
+# el mínimo) ante un choque de 17,2 pp. El texto da el impacto y el largo plazo; los trimestres 1 a 3 se leyeron de las
+# coordenadas de la curva (gráfico R1.1, panel D), y su promedio pesa los meses de cada uno en febrero–septiembre
+CHOQUE = 17.2
+CAIDA_FEB_SEP = np.average([12.1, 20.2, 21.8], weights=[2, 3, 3])
 FUENTES = [  # fuente, qué mide, horizonte, unidad («empleo» = todo el empleo formal; «b1» = los empleos del mínimo), ε
     ("Bell (1997)", "empleo no calificado, manufactura", "anual, con rezagos", "empleo", 0.15, 0.33),          # p. S126
     ("Bell (1997)", "trabajadores del mínimo, manufactura", "anual, con rezagos", "b1", 0.55, 1.22),           # p. S126
-    ("Arango y Rivera (2020)", "empleo formal, manufactura", "1 a 2 años", "empleo", 0.615, 0.715),     # resumen
+    ("Arango y Rivera (2020)", "empleo formal, manufactura", "1 a 2 años", "empleo", 0.686, 0.741),     # tabla 3, col. 1–5
     # crecimiento neto del empleo en la ventana febrero–septiembre: del efecto del primer trimestre (β1) al acumulado
     # al tercero (β1 + (β1 + β2) + (β1 + β3))
     ("Flórez et al. (2022)", "empleo formal (PILA)", "febrero–septiembre", "empleo",
      CC_A_MINIMO * 1.0239, CC_A_MINIMO * (1.0239 + 0.1211 + 0.4908)),
     ("Flórez et al. (2022)", "empleo formal (PILA)", "un año", "empleo", CC_A_MINIMO * 2.0088, CC_A_MINIMO * 2.0088),
-    # recuadro 1, p. 43: horas formales de baja calificación (en el modelo ganan el mínimo), choque de 17,2 pp
-    ("Ávila-Montealegre et al. (2026)", "horas formales de baja calificación", "impacto", "b1", 10 / 17.2, 10 / 17.2),
-    ("Ávila-Montealegre et al. (2026)", "horas formales de baja calificación", "largo plazo", "b1", 20 / 17.2, 20 / 17.2),
+    ("Ávila-Montealegre et al. (2026)", "horas formales de baja calificación", "impacto", "b1", 10 / CHOQUE, 10 / CHOQUE),
+    ("Ávila-Montealegre et al. (2026)", "horas formales de baja calificación", "febrero–septiembre", "b1",
+     CAIDA_FEB_SEP / CHOQUE, CAIDA_FEB_SEP / CHOQUE),
+    ("Ávila-Montealegre et al. (2026)", "horas formales de baja calificación", "largo plazo", "b1", 20 / CHOQUE, 20 / CHOQUE),
 ]
 
 
